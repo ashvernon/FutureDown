@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyfall V8 · Rescue simulation</title>
+<link rel="stylesheet" href="suite.css">
+<link rel="stylesheet" href="style.css">
+<script src="railstress.js"></script>
+<header class="suite" data-page="flight">
+ <button id="info" data-icon="book">Model &amp; sources</button>
+ <button id="backToFlight" hidden><span data-icon="pause" id="heldTime"><span></span></span>Back to flight</button>
+</header>
+<div id="workspaces" hidden>
+ <div id="workspaceStatus" role="status" hidden></div>
+</div>
+<main id="simulation">
+<section class="monitor" aria-label="Flight monitor">
+ <div class="toolbar">
+  <div class="views" role="group" aria-label="Flight views">
+   <span data-icon="tower">Tower view</span>
+   <button id="streetToggle" aria-controls="streetView" aria-expanded="false" data-icon="street" title="Toggle the street-level camera"><span>Street view</span></button>
+   <button id="inspect3d" data-icon="box">3D replay</button>
+  </div>
+  <div class="tools">
+   <button id="displayBtn" aria-label="Display options" title="Display options" data-icon="layers" aria-expanded="false" aria-controls="displayOptions">Display</button>
+   <button id="expand" aria-label="Expand flight monitor" title="Expand flight monitor" aria-pressed="false" data-icon="expand"></button>
+  </div>
+  <div class="popover" id="displayOptions" hidden>
+   <div class="line"><h3>Display options</h3><button aria-label="Close display options" data-close>×</button></div>
+   <label><input type="checkbox" checked id="trueScale"> True scale</label>
+   <label><input type="checkbox" checked id="camera"> Camera insets</label>
+   <label><input type="checkbox" checked id="trail"> Flight paths</label>
+   <div class="skyTrafficBar" role="group" aria-label="Civilian sky traffic">
+ <label for="airTraffic">Sky traffic</label>
+ <select id="airTraffic" aria-label="Sky traffic density" title="Civilian background flights; no effect on rescue or training"><option value="off">Off</option><option value="light">Light · 8</option><option value="normal">Normal · 16</option><option value="busy">Busy · 32</option></select>
+ <label><input id="airTrafficLabels" type="checkbox" disabled> Labels</label>
+ <span id="airTrafficSummary">Off · rescue-only view</span>
+ <div id="airTrafficLegend" hidden><span style="--air:#c9d9e5">Private</span><span style="--air:#e6b45c">Air taxi</span><span style="--air:#76a995">Delivery</span><span style="--air:#7d9ad9">Shuttle</span><span style="--air:#af9bc5">Service</span></div>
+</div>
+
+   <p class="hint">These settings only change the view. Civilian aircraft have no effect on rescue trials.</p>
+  </div>
+ </div>
+ <div class="view">
+  <canvas id="sky" aria-label="Side elevation of rescue flights"></canvas>
+  <div class="hud">
+   <div><span id="liveState">Live</span><span id="generationLabel">Generation <b id="gen"></b></span><span id="releaseTime" title="Time from release"></span></div>
+   <button id="focus" aria-pressed="false" title="Switch between the lead flight and all agents">All agents</button>
+  </div>
+  <div class="notice" role="status"><b id="status"></b><span id="verdict"></span></div>
+  <button id="optic" aria-label="Inspect car camera pixels" title="Inspect the optical frames and detection votes"><span>CAR CAMERA <b id="optState"></b></span><canvas id="livePixels" width="256" height="160"></canvas><span id="optRead"></span></button>
+ </div>
+ <div id="streetView" hidden><canvas id="street" aria-label="Street-level panorama with passing traffic, shops, trees and sidewalks"></canvas><button id="minimizeStreet" aria-controls="streetView">− Minimize</button><button id="expandStreet" aria-label="Enlarge street view">⛶</button><span>STREET LEVEL &nbsp; / &nbsp; 0 m</span></div>
+ <div class="viewControls">
+  <div class="key" id="flightKey"><span style="--c:#ffba66">Person</span><span style="--c:#83fada">Lead car</span><span style="--c:#93caff">Other agents</span></div>
+  <div class="zoomBar">
+   <label for="follow" data-icon="scope">Track</label>
+   <select id="follow" aria-label="Camera tracking"><option value="both">Action</option><option value="car">Lead car</option><option value="adult">Person</option></select>
+   <button id="less" aria-label="Zoom out">−</button><input id="zoom" type="range" min="0" max="6" step=".05" value="0" aria-label="Flight zoom"><button id="more" aria-label="Zoom in">+</button><output id="factor">1×</output><button id="fitView" data-icon="fit" title="Fit towers" aria-label="Fit towers"></button>
+  </div>
+ </div>
+ <div class="transport">
+  <button id="play" class="primary" title="Pause or play" aria-label="Pause"><i data-icon="play"></i><i data-icon="pause"></i></button>
+  <button id="redo" title="Replay current flight" aria-label="Replay current flight" data-icon="reset"></button>
+  <button id="skip" title="Next generation" aria-label="Next generation" data-icon="next"></button>
+  <span class="clock"><span id="timer" title="Elapsed playback time"></span><span id="endTime"></span></span>
+  <input id="seek" type="range" min="0" value="0" aria-label="Flight time">
+  <select id="speed" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option><option>10×</option></select>
+  <label class="advance" title="Start the next generation after each flight"><input id="advance" type="checkbox" checked>Auto<span> advance</span></label>
+  <button id="soundBtn" data-icon="sound" title="Sound settings" aria-label="Sound settings" aria-controls="soundOptions" aria-expanded="false"></button>
+  <div class="popover" id="soundOptions" hidden>
+   <div class="line"><h3>Flight audio</h3><button aria-label="Close audio settings" data-close>×</button></div>
+   <div class="flightAudio" role="group" aria-label="Flight sound">
+ <button id="flightSound" aria-pressed="false" title="Toggle physics-driven sound">Sound off</button>
+ <label>Volume <input id="flightVolume" type="range" min="0" max="100" value="35" aria-label="Flight sound volume"><output id="flightVolumeValue">35%</output></label>
+ <label>Listen <select id="flightListener" aria-label="Sound listening position"><option value="follow">Follow action</option><option value="street">Street level</option></select></label>
+ <span id="flightAudioState">Muted · select Sound on</span>
+</div>
+  </div>
+ </div>
+ <div class="data">
+  <div data-icon="altitude"><span>Altitude</span><strong id="alt"></strong></div>
+  <div data-icon="descent"><span>Descent</span><strong id="vel"></strong></div>
+  <div data-icon="flight"><span>Person load</span><strong id="personG"></strong></div>
+  <div data-icon="wind"><span>Wind</span><strong id="wind"></strong></div>
+  <div data-icon="shield"><span>Rescued</span><strong id="saves"></strong></div>
+ </div>
+</section>
+<aside aria-label="Simulation controls">
+ <nav class="tabs" aria-label="Simulation controls" role="tablist">
+  <button role="tab" id="setupTab" aria-selected="true" aria-controls="setup" data-icon="setup">Setup</button>
+  <button role="tab" id="trainingTab" aria-selected="false" aria-controls="training" tabindex="-1" data-icon="training">Training</button>
+  <button role="tab" id="analysisTab" aria-selected="false" aria-controls="analysis" tabindex="-1" data-icon="analysis">Analysis</button>
+ </nav>
+ <div id="setup" class="pane" role="tabpanel" aria-labelledby="setupTab">
+  <article class="scenario">
+   <div class="line"><label for="mode" class="title">Scenario</label><button id="reset" data-icon="reset" title="Restore default conditions for this scenario">Reset defaults</button></div>
+   <select id="mode" aria-label="Rescue scenario"><option value="bay">AI launch bay</option><option value="roof">Rooftop pursuit</option><option value="free">Random starts</option></select>
+   <p id="modeHelp" class="hint"></p>
+   <div id="roofPanel" hidden><b id="roofLabel">Rooftop pursuit</b><p id="roofText"></p><label class="railToggle"><input type="checkbox" id="dive" checked> Powered nose dive</label><div id="diveState" hidden style="color:var(--mint);font-size:12px;font-variant-numeric:tabular-nums"></div><label class="railToggle"><input type="checkbox" id="rail"> Downward launch rail</label><div id="railState" hidden></div><div class="roofChoices"><button data-roof="300">300 m</button><button data-roof="500">500 m</button><button data-roof="750">750 m</button></div></div>
+   <div id="activeConditions" class="warning" hidden></div>
+  </article>
+  <article id="conceptPanel" hidden>
+  <strong id="conceptName"></strong>
+  <div id="conceptStats"></div>
+  <canvas width="600" height="350" id="podView" aria-label="Live airframe and numbered motors"></canvas>
+  <div id="podData"></div>
+  <div class="podControls">
+    <select id="faultPod" aria-label="Motor to disable"></select>
+    <label>At <input id="faultTime" type="number" min=".1" max="20" step=".1" value="3.5"> s</label>
+    <button id="podFault">Fail motor</button>
+  </div>
+  <button id="podReplay">Inspect in 3D</button>
+  <button id="quickConcept">Run 100 flights</button>
+  <a href="Skyfall.html" target="_blank" rel="noopener">Open stock V8 ↗</a>
+  <div class="note">Live leader · thrust and power per pod. Failure time is measured from release. An active fault applies to every batch trial. Otherwise 10% of trials schedule a random motor fault. Stock reports are separate.</div>
+</article>
+  <article id="profileBar">
+   <div class="line"><h2 data-icon="person">Adult profile</h2><label class="check"><input id="pin" type="checkbox"> Keep adult</label></div>
+   <div class="personCard">
+    <canvas id="portrait" aria-label="Adult profile, enlarged" width="148" height="160"></canvas>
+    <div class="profileRow"><label for="profile">ID</label><input id="profile" type="number" min="1" max="999999" step="1" aria-label="Adult profile number" title="Enter a number from 1 to 999999 and press Enter to reuse a profile"><button id="another" title="Advance one generation with a new adult" data-icon="reset">New adult</button></div>
+    <div class="attributes"><div>Height<b id="stature"></b></div><div>Mass<b id="payload"></b></div><div>Posture<b id="pose"></b></div><div>Drag area<b id="area"></b></div></div>
+   </div>
+  </article>
+  <article class="groups">
+   <details open id="environment">
+    <summary data-icon="tower">Tower geometry</summary>
+    <div id="sliders"></div>
+    <div id="launchSetting"><label><input type="checkbox" id="highBay" checked> High launch bay · 80%</label><span id="bayAlert" class="warning" hidden>Low bay stress test · The frozen V8 pilots are trained for 80% height. Performance drops sharply at 61%.</span></div>
+   </details>
+   <details id="weatherPanel">
+    <summary data-icon="weather">Weather <small id="weatherHint"></small></summary>
+    <div id="weatherSettings"></div>
+   </details>
+   <details id="propulsion">
+    <summary data-icon="design">Vehicle &amp; motor loss</summary>
+    <div id="vehicleSettings"></div>
+    <label><input type="checkbox" id="drive" checked> Emergency cross-drive · +65 kg</label><span id="driveAlert" class="warning" hidden>Single-fan stress test · The remaining off-centre fan cannot reliably arrest roll.</span>
+    <button id="faultRun">Test motor loss at 3.5 s</button>
+    <div class="note" id="spec"></div>
+   </details>
+   <button id="lab" data-icon="sensor" aria-haspopup="dialog">Flight &amp; sensor settings<i data-icon="right"></i></button>
+   <label class="check lens"><input type="checkbox" id="cover"> Cover camera lens</label>
+  </article>
+  <p class="hint tip">Changes start a new trial. The browser saves training for the last three configurations.</p>
+ </div>
+ <div id="training" class="pane" role="tabpanel" aria-labelledby="trainingTab" hidden>
+  <article>
+   <div class="line"><h2>Generation <em id="trainingGen"></em></h2><small>16 agents</small></div>
+   <p class="hint" id="trainHelp"></p>
+   <div class="line metrics"><span>Best fitness <b id="best"></b></span><span>Mean <b id="mean"></b></span></div>
+   <canvas id="chart" aria-label="Best and mean training fitness over the last 100 generations"></canvas>
+   <div class="line equal"><button id="replay" data-icon="reset">Best flight</button><button id="train" class="primary">Train +10</button></div>
+   <div class="note" id="saveState"></div>
+  </article>
+  <article>
+   <h2 data-icon="training">Learning lab</h2>
+   <p class="hint">Inspect controller ancestry and individual flights, or test the champion on new releases.</p>
+   <button id="learnOpen" class="action">Open learning lab<i data-icon="right"></i></button>
+  </article>
+  <article>
+   <h2>Population</h2>
+   <p class="hint">Restarting replaces the saved controllers for these conditions.</p>
+   <button id="restart">Restart training</button>
+  </article>
+ </div>
+ <div id="analysis" class="pane" role="tabpanel" aria-labelledby="analysisTab" hidden>
+  <article>
+   <div class="line"><h2 data-icon="flight">Lead flight</h2><b id="sensorState"></b></div>
+   <div id="flightData" class="loads"></div>
+   <button id="agentOutcomes" class="action">Compare all agents<i data-icon="right"></i></button>
+   <button id="review" class="action">Safety review &amp; load data<i data-icon="right"></i></button>
+  </article>
+  <article id="passenger">
+   <h2>Passenger loads</h2>
+   <div class="gpanel" role="region" aria-label="Person in the lead flight">
+<div class="gstats"><span>Target ≤ 2.00 g per phase</span><b id="gObjective"></b></div>
+<div class="gstats"><b id="gPhase">Person</b><span>Peak <b id="gPeak"></b></span><span>Vertical <b id="gVertical"></b></span><span>Longest ≥ +2 g vertical <b id="gDuration"></b></span></div>
+<div class="gscale"><div><i id="gPointer"></i></div><span>0 g</span><span>1 g</span><span>2 g</span><span>3 g</span><span>4 g+</span></div>
+<details><summary>Interpreting whole-body loads</summary>
+The scale shows total whole-body load, from 0 g in free fall to 1 g standing at rest. Vertical load approximates head-to-foot loading only when upright. For a relaxed, unprotected pilot, vision may dim near +2 g and fade completely near +4 g, typically after 5–7 seconds. Posture, duration and individual tolerance matter. Brief peaks alone cannot predict injury. The catch and braking limits are simulation targets. <a href="https://www.faa.gov/sites/faa.gov/files/TP14371E.pdf#page=440" target="_blank" rel="noopener">Transport Canada AIM</a></details>
+ </div>
+
+   <div class="loads">
+    <div>Impact energy<b id="impact"></b></div><div>Peak force<b id="force"></b></div>
+    <div>Catch peak<b id="catchLoad"></b></div><div>Brake peak<b id="brakeLoad"></b></div>
+   </div>
+   <canvas width="300" height="78" id="loadGraph" aria-label="Passenger load versus time" title="Amber shows the first 350 ms, green shows braking. White marks the 2 g training target. Other lines mark 1, 3.35 and 4 g."></canvas>
+   <div class="key"><span style="--c:#ffba66">Catch</span><span style="--c:#83fada">Braking</span><span style="--c:#fff">2 g target</span></div>
+  </article>
+  <article>
+   <h2 data-icon="analysis">Reference tests</h2>
+   <p class="hint">Fixed stock benchmarks for launch bay, rooftop and rail trials. Live training runs are separate.</p>
+   <button id="tests" class="action">V8 results</button>
+  </article>
+ </div>
+</aside>
+</main>
+<dialog id="learning"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Learning lab</h2>
+<p id="learnSummary"></p>
+<div class="presets" id="learningSections" role="group" aria-label="Learning lab views">
+ <button aria-controls="blindPanel" aria-pressed="true">Blind examination</button>
+ <button aria-controls="ancestryPanel" aria-pressed="false">Family tree</button>
+ <button aria-controls="outcomesPanel" aria-pressed="false">Agent outcomes</button>
+</div>
+<section id="blindPanel">
+<h3>Blind examination</h3>
+<p>The frozen fitness champion faces fresh adult profiles, wind, gusts, release velocities, tumble, light and interference. <span id="examFaultNote">Motor loss has a 10% chance and radar outage 20%.</span> Randomised conditions replace the corresponding sliders. Other settings stay fixed. Results never enter selection.</p>
+<div class="presets"><button id="examQuick">100 flights</button><button id="examFull">Monte Carlo · 2,000</button><button id="examStop" disabled>Stop</button><button id="examExport" disabled>Save CSV</button></div>
+<progress id="examBar" value="0" max="1" hidden></progress>
+<p id="examStatus" role="status"></p><div id="examCounts"></div>
+</section>
+<section id="ancestryPanel" hidden>
+<h3>Controller family tree</h3>
+<select id="lineage" aria-label="Controller ancestry"></select>
+<p>Each branch links a child to its parents. Gains and the largest relative gene change compare the child with its stronger parent. A star marks a visible rescue. The tree keeps 80 generations plus active controllers.</p>
+<div id="ancestry"></div>
+</section>
+<section id="outcomesPanel" hidden>
+<h3>Current flight analysis</h3><div id="reviewTable"></div>
+<p>Open 3D flight replay to inspect the predicted interception point and its uncertainty over time.</p>
+</section>
+</dialog>
+<dialog id="conditions"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Flight &amp; sensor settings</h2>
+<p>Choose a preset or adjust individual settings. Presets replace the values in this window. Event times are measured from release.</p>
+<div class="presets"><button data-case="clear">Default</button><button data-case="wash">Strong wash</button><button data-case="fog">Dim &amp; obscured</button><button data-case="blackout">Radar outage</button><button data-case="fault">Engine loss</button></div>
+<div id="labInputs"></div><div class="labFooter"><button id="cancelLab">Cancel</button><button id="applyLab">Apply &amp; run</button></div>
+</dialog>
+<dialog id="space"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="orbitZoom"><button id="out3" aria-label="Zoom replay out">−</button><button id="zoom3" title="Reset replay zoom">1×</button><button id="in3" aria-label="Zoom replay in">+</button></div>
+<h2>3D flight replay</h2><p id="spaceStatus"></p>
+<label id="podFocusLabel" hidden><input id="podFocus" type="checkbox" checked> Follow airframe · drag to orbit</label>
+<div id="replayPods"></div>
+<p id="intercept"></p>
+<canvas width="900" height="470" id="volume" aria-label="Rotatable three-dimensional flight tracks"></canvas>
+<div class="washKey"><span>Jet at adult</span><span>Forecast made 0.35 s earlier</span><button id="peakWash">Go to peak wash</button></div>
+<canvas id="washGraph" width="900" height="80" aria-label="Jet speed measured in the simulation and forecast from radar"></canvas>
+<div class="line"><button id="runSpace">Play</button><button id="flightSound3d" aria-pressed="false" title="Toggle flight sound">Sound off</button><input type="range" min="0" value="0" id="spaceTime" aria-label="Seconds from release"><select id="viewRun" aria-label="Flight"></select><select id="airTraffic3d" aria-label="3D sky traffic density" title="Civilian background traffic"><option value="off">Traffic off</option><option value="light">Light traffic</option><option value="normal">Normal traffic</option><option value="busy">Busy traffic</option></select></div>
+<div id="spaceData" class="summary"></div>
+<p>Drag to orbit. The camera follows the car and adult. Gold tracks the fall and white dashes show the same release without wash. Cyan shows the vehicle and its exhaust direction. Symbols are enlarged. Each agent flies a separate trial.</p>
+</dialog>
+<dialog id="validation"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Held-out flight tests</h2><div id="testData"></div></dialog>
+<dialog id="inspector"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Car camera</h2>
+<p>Scrub through the optical acquisition. Each image is a 256 × 160 colour frame. Detection boxes are drawn after classification.</p>
+<canvas id="magnify" width="256" height="160"></canvas>
+<div class="line"><output id="stamp"></output><label><input type="checkbox" id="boxes" checked> Show detections</label></div>
+<input id="sample" type="range" aria-label="Optical frame" step="6">
+<div id="boxList"></div>
+<p>Three consecutive downward movements with at least 12 of 15 person votes establish a lock. The last image stays on screen during radar guidance. The camera uses synthetic graphics and an empty background reference. Its performance is specific to this simulated scene.</p>
+</dialog>
+<dialog id="safety"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Safety review</h2><p id="reviewTitle"></p>
+<div class="line"><select id="agent" aria-label="Choose flight"></select><button id="download">Export loads · CSV</button></div>
+<div id="assessment"></div>
+<p class="caution">Engineering screening only. A completed rescue does not establish that the passenger escaped injury. No medical diagnoses or survival probabilities are calculated.</p>
+<details><summary>How to interpret the results</summary>
+<p>Injury examples are ordered by potential seriousness. The ordering is qualitative, without individual injury probabilities or AIS codes. Exposure tests are separate, sorted by the fraction of each simulation limit used. Limits are design assumptions.</p>
+<p>The vertical response uses the oscillator in <a href="https://ntrs.nasa.gov/api/citations/20030086430/downloads/20030086430.pdf#page=47" target="_blank">NASA/TP-2003-212641, figure 40</a>. Natural frequency is 52.9 rad/s and damping ratio is 0.224. We drive it with the translating passenger mass’s vertical inertial acceleration as a proxy for support motion. The peak positive response is dimensionless. This differs from a measured seat-pan input and cannot establish spinal injury risk.</p>
+<p>Head impact criteria require head motion. Lumbar compression requires a specific internal load measurement. Whole-body force cannot replace either. Compare <a href="https://www.law.cornell.edu/cfr/text/14/25.562" target="_blank">aircraft seat test requirements</a>. This simulation does not establish compliance.</p>
+<p>Injury context comes from <a href="https://pubmed.ncbi.nlm.nih.gov/22792820/" target="_blank">a hospital study of falls</a>, <a href="https://www.merckmanuals.com/professional/injuries-poisoning/abdominal-trauma/overview-of-abdominal-trauma" target="_blank">Merck’s abdominal trauma review</a> and <a href="https://www.msdmanuals.com/home/injuries-and-poisoning/first-aid/first-aid-for-strains-sprains-or-bruises" target="_blank">MSD’s soft-tissue injury guide</a>. No outcome rates from those populations are transferred to this scenario.</p>
+</details>
+</dialog>
+<dialog id="help"><form method="dialog"><button aria-label="Close">×</button></form><h2>Model &amp; sources</h2>
+<p>Each generation overlays 16 independent trials. The instruments follow the highest-fitness controller. The rescue count covers the visible agents. The simulation uses hypothetical hardware and cannot establish human safety.</p>
+<p>The playback clock includes the camera lead-in. T = 0 marks release. Turn off Auto advance to hold the final frame, then open Analysis to review outcomes.</p>
+<h3>Civilian sky traffic</h3>
+<p>Optional background traffic adds eight fictional air corridors across several altitudes, alternating travel directions and separate depths. Each lane travels at a constant speed and vehicles in it remain equally spaced. Private cars, taxis, delivery craft, shuttles and service vehicles have distinct silhouettes and colours. Light, Normal and Busy are 8, 16 and 32 vehicles across the visual region, not counts of concurrent craft in the rescue corridor. The traffic is a deterministic presentation layer and is not supplied to the pilot, radar, sensors or collision model. These illustrative routes are not a validated airspace-management or safety model.</p>
+<h3>Reactive flight audio</h3>
+<p>The sound is an illustrative acoustic model of the twin ducted fans, not a tested noise prediction. Fan tone and turbulent airflow respond to actual left/right thrust, atmospheric density, velocity and distance. Net deployment, catch, rail release, motor failure and cross-drive transitions use recorded events. The speaker follows the selected flight or a stationary street observer. Training agents are alternative simulated trajectories, so audio follows one selected flight rather than mixing 16 imaginary vehicles. Sound is muted initially; playback pauses and seeking do not create extra effects. Blade count and RPM are not modelled as physical telemetry. No audio assets or external services are used.</p>
+<p><a href="https://ntrs.nasa.gov/api/citations/20230006072/downloads/Aviation23_Blake_04_27_23.pdf?attachment=true" target="_blank" rel="noopener">NASA: tonal and broadband proprotor noise</a> · <a href="https://ntrs.nasa.gov/api/citations/20205007433/downloads/NASA-TP-2020-5007433.pdf" target="_blank" rel="noopener">NASA: urban air mobility noise</a> · <a href="https://www.w3.org/TR/webaudio-1.0/" target="_blank" rel="noopener">W3C Web Audio</a></p>
+<h3>Geometry and mass</h3>
+<p>Both towers can reach 1,000 m. The bay roof follows 88% of the release tower height until adjusted independently. Reset defaults restores the link. The launch clamp sits at 80% of the release tower height (61% with High launch bay off) or 10 m below the bay roof, whichever is lower.</p>
+<p>The street camera looks across the fall corridor at the last 15 m above the road. It shows the same agents as the tower view, with successful rescues hovering and impacts fading out. The expanded view crops the sides. Moving traffic and pedestrian volumes occupy separate depth lanes. Balconies and a power line are fixed obstacles. The ground and tower walls remain solid boundaries.</p>
+<p id="inventory"></p>
+<p>Both axes use the same pixels per meter. True scale draws projected envelopes. Turn it off for magnified symbols. Rings, sensor boxes, labels, scenery and camera insets are annotations. The car uses a 4.8 × 1.4 m envelope with a 3.3 m opening. Its base mass of 1,760 kg and approximate dimensions use a road sedan as a size reference. See the <a href="https://www.tesla.com/ownersmanual/model3/en_cn/Owners_Manual.pdf#page=198" target="_blank">Model 3 manual, standard RWD</a>. Flying hardware, payload capability, thrust and damping are hypothetical.</p>
+<p>The <a href="https://www.allaboutbirds.org/guide/Ring-billed_Gull/id" target="_blank">ring-billed gull</a> uses a representative 0.50 kg, 0.49 m length and 1.11 m wingspan. Its flight is prescribed. A 100 cm² Norway maple leaf uses <a href="https://www.fs.usda.gov/nrs/pubs/gtr/gtrnrs200_appendixes/gtr_nrs200_appendix4.pdf" target="_blank">USDA’s 53.97 g/m² biomass factor</a>, giving 0.540 g. Projected area varies as it rolls. Its drag coefficient of 1.1 is assumed. Moisture is omitted. A shadow has no mass. Decoys do not collide with the car. Buildings are fixed boundaries.</p>
+<h3>Optional downward launch rail</h3><p>Rooftop pursuit only. The car and its camera start 10 m beyond the edge on an overhead support. After optical confirmation and clamp release, a 10 m powered guide accelerates the empty vehicle from rest. The hypothetical motor supplies up to 32 kN and 520 kW mechanical at 85% efficiency with 300 N guide friction. External electricity is metered separately. The simulation assumes rigid supports and an integrated reaction plate. It does not validate mounting loads, rail reliability or human safety. The same net, braking and passenger limits apply.</p><h3>Rooftop pursuit · rail off</h3>
+<p>Rooftop pursuit moves the camera and vehicle to a raised stand 3.5 m behind the lip of the release platform and 3.2 m above it. The optical detector watches the edge. After confirmation the pilot clears the roof, dives alongside the fall and tries to overtake before moving underneath. Launch gimbals are pre-angled. The stock car defaults to an experimental powered nose dive. Once the car clears the lip, reversible fans push it down for up to 1.27 seconds. A simplified attitude servo pitches the hull at up to 97°/s. The model assumes equal fan efficiency in reverse and a drag area that falls from 1.55 toward 0.75 m² as the nose drops. Servo torque and energy are omitted. Pitch alone does not supply thrust. The car levels before capture and uses the rail pilot’s approach guidance without rail assistance. Live training varies the duration and angle through the timing and flare genes. Custom designs and rail launches omit the dive.</p>
+<p>With the powered dive and rail both off, the original glide tests apply. At 300 and 500 m, a policy trained for that height adjusts the departure thrust, lateral spacing and braking. Selection uses the initial altimeter reading. Other heights retain the original rooftop controller. Live evolution varies the underlying pilot, while these height-specific settings stay fixed. This uses separate pursuit guidance and the same thrust, contact and load limits. The held-out bay results do not cover this geometry.</p>
+<h3>AI launch bay</h3>
+<p>The 10 Hz virtual camera is aimed at the release platform. It renders a rectified telephoto view from the starting position with synthetic depth for the decoys. Magnification adjusts to keep the platform in view. Docked agents share the same view. Airborne agents acquire independently from their starting positions, assuming a stabilized viewpoint for the first 1.5 seconds.</p>
+<p>Each RGB image is compared with an empty reference. Connected foreground pixels yield a silhouette grid, colour statistics and pixel footprint. A 15-neighbor classifier trains on rendered adult, bird, leaf and shadow images. It has no access to profile numbers, physical dimensions, sprite names or motion data. A visually matched region needs at least 12 person votes and downward displacement for three successive frames. The clamp releases 0.2 s after lock.</p>
+<p>Select the camera to inspect pixels and votes. Cover lens blocks the image before processing and restarts the trials. The same profile geometry drives the portrait, camera and flight figure. Weight affects build through BMI. Clothing, colour, pose, stature and limb motion affect the visible silhouette. Individual body shape is illustrative. The optical model uses a synthetic training set, a fixed occluder and quantized low-light frames with a repeatable noise pattern. The occlusion slider controls the edge of the obstruction, not the percentage of a person hidden.</p>
+<h3>What the pilot knows</h3>
+<p>Only the selected track reaches the pilot. Simulated radar reports position, velocity and vertical span at 20 Hz with a 50 ms delay. Noisy navigation, air, inertial, latch and force measurements arrive at 60 Hz. The street reserve check forecasts catch altitude from radar history and compares it with the estimated braking distance plus a 39 m buffer. When clearance looks insufficient and the car still has space to divert, it brakes and moves in depth away from the fall. The buffer is a design assumption. The pilot estimates drag from recent speed changes, projects motion through brief range dropouts and uses a gimbal encoder to reduce thrust during large turns. A stale track near contact, inadequate stopping margin or a propulsion fault can trigger an abort. It knows the empty car mass, gravity and cradle geometry. The adult profile, true trajectory, obstacle map and scores remain outside the pilot.</p>
+<p>Side lidar reports the gap to each modeled wall out to 120 m. The pilot reserves space for steering delay and braking. An amber line marks an avoidance maneuver. Passing within 3 m costs fitness and a building strike scores zero. These estimates can fail at high speed.</p>
+<h3>Adult profiles</h3>
+<p>All 16 agents share one adult per generation. Keep adult holds that profile while wind and flight trials vary. Enter a profile number to bring someone back. New adult advances one generation with a fresh profile. Best flight restores the original adult and weather. The six shared training cases use their own fixed adults to test generalization.</p>
+<p>Height and BMI are interpolated separately between the 5th and 95th percentiles of one of two equally likely adult reference groups from <a href="https://www.cdc.gov/nchs/data/series/sr_03/sr03-050.pdf" target="_blank">CDC/NCHS 2021–2023, tables 8 and 10</a>. Mass equals BMI times height in meters squared. This approximates a range of US adults ages 20 and up. Independent draws within each group do not reproduce the full population distribution.</p>
+<h3>Flight model</h3>
+<p>Default release speed ranges from 0.35 to 1.85 m/s horizontally on a platform extending 18 m from the wall. At 1.75 m and 75 kg, the three assumed drag areas are 0.39, 0.57 and 0.71 m². These scale with the square root of relative mass times relative height. A jacket adds 10% and limb motion varies drag by ±8%. These are illustrative aerodynamic assumptions.</p>
+<p>Terminal speed is the theoretical vertical equilibrium at surface density and mean posture in still air. The actual fall can be much slower. The car starts at rest with 1.55 m² drag area.</p>
+<p>At 60 steps per second, gravity (9.80665 m/s²), thrust and drag determine acceleration. Drag is ½ρCᴅA times squared air-relative speed, opposite the relative velocity. Density follows the ideal gas law and hydrostatic balance with a 6.5 K/km lapse rate. Wind is specified at 100 m with a 1/7 power profile and three gust components with randomized phase. White streaks show wind drift.</p>
+<h3>Three-dimensional motion and wash</h3>
+<p>X runs across the gap, Y up and Z along the facade. A rotating fall changes drag area. Wind shear, facade downdrafts, channel acceleration and sinusoidal eddies approximate urban flow. The white reference in 3D replay shares the initial conditions and wind, with jet influence removed.</p>
+<p>Each engine adds a widening jet to the air at the adult and nearby pedestrians. Peak exit speed scales as √(2T/ρA) from ideal momentum theory. See <a href="https://ntrs.nasa.gov/api/citations/19970005490/downloads/19970005490.pdf#page=40" target="_blank">NASA rotor theory</a>. Radial decay, weak intake flow and a 55 m cutoff are assumptions. There is no fluid solver or wake history. The pilot projects a radar track 0.35 s ahead and steers away from expected exhaust. The wash setting changes the environment only.</p>
+<h3>Two vectoring thrusters</h3>
+<p>Each thrust command is capped at half the rating scaled by density and remaining charge. Gimbals slew at 160°/s with a 0.12 s thrust response. Uneven thrust rolls the vehicle. Induced power assumes 2.32 m² per disk, 74% efficiency, 4.8 kW auxiliary draw and a 3.8 MW supply ceiling. An engine fault spins down the right motor. The optional 65 kg cross-drive assumes an intact fan and a disengageable motor. One motor drives both fans after 0.18 s isolation and a 0.20 s clutch ramp. Power is limited to 1.9 MW, shaft efficiency to 90% and commanded thrust to 94% of one motor’s density-adjusted rating. The controller abandons the intercept and allocates thrust between drift and descent. A completed abort requires a second below 0.35 m/s, above 5 m, with low roll and roll rate. A jammed rotor or structural failure is outside this model. These parameters are hypothetical.</p>
+<p>Range conflicts, a blind zone beneath the hull and intermittent losses affect tracking. Public risk comes from a noisy short-range projection of obstacles over up to 1.6 seconds. The pilot can divert or abort for risk, low energy, propulsion loss or a stale track. An abort command does not guarantee a safe stop.</p>
+<h3>What counts as a rescue?</h3>
+<p>The passenger must enter the cradle from above through a net deployed over 0.65 s, within 1.65 m of center across the gap and 1.25 m in depth at ≤3 m/s relative speed and ≤1.5 m/s sideways. Hard and side impacts fail immediately. Impact energy is relative kinetic energy using reduced mass. Force and load are calculated only for accepted captures.</p>
+<p>Eight linked masses share a 12 kN/m spring and 950 N·s/m damper at 240 Hz. Cushioning stiffens at 28 cm and a restraint engages after 95 ms. Relative motion permits rebound. Head, neck, spine, torso, arms and legs use assumed fractions of 7%, 2%, 12%, 37%, 5% per arm and 16% per leg. See <a href="https://pubmed.ncbi.nlm.nih.gov/8872282/" target="_blank">de Leva on body segments</a> for context. The segment splits and link stiffnesses here are approximations. Both receive equal and opposite cradle forces. The graph shows passenger acceleration excluding gravity, with 1 g at rest. Amber covers the first 350 ms and green covers braking. Peak force is the largest cradle force. The viewer shows true simulation outcomes separately from pilot inputs.</p>
+<p>A rescue requires one second below 0.25 m/s before timeout. A cradle displacement over 0.52 m, load above 4 g during capture or 3.35 g afterward, or accumulated squared load above 1.6 g exceeding 9 g²·s fails the attempt. These are design targets for this simulation. They cannot establish whether someone would be injured. The model omits joint bending, detailed restraint placement and local tissue stresses. See <a href="https://ntrs.nasa.gov/citations/19920008811" target="_blank">NASA’s discussion of acceleration and restraint</a>.</p>
+<h3>Evolution</h3>
+<p>Each controller earns its highest scores for completing rescues with both whole-body peaks at or below 2 g. The first 350 ms count as the catch. Braking covers the rest of the ride. The simulation checks both at 240 Hz and penalizes excess load in each phase. The target is a design choice. Avoiding a collision can require harder braking, so the display distinguishes a completed rescue from one within target.</p>
+<p>Sixteen controllers evolve intercept timing, closing speed, braking, ramp time, final slowdown and other settings on six shared cases. The car uses its sensors to soften braking when stopping distance permits. The score also accounts for impact energy, rapid load changes, prolonged loading, cradle travel, head acceleration, energy use and jet exposure. Public strikes score zero. Live training starts with three presets, two adapted controllers and eleven random policies. Historical V8 results use the original controllers and scoring.</p>
+<p>The top three survive. Twelve offspring mix and mutate the top four, and one new random controller joins. The chart shows training fitness. Each generation uses a new weather sample, so rescue counts can fluctuate. Best flight replays the highest-scoring visible attempt so far.</p>
+<p>Cars run in separate 3D trials overlaid here. They cannot collide with one another. The skyline is scenery. Both foreground walls and the ground are obstacles in bay mode. The browser saves up to three recent configurations. Reopening one advances to its next generation. Restart training replaces the current population. Best flight replays are session only.</p>
+<a href="https://www.grc.nasa.gov/www/k-12/airplane/drageq.html" target="_blank">NASA drag equation</a> · <a href="https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html" target="_blank">NASA atmosphere model</a>
+</dialog>
+<script src="engineering.js"></script><script src="airframe.js"></script><script data-model src="pods.js"></script><script src="concept.js"></script><script src="vision.js"></script><script src="sensor.js"></script><script src="pilot.js"></script><script src="dynamics.js"></script><script src="body.js"></script><script src="guard.js"></script><script src="rail.js"></script><script src="railmodels.js"></script><script src="railresults.js"></script><script src="roof.js"></script><script src="physics.js"></script><script src="specialists.js"></script><script src="shortresults.js"></script><script data-end src="short.js"></script><script src="wildlife.js"></script><script src="suite.js"></script><script src="street.js"></script><script src="detail.js"></script><script src="flightaudio.js"></script><script src="airtraffic.js"></script><script src="elevation.js"></script><script src="app.js"></script><script src="safety.js"></script><script src="optics.js"></script><script src="benchmark.js"></script><script src="lab.js"></script>
+<script data-gentle src="gentle.js"></script><script data-exams src="exams.js"></script><script src="learning.js"></script><script src="workspace.js"></script><script src="workbench.js"></script></html>

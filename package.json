@@ -1,0 +1,16 @@
+{
+  "name": "skyfall-rescue-simulator",
+  "private": true,
+  "description": "Browser simulation of autonomous aerial rescue with flight, navigation and vehicle design experiments",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test-pods.cjs && node learning-test.cjs && node verify.cjs",
+    "test:browser": "node test-switching.cjs && node test-workspace.cjs && node test-navigation.cjs && node test-engineering.cjs && node Skyfall-vehicle-test.cjs && node test-airtraffic.cjs && node test-flightaudio.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

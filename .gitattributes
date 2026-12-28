@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.blend binary
+*.glb binary
+*.mp4 binary
+*.zip binary
+
+Skyfall.html linguist-generated=true
+Skyfall-V7.html linguist-generated=true
+Skyfall-vehicle-data.js linguist-generated=true
+engineering-results.js linguist-generated=true

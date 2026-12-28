@@ -1,0 +1,1601 @@
+height_m,test,rail,seed,result
+300,dim,0,218189189,Abort · Brake reserve
+300,dim,0,218190282,Abort · Brake reserve
+300,dim,0,218191375,Abort · Approach unsafe
+300,dim,0,218192468,Abort · Brake reserve
+300,dim,0,218193561,Docked
+300,dim,0,218194654,Abort · Brake reserve
+300,dim,0,218195747,Abort · Brake reserve
+300,dim,0,218196840,Docked
+300,dim,0,218197933,Abort · Brake reserve
+300,dim,0,218199026,Abort · Brake reserve
+300,dim,0,218200119,Abort · Approach unsafe
+300,dim,0,218201212,Abort · Brake reserve
+300,dim,0,218202305,Docked
+300,dim,0,218203398,Abort · Brake reserve
+300,dim,0,218204491,Abort · Brake reserve
+300,dim,0,218205584,Abort · Approach unsafe
+300,dim,0,218206677,Abort · Brake reserve
+300,dim,0,218207770,Docked
+300,dim,0,218208863,Abort · Brake reserve
+300,dim,0,218209956,Abort · Brake reserve
+300,dim,0,218211049,Docked
+300,dim,0,218212142,Abort · Brake reserve
+300,dim,0,218213235,Abort · Brake reserve
+300,dim,0,218214328,Abort · Approach unsafe
+300,dim,0,218215421,Abort · Brake reserve
+300,dim,0,218216514,Docked
+300,dim,0,218217607,Abort · Brake reserve
+300,dim,0,218218700,Abort · Brake reserve
+300,dim,0,218219793,Abort · Brake reserve
+300,dim,0,218220886,Abort · Brake reserve
+300,dim,0,218221979,Abort · Approach unsafe
+300,dim,0,218223072,Abort · Brake reserve
+300,dim,0,218224165,Abort · Brake reserve
+300,dim,0,218225258,Abort · Approach unsafe
+300,dim,0,218226351,Abort · Brake reserve
+300,dim,0,218227444,Abort · Brake reserve
+300,dim,0,218228537,Abort · Approach unsafe
+300,dim,0,218229630,Abort · Brake reserve
+300,dim,0,218230723,Abort · Approach unsafe
+300,dim,0,218231816,Abort · Brake reserve
+300,dim,0,218232909,Abort · Brake reserve
+300,dim,0,218234002,Abort · Brake reserve
+300,dim,0,218235095,Abort · Brake reserve
+300,dim,0,218236188,Docked
+300,dim,0,218237281,Abort · Brake reserve
+300,dim,0,218238374,Abort · Brake reserve
+300,dim,0,218239467,Docked
+300,dim,0,218240560,Abort · Brake reserve
+300,dim,0,218241653,Abort · Brake reserve
+300,dim,0,218242746,Abort · Approach unsafe
+300,dim,0,218243839,Abort · Brake reserve
+300,dim,0,218244932,Abort · Approach unsafe
+300,dim,0,218246025,Abort · Brake reserve
+300,dim,0,218247118,Abort · Brake reserve
+300,dim,0,218248211,Abort · Approach unsafe
+300,dim,0,218249304,Abort · Brake reserve
+300,dim,0,218250397,Docked
+300,dim,0,218251490,Abort · Brake reserve
+300,dim,0,218252583,Abort · Brake reserve
+300,dim,0,218253676,Abort · Approach unsafe
+300,dim,0,218254769,Abort · Brake reserve
+300,dim,0,218255862,Docked
+300,dim,0,218256955,Abort · Brake reserve
+300,dim,0,218258048,Abort · Brake reserve
+300,dim,0,218259141,Abort · Brake reserve
+300,dim,0,218260234,Abort · Brake reserve
+300,dim,0,218261327,Abort · Brake reserve
+300,dim,0,218262420,Abort · Approach unsafe
+300,dim,0,218263513,Abort · Brake reserve
+300,dim,0,218264606,Abort · Approach unsafe
+300,dim,0,218265699,Abort · Brake reserve
+300,dim,0,218266792,Abort · Brake reserve
+300,dim,0,218267885,Abort · Brake reserve
+300,dim,0,218268978,Abort · Brake reserve
+300,dim,0,218270071,Docked
+300,dim,0,218271164,Abort · Brake reserve
+300,dim,0,218272257,Abort · Brake reserve
+300,dim,0,218273350,Docked
+300,dim,0,218274443,Abort · Brake reserve
+300,dim,0,218275536,Abort · Brake reserve
+300,dim,0,218276629,Abort · Brake reserve
+300,dim,0,218277722,Abort · Brake reserve
+300,dim,0,218278815,Abort · Approach unsafe
+300,dim,0,218279908,Abort · Brake reserve
+300,dim,0,218281001,Abort · Brake reserve
+300,dim,0,218282094,Abort · Brake reserve
+300,dim,0,218283187,Abort · Brake reserve
+300,dim,0,218284280,Docked
+300,dim,0,218285373,Abort · Brake reserve
+300,dim,0,218286466,Abort · Brake reserve
+300,dim,0,218287559,Abort · Approach unsafe
+300,dim,0,218288652,Abort · Brake reserve
+300,dim,0,218289745,Abort · Brake reserve
+300,dim,0,218290838,Abort · Brake reserve
+300,dim,0,218291931,Abort · Brake reserve
+300,dim,0,218293024,Abort · Approach unsafe
+300,dim,0,218294117,Abort · Brake reserve
+300,dim,0,218295210,Abort · Brake reserve
+300,dim,0,218296303,Abort · Brake reserve
+300,dim,0,218297396,Abort · Brake reserve
+300,dim,1,218189189,Stable hover
+300,dim,1,218190282,Stable hover
+300,dim,1,218191375,Stable hover
+300,dim,1,218192468,Stable hover
+300,dim,1,218193561,Stable hover
+300,dim,1,218194654,Stable hover
+300,dim,1,218195747,Stable hover
+300,dim,1,218196840,Docked
+300,dim,1,218197933,Stable hover
+300,dim,1,218199026,Stable hover
+300,dim,1,218200119,Stable hover
+300,dim,1,218201212,Stable hover
+300,dim,1,218202305,Stable hover
+300,dim,1,218203398,Stable hover
+300,dim,1,218204491,Stable hover
+300,dim,1,218205584,Stable hover
+300,dim,1,218206677,Stable hover
+300,dim,1,218207770,Stable hover
+300,dim,1,218208863,Stable hover
+300,dim,1,218209956,Stable hover
+300,dim,1,218211049,Stable hover
+300,dim,1,218212142,Stable hover
+300,dim,1,218213235,Stable hover
+300,dim,1,218214328,Stable hover
+300,dim,1,218215421,Stable hover
+300,dim,1,218216514,Stable hover
+300,dim,1,218217607,Stable hover
+300,dim,1,218218700,Stable hover
+300,dim,1,218219793,Stable hover
+300,dim,1,218220886,Stable hover
+300,dim,1,218221979,Stable hover
+300,dim,1,218223072,Stable hover
+300,dim,1,218224165,Stable hover
+300,dim,1,218225258,Stable hover
+300,dim,1,218226351,Stable hover
+300,dim,1,218227444,Stable hover
+300,dim,1,218228537,Stable hover
+300,dim,1,218229630,Stable hover
+300,dim,1,218230723,Stable hover
+300,dim,1,218231816,Stable hover
+300,dim,1,218232909,Stable hover
+300,dim,1,218234002,Stable hover
+300,dim,1,218235095,Stable hover
+300,dim,1,218236188,Stable hover
+300,dim,1,218237281,Stable hover
+300,dim,1,218238374,Stable hover
+300,dim,1,218239467,Stable hover
+300,dim,1,218240560,Stable hover
+300,dim,1,218241653,Stable hover
+300,dim,1,218242746,Stable hover
+300,dim,1,218243839,Stable hover
+300,dim,1,218244932,Stable hover
+300,dim,1,218246025,Stable hover
+300,dim,1,218247118,Stable hover
+300,dim,1,218248211,Stable hover
+300,dim,1,218249304,Stable hover
+300,dim,1,218250397,Docked
+300,dim,1,218251490,Stable hover
+300,dim,1,218252583,Stable hover
+300,dim,1,218253676,Stable hover
+300,dim,1,218254769,Stable hover
+300,dim,1,218255862,Stable hover
+300,dim,1,218256955,Stable hover
+300,dim,1,218258048,Stable hover
+300,dim,1,218259141,Stable hover
+300,dim,1,218260234,Stable hover
+300,dim,1,218261327,Stable hover
+300,dim,1,218262420,Stable hover
+300,dim,1,218263513,Stable hover
+300,dim,1,218264606,Stable hover
+300,dim,1,218265699,Stable hover
+300,dim,1,218266792,Stable hover
+300,dim,1,218267885,Stable hover
+300,dim,1,218268978,Stable hover
+300,dim,1,218270071,Stable hover
+300,dim,1,218271164,Stable hover
+300,dim,1,218272257,Stable hover
+300,dim,1,218273350,Stable hover
+300,dim,1,218274443,Stable hover
+300,dim,1,218275536,Stable hover
+300,dim,1,218276629,Stable hover
+300,dim,1,218277722,Stable hover
+300,dim,1,218278815,Stable hover
+300,dim,1,218279908,Stable hover
+300,dim,1,218281001,Stable hover
+300,dim,1,218282094,Stable hover
+300,dim,1,218283187,Stable hover
+300,dim,1,218284280,Stable hover
+300,dim,1,218285373,Stable hover
+300,dim,1,218286466,Stable hover
+300,dim,1,218287559,Stable hover
+300,dim,1,218288652,Stable hover
+300,dim,1,218289745,Stable hover
+300,dim,1,218290838,Stable hover
+300,dim,1,218291931,Stable hover
+300,dim,1,218293024,Stable hover
+300,dim,1,218294117,Stable hover
+300,dim,1,218295210,Stable hover
+300,dim,1,218296303,Stable hover
+300,dim,1,218297396,Stable hover
+300,gusts,0,218449189,Abort · Approach unsafe
+300,gusts,0,218450282,Abort · Approach unsafe
+300,gusts,0,218451375,Abort · Approach unsafe
+300,gusts,0,218452468,Abort · Approach unsafe
+300,gusts,0,218453561,Abort · Approach unsafe
+300,gusts,0,218454654,Abort · Approach unsafe
+300,gusts,0,218455747,Abort · Approach unsafe
+300,gusts,0,218456840,Roof strike
+300,gusts,0,218457933,Abort · Approach unsafe
+300,gusts,0,218459026,Abort · Brake reserve
+300,gusts,0,218460119,Abort · Brake reserve
+300,gusts,0,218461212,Abort · Approach unsafe
+300,gusts,0,218462305,Abort · Approach unsafe
+300,gusts,0,218463398,Abort · Approach unsafe
+300,gusts,0,218464491,Abort · Brake reserve
+300,gusts,0,218465584,Abort · Approach unsafe
+300,gusts,0,218466677,Abort · Approach unsafe
+300,gusts,0,218467770,Abort · Approach unsafe
+300,gusts,0,218468863,Abort · Approach unsafe
+300,gusts,0,218469956,Abort · Brake reserve
+300,gusts,0,218471049,Roof strike
+300,gusts,0,218472142,Roof strike
+300,gusts,0,218473235,Abort · Brake reserve
+300,gusts,0,218474328,Abort · Brake reserve
+300,gusts,0,218475421,Abort · Approach unsafe
+300,gusts,0,218476514,Abort · Approach unsafe
+300,gusts,0,218477607,Roof strike
+300,gusts,0,218478700,Abort · Brake reserve
+300,gusts,0,218479793,Abort · Approach unsafe
+300,gusts,0,218480886,Abort · Approach unsafe
+300,gusts,0,218481979,Abort · Approach unsafe
+300,gusts,0,218483072,Abort · Approach unsafe
+300,gusts,0,218484165,Abort · Brake reserve
+300,gusts,0,218485258,Abort · Brake reserve
+300,gusts,0,218486351,Roof strike
+300,gusts,0,218487444,Roof strike
+300,gusts,0,218488537,Abort · Approach unsafe
+300,gusts,0,218489630,Abort · Approach unsafe
+300,gusts,0,218490723,Abort · Approach unsafe
+300,gusts,0,218491816,Abort · Approach unsafe
+300,gusts,0,218492909,Abort · Approach unsafe
+300,gusts,0,218494002,Abort · Brake reserve
+300,gusts,0,218495095,Abort · Approach unsafe
+300,gusts,0,218496188,Abort · Approach unsafe
+300,gusts,0,218497281,Abort · Approach unsafe
+300,gusts,0,218498374,Abort · Approach unsafe
+300,gusts,0,218499467,Abort · Brake reserve
+300,gusts,0,218500560,Abort · Brake reserve
+300,gusts,0,218501653,Roof strike
+300,gusts,0,218502746,Roof strike
+300,gusts,0,218503839,Abort · Approach unsafe
+300,gusts,0,218504932,Abort · Approach unsafe
+300,gusts,0,218506025,Abort · Brake reserve
+300,gusts,0,218507118,Abort · Approach unsafe
+300,gusts,0,218508211,Abort · Approach unsafe
+300,gusts,0,218509304,Abort · Approach unsafe
+300,gusts,0,218510397,Abort · Approach unsafe
+300,gusts,0,218511490,Abort · Approach unsafe
+300,gusts,0,218512583,Abort · Approach unsafe
+300,gusts,0,218513676,Abort · Brake reserve
+300,gusts,0,218514769,Abort · Brake reserve
+300,gusts,0,218515862,Abort · Brake reserve
+300,gusts,0,218516955,Abort · Approach unsafe
+300,gusts,0,218518048,Abort · Approach unsafe
+300,gusts,0,218519141,Abort · Approach unsafe
+300,gusts,0,218520234,Abort · Brake reserve
+300,gusts,0,218521327,Abort · Brake reserve
+300,gusts,0,218522420,Abort · Approach unsafe
+300,gusts,0,218523513,Abort · Approach unsafe
+300,gusts,0,218524606,Abort · Approach unsafe
+300,gusts,0,218525699,Abort · Approach unsafe
+300,gusts,0,218526792,Abort · Brake reserve
+300,gusts,0,218527885,Abort · Approach unsafe
+300,gusts,0,218528978,Abort · Approach unsafe
+300,gusts,0,218530071,Abort · Brake reserve
+300,gusts,0,218531164,Abort · Brake reserve
+300,gusts,0,218532257,Abort · Approach unsafe
+300,gusts,0,218533350,Abort · Approach unsafe
+300,gusts,0,218534443,Abort · Approach unsafe
+300,gusts,0,218535536,Abort · Brake reserve
+300,gusts,0,218536629,Abort · Brake reserve
+300,gusts,0,218537722,Abort · Approach unsafe
+300,gusts,0,218538815,Abort · Approach unsafe
+300,gusts,0,218539908,Abort · Approach unsafe
+300,gusts,0,218541001,Abort · Brake reserve
+300,gusts,0,218542094,Abort · Brake reserve
+300,gusts,0,218543187,Abort · Approach unsafe
+300,gusts,0,218544280,Abort · Approach unsafe
+300,gusts,0,218545373,Abort · Approach unsafe
+300,gusts,0,218546466,Abort · Approach unsafe
+300,gusts,0,218547559,Abort · Approach unsafe
+300,gusts,0,218548652,Abort · Approach unsafe
+300,gusts,0,218549745,Abort · Approach unsafe
+300,gusts,0,218550838,Abort · Approach unsafe
+300,gusts,0,218551931,Abort · Approach unsafe
+300,gusts,0,218553024,Abort · Approach unsafe
+300,gusts,0,218554117,Abort · Approach unsafe
+300,gusts,0,218555210,Abort · Approach unsafe
+300,gusts,0,218556303,Abort · Approach unsafe
+300,gusts,0,218557396,Roof strike
+300,gusts,1,218449189,Held at rail
+300,gusts,1,218450282,Held at rail
+300,gusts,1,218451375,Held at rail
+300,gusts,1,218452468,Held at rail
+300,gusts,1,218453561,Held at rail
+300,gusts,1,218454654,Held at rail
+300,gusts,1,218455747,Held at rail
+300,gusts,1,218456840,Held at rail
+300,gusts,1,218457933,Held at rail
+300,gusts,1,218459026,Held at rail
+300,gusts,1,218460119,Held at rail
+300,gusts,1,218461212,Held at rail
+300,gusts,1,218462305,Held at rail
+300,gusts,1,218463398,Held at rail
+300,gusts,1,218464491,Held at rail
+300,gusts,1,218465584,Held at rail
+300,gusts,1,218466677,Held at rail
+300,gusts,1,218467770,Held at rail
+300,gusts,1,218468863,Held at rail
+300,gusts,1,218469956,Held at rail
+300,gusts,1,218471049,Held at rail
+300,gusts,1,218472142,Held at rail
+300,gusts,1,218473235,Held at rail
+300,gusts,1,218474328,Held at rail
+300,gusts,1,218475421,Held at rail
+300,gusts,1,218476514,Held at rail
+300,gusts,1,218477607,Held at rail
+300,gusts,1,218478700,Held at rail
+300,gusts,1,218479793,Held at rail
+300,gusts,1,218480886,Held at rail
+300,gusts,1,218481979,Held at rail
+300,gusts,1,218483072,Held at rail
+300,gusts,1,218484165,Held at rail
+300,gusts,1,218485258,Held at rail
+300,gusts,1,218486351,Held at rail
+300,gusts,1,218487444,Held at rail
+300,gusts,1,218488537,Held at rail
+300,gusts,1,218489630,Held at rail
+300,gusts,1,218490723,Held at rail
+300,gusts,1,218491816,Held at rail
+300,gusts,1,218492909,Held at rail
+300,gusts,1,218494002,Held at rail
+300,gusts,1,218495095,Held at rail
+300,gusts,1,218496188,Held at rail
+300,gusts,1,218497281,Held at rail
+300,gusts,1,218498374,Held at rail
+300,gusts,1,218499467,Held at rail
+300,gusts,1,218500560,Held at rail
+300,gusts,1,218501653,Held at rail
+300,gusts,1,218502746,Held at rail
+300,gusts,1,218503839,Held at rail
+300,gusts,1,218504932,Held at rail
+300,gusts,1,218506025,Held at rail
+300,gusts,1,218507118,Held at rail
+300,gusts,1,218508211,Held at rail
+300,gusts,1,218509304,Held at rail
+300,gusts,1,218510397,Held at rail
+300,gusts,1,218511490,Held at rail
+300,gusts,1,218512583,Held at rail
+300,gusts,1,218513676,Held at rail
+300,gusts,1,218514769,Held at rail
+300,gusts,1,218515862,Held at rail
+300,gusts,1,218516955,Held at rail
+300,gusts,1,218518048,Held at rail
+300,gusts,1,218519141,Held at rail
+300,gusts,1,218520234,Held at rail
+300,gusts,1,218521327,Held at rail
+300,gusts,1,218522420,Held at rail
+300,gusts,1,218523513,Held at rail
+300,gusts,1,218524606,Held at rail
+300,gusts,1,218525699,Held at rail
+300,gusts,1,218526792,Held at rail
+300,gusts,1,218527885,Held at rail
+300,gusts,1,218528978,Held at rail
+300,gusts,1,218530071,Held at rail
+300,gusts,1,218531164,Held at rail
+300,gusts,1,218532257,Held at rail
+300,gusts,1,218533350,Held at rail
+300,gusts,1,218534443,Held at rail
+300,gusts,1,218535536,Held at rail
+300,gusts,1,218536629,Held at rail
+300,gusts,1,218537722,Held at rail
+300,gusts,1,218538815,Held at rail
+300,gusts,1,218539908,Held at rail
+300,gusts,1,218541001,Held at rail
+300,gusts,1,218542094,Held at rail
+300,gusts,1,218543187,Held at rail
+300,gusts,1,218544280,Held at rail
+300,gusts,1,218545373,Held at rail
+300,gusts,1,218546466,Held at rail
+300,gusts,1,218547559,Held at rail
+300,gusts,1,218548652,Held at rail
+300,gusts,1,218549745,Held at rail
+300,gusts,1,218550838,Held at rail
+300,gusts,1,218551931,Held at rail
+300,gusts,1,218553024,Held at rail
+300,gusts,1,218554117,Held at rail
+300,gusts,1,218555210,Held at rail
+300,gusts,1,218556303,Held at rail
+300,gusts,1,218557396,Held at rail
+300,motor_loss,0,217669189,Abort · Propulsion
+300,motor_loss,0,217670282,Abort · Propulsion
+300,motor_loss,0,217671375,Abort · Propulsion
+300,motor_loss,0,217672468,Abort · Propulsion
+300,motor_loss,0,217673561,Abort · Propulsion
+300,motor_loss,0,217674654,Abort · Propulsion
+300,motor_loss,0,217675747,Abort · Propulsion
+300,motor_loss,0,217676840,Abort · Propulsion
+300,motor_loss,0,217677933,Abort · Propulsion
+300,motor_loss,0,217679026,Abort · Propulsion
+300,motor_loss,0,217680119,Abort · Propulsion
+300,motor_loss,0,217681212,Abort · Propulsion
+300,motor_loss,0,217682305,Abort · Propulsion
+300,motor_loss,0,217683398,Abort · Propulsion
+300,motor_loss,0,217684491,Abort · Propulsion
+300,motor_loss,0,217685584,Abort · Propulsion
+300,motor_loss,0,217686677,Abort · Propulsion
+300,motor_loss,0,217687770,Abort · Propulsion
+300,motor_loss,0,217688863,Abort · Propulsion
+300,motor_loss,0,217689956,Abort · Propulsion
+300,motor_loss,0,217691049,Abort · Propulsion
+300,motor_loss,0,217692142,Abort · Propulsion
+300,motor_loss,0,217693235,Abort · Propulsion
+300,motor_loss,0,217694328,Abort · Propulsion
+300,motor_loss,0,217695421,Abort · Propulsion
+300,motor_loss,0,217696514,Abort · Propulsion
+300,motor_loss,0,217697607,Abort · Propulsion
+300,motor_loss,0,217698700,Abort · Propulsion
+300,motor_loss,0,217699793,Abort · Propulsion
+300,motor_loss,0,217700886,Abort · Propulsion
+300,motor_loss,0,217701979,Abort · Propulsion
+300,motor_loss,0,217703072,Abort · Propulsion
+300,motor_loss,0,217704165,Abort · Propulsion
+300,motor_loss,0,217705258,Abort · Propulsion
+300,motor_loss,0,217706351,Abort · Propulsion
+300,motor_loss,0,217707444,Abort · Propulsion
+300,motor_loss,0,217708537,Abort · Propulsion
+300,motor_loss,0,217709630,Abort · Propulsion
+300,motor_loss,0,217710723,Abort · Propulsion
+300,motor_loss,0,217711816,Abort · Propulsion
+300,motor_loss,0,217712909,Abort · Propulsion
+300,motor_loss,0,217714002,Abort · Propulsion
+300,motor_loss,0,217715095,Abort · Propulsion
+300,motor_loss,0,217716188,Abort · Propulsion
+300,motor_loss,0,217717281,Abort · Propulsion
+300,motor_loss,0,217718374,Abort · Propulsion
+300,motor_loss,0,217719467,Abort · Propulsion
+300,motor_loss,0,217720560,Abort · Propulsion
+300,motor_loss,0,217721653,Abort · Propulsion
+300,motor_loss,0,217722746,Abort · Propulsion
+300,motor_loss,0,217723839,Abort · Propulsion
+300,motor_loss,0,217724932,Abort · Propulsion
+300,motor_loss,0,217726025,Abort · Propulsion
+300,motor_loss,0,217727118,Abort · Propulsion
+300,motor_loss,0,217728211,Abort · Propulsion
+300,motor_loss,0,217729304,Abort · Propulsion
+300,motor_loss,0,217730397,Abort · Propulsion
+300,motor_loss,0,217731490,Abort · Propulsion
+300,motor_loss,0,217732583,Abort · Propulsion
+300,motor_loss,0,217733676,Abort · Propulsion
+300,motor_loss,0,217734769,Abort · Propulsion
+300,motor_loss,0,217735862,Abort · Propulsion
+300,motor_loss,0,217736955,Abort · Propulsion
+300,motor_loss,0,217738048,Abort · Propulsion
+300,motor_loss,0,217739141,Abort · Propulsion
+300,motor_loss,0,217740234,Abort · Propulsion
+300,motor_loss,0,217741327,Abort · Propulsion
+300,motor_loss,0,217742420,Abort · Propulsion
+300,motor_loss,0,217743513,Abort · Propulsion
+300,motor_loss,0,217744606,Abort · Propulsion
+300,motor_loss,0,217745699,Abort · Propulsion
+300,motor_loss,0,217746792,Abort · Propulsion
+300,motor_loss,0,217747885,Abort · Propulsion
+300,motor_loss,0,217748978,Abort · Propulsion
+300,motor_loss,0,217750071,Abort · Propulsion
+300,motor_loss,0,217751164,Abort · Propulsion
+300,motor_loss,0,217752257,Abort · Propulsion
+300,motor_loss,0,217753350,Abort · Propulsion
+300,motor_loss,0,217754443,Abort · Propulsion
+300,motor_loss,0,217755536,Abort · Propulsion
+300,motor_loss,0,217756629,Abort · Propulsion
+300,motor_loss,0,217757722,Abort · Propulsion
+300,motor_loss,0,217758815,Abort · Propulsion
+300,motor_loss,0,217759908,Abort · Propulsion
+300,motor_loss,0,217761001,Abort · Propulsion
+300,motor_loss,0,217762094,Abort · Propulsion
+300,motor_loss,0,217763187,Abort · Propulsion
+300,motor_loss,0,217764280,Abort · Propulsion
+300,motor_loss,0,217765373,Abort · Propulsion
+300,motor_loss,0,217766466,Abort · Propulsion
+300,motor_loss,0,217767559,Abort · Propulsion
+300,motor_loss,0,217768652,Abort · Propulsion
+300,motor_loss,0,217769745,Abort · Propulsion
+300,motor_loss,0,217770838,Abort · Propulsion
+300,motor_loss,0,217771931,Abort · Propulsion
+300,motor_loss,0,217773024,Abort · Propulsion
+300,motor_loss,0,217774117,Abort · Propulsion
+300,motor_loss,0,217775210,Abort · Propulsion
+300,motor_loss,0,217776303,Abort · Propulsion
+300,motor_loss,0,217777396,Abort · Propulsion
+300,motor_loss,1,217669189,Abort · Propulsion
+300,motor_loss,1,217670282,Abort · Propulsion
+300,motor_loss,1,217671375,Abort · Propulsion
+300,motor_loss,1,217672468,Abort · Propulsion
+300,motor_loss,1,217673561,Abort · Propulsion
+300,motor_loss,1,217674654,Abort · Propulsion
+300,motor_loss,1,217675747,Abort · Propulsion
+300,motor_loss,1,217676840,Abort · Propulsion
+300,motor_loss,1,217677933,Abort · Propulsion
+300,motor_loss,1,217679026,Abort · Propulsion
+300,motor_loss,1,217680119,Abort · Propulsion
+300,motor_loss,1,217681212,Abort · Propulsion
+300,motor_loss,1,217682305,Abort · Propulsion
+300,motor_loss,1,217683398,Abort · Propulsion
+300,motor_loss,1,217684491,Abort · Propulsion
+300,motor_loss,1,217685584,Abort · Propulsion
+300,motor_loss,1,217686677,Abort · Propulsion
+300,motor_loss,1,217687770,Abort · Propulsion
+300,motor_loss,1,217688863,Abort · Propulsion
+300,motor_loss,1,217689956,Abort · Propulsion
+300,motor_loss,1,217691049,Abort · Propulsion
+300,motor_loss,1,217692142,Abort · Propulsion
+300,motor_loss,1,217693235,Abort · Propulsion
+300,motor_loss,1,217694328,Abort · Propulsion
+300,motor_loss,1,217695421,Abort · Propulsion
+300,motor_loss,1,217696514,Abort · Propulsion
+300,motor_loss,1,217697607,Abort · Propulsion
+300,motor_loss,1,217698700,Abort · Propulsion
+300,motor_loss,1,217699793,Abort · Propulsion
+300,motor_loss,1,217700886,Abort · Propulsion
+300,motor_loss,1,217701979,Abort · Propulsion
+300,motor_loss,1,217703072,Abort · Propulsion
+300,motor_loss,1,217704165,Abort · Propulsion
+300,motor_loss,1,217705258,Abort · Propulsion
+300,motor_loss,1,217706351,Abort · Propulsion
+300,motor_loss,1,217707444,Abort · Propulsion
+300,motor_loss,1,217708537,Abort · Propulsion
+300,motor_loss,1,217709630,Abort · Propulsion
+300,motor_loss,1,217710723,Abort · Propulsion
+300,motor_loss,1,217711816,Abort · Propulsion
+300,motor_loss,1,217712909,Abort · Propulsion
+300,motor_loss,1,217714002,Abort · Propulsion
+300,motor_loss,1,217715095,Abort · Propulsion
+300,motor_loss,1,217716188,Abort · Propulsion
+300,motor_loss,1,217717281,Abort · Propulsion
+300,motor_loss,1,217718374,Abort · Propulsion
+300,motor_loss,1,217719467,Abort · Propulsion
+300,motor_loss,1,217720560,Abort · Propulsion
+300,motor_loss,1,217721653,Abort · Propulsion
+300,motor_loss,1,217722746,Abort · Propulsion
+300,motor_loss,1,217723839,Abort · Propulsion
+300,motor_loss,1,217724932,Abort · Propulsion
+300,motor_loss,1,217726025,Abort · Propulsion
+300,motor_loss,1,217727118,Abort · Propulsion
+300,motor_loss,1,217728211,Abort · Propulsion
+300,motor_loss,1,217729304,Abort · Propulsion
+300,motor_loss,1,217730397,Abort · Propulsion
+300,motor_loss,1,217731490,Abort · Propulsion
+300,motor_loss,1,217732583,Abort · Propulsion
+300,motor_loss,1,217733676,Abort · Propulsion
+300,motor_loss,1,217734769,Abort · Propulsion
+300,motor_loss,1,217735862,Abort · Propulsion
+300,motor_loss,1,217736955,Abort · Propulsion
+300,motor_loss,1,217738048,Abort · Propulsion
+300,motor_loss,1,217739141,Abort · Propulsion
+300,motor_loss,1,217740234,Abort · Propulsion
+300,motor_loss,1,217741327,Abort · Propulsion
+300,motor_loss,1,217742420,Abort · Propulsion
+300,motor_loss,1,217743513,Abort · Propulsion
+300,motor_loss,1,217744606,Abort · Propulsion
+300,motor_loss,1,217745699,Abort · Propulsion
+300,motor_loss,1,217746792,Abort · Propulsion
+300,motor_loss,1,217747885,Abort · Propulsion
+300,motor_loss,1,217748978,Abort · Propulsion
+300,motor_loss,1,217750071,Abort · Propulsion
+300,motor_loss,1,217751164,Abort · Propulsion
+300,motor_loss,1,217752257,Abort · Propulsion
+300,motor_loss,1,217753350,Abort · Propulsion
+300,motor_loss,1,217754443,Abort · Propulsion
+300,motor_loss,1,217755536,Abort · Propulsion
+300,motor_loss,1,217756629,Abort · Propulsion
+300,motor_loss,1,217757722,Abort · Propulsion
+300,motor_loss,1,217758815,Abort · Propulsion
+300,motor_loss,1,217759908,Abort · Propulsion
+300,motor_loss,1,217761001,Abort · Propulsion
+300,motor_loss,1,217762094,Abort · Propulsion
+300,motor_loss,1,217763187,Abort · Propulsion
+300,motor_loss,1,217764280,Abort · Propulsion
+300,motor_loss,1,217765373,Abort · Propulsion
+300,motor_loss,1,217766466,Abort · Propulsion
+300,motor_loss,1,217767559,Abort · Propulsion
+300,motor_loss,1,217768652,Abort · Propulsion
+300,motor_loss,1,217769745,Abort · Propulsion
+300,motor_loss,1,217770838,Abort · Propulsion
+300,motor_loss,1,217771931,Abort · Propulsion
+300,motor_loss,1,217773024,Abort · Propulsion
+300,motor_loss,1,217774117,Abort · Propulsion
+300,motor_loss,1,217775210,Abort · Propulsion
+300,motor_loss,1,217776303,Abort · Propulsion
+300,motor_loss,1,217777396,Abort · Propulsion
+300,outage,0,217929189,Abort · Brake reserve
+300,outage,0,217930282,Abort · Brake reserve
+300,outage,0,217931375,Abort · Brake reserve
+300,outage,0,217932468,Abort · Brake reserve
+300,outage,0,217933561,Abort · Brake reserve
+300,outage,0,217934654,Abort · Brake reserve
+300,outage,0,217935747,Abort · Brake reserve
+300,outage,0,217936840,Abort · Brake reserve
+300,outage,0,217937933,Abort · Brake reserve
+300,outage,0,217939026,Abort · Brake reserve
+300,outage,0,217940119,Abort · Brake reserve
+300,outage,0,217941212,Abort · Brake reserve
+300,outage,0,217942305,Abort · Brake reserve
+300,outage,0,217943398,Abort · Brake reserve
+300,outage,0,217944491,Abort · Brake reserve
+300,outage,0,217945584,Abort · Brake reserve
+300,outage,0,217946677,Abort · Brake reserve
+300,outage,0,217947770,Abort · Brake reserve
+300,outage,0,217948863,Abort · Brake reserve
+300,outage,0,217949956,Abort · Brake reserve
+300,outage,0,217951049,Abort · Brake reserve
+300,outage,0,217952142,Abort · Brake reserve
+300,outage,0,217953235,Abort · Brake reserve
+300,outage,0,217954328,Abort · Brake reserve
+300,outage,0,217955421,Abort · Brake reserve
+300,outage,0,217956514,Abort · Brake reserve
+300,outage,0,217957607,Abort · Brake reserve
+300,outage,0,217958700,Abort · Brake reserve
+300,outage,0,217959793,Abort · Brake reserve
+300,outage,0,217960886,Abort · Brake reserve
+300,outage,0,217961979,Abort · Brake reserve
+300,outage,0,217963072,Abort · Brake reserve
+300,outage,0,217964165,Abort · Brake reserve
+300,outage,0,217965258,Abort · Brake reserve
+300,outage,0,217966351,Abort · Brake reserve
+300,outage,0,217967444,Abort · Brake reserve
+300,outage,0,217968537,Abort · Brake reserve
+300,outage,0,217969630,Abort · Brake reserve
+300,outage,0,217970723,Abort · Brake reserve
+300,outage,0,217971816,Abort · Brake reserve
+300,outage,0,217972909,Abort · Brake reserve
+300,outage,0,217974002,Abort · Brake reserve
+300,outage,0,217975095,Abort · Brake reserve
+300,outage,0,217976188,Abort · Brake reserve
+300,outage,0,217977281,Abort · Brake reserve
+300,outage,0,217978374,Abort · Brake reserve
+300,outage,0,217979467,Abort · Brake reserve
+300,outage,0,217980560,Abort · Brake reserve
+300,outage,0,217981653,Abort · Brake reserve
+300,outage,0,217982746,Abort · Brake reserve
+300,outage,0,217983839,Abort · Brake reserve
+300,outage,0,217984932,Abort · Brake reserve
+300,outage,0,217986025,Abort · Brake reserve
+300,outage,0,217987118,Abort · Brake reserve
+300,outage,0,217988211,Abort · Brake reserve
+300,outage,0,217989304,Abort · Brake reserve
+300,outage,0,217990397,Abort · Brake reserve
+300,outage,0,217991490,Abort · Brake reserve
+300,outage,0,217992583,Abort · Brake reserve
+300,outage,0,217993676,Abort · Brake reserve
+300,outage,0,217994769,Abort · Brake reserve
+300,outage,0,217995862,Abort · Brake reserve
+300,outage,0,217996955,Abort · Brake reserve
+300,outage,0,217998048,Abort · Brake reserve
+300,outage,0,217999141,Abort · Brake reserve
+300,outage,0,218000234,Abort · Brake reserve
+300,outage,0,218001327,Abort · Brake reserve
+300,outage,0,218002420,Abort · Brake reserve
+300,outage,0,218003513,Abort · Brake reserve
+300,outage,0,218004606,Abort · Brake reserve
+300,outage,0,218005699,Abort · Brake reserve
+300,outage,0,218006792,Abort · Brake reserve
+300,outage,0,218007885,Abort · Brake reserve
+300,outage,0,218008978,Abort · Brake reserve
+300,outage,0,218010071,Abort · Brake reserve
+300,outage,0,218011164,Abort · Brake reserve
+300,outage,0,218012257,Abort · Brake reserve
+300,outage,0,218013350,Abort · Brake reserve
+300,outage,0,218014443,Abort · Brake reserve
+300,outage,0,218015536,Abort · Brake reserve
+300,outage,0,218016629,Abort · Brake reserve
+300,outage,0,218017722,Abort · Brake reserve
+300,outage,0,218018815,Abort · Brake reserve
+300,outage,0,218019908,Abort · Brake reserve
+300,outage,0,218021001,Abort · Brake reserve
+300,outage,0,218022094,Abort · Brake reserve
+300,outage,0,218023187,Abort · Brake reserve
+300,outage,0,218024280,Abort · Brake reserve
+300,outage,0,218025373,Abort · Brake reserve
+300,outage,0,218026466,Abort · Brake reserve
+300,outage,0,218027559,Abort · Brake reserve
+300,outage,0,218028652,Abort · Brake reserve
+300,outage,0,218029745,Abort · Brake reserve
+300,outage,0,218030838,Abort · Brake reserve
+300,outage,0,218031931,Abort · Brake reserve
+300,outage,0,218033024,Abort · Brake reserve
+300,outage,0,218034117,Abort · Approach unsafe
+300,outage,0,218035210,Abort · Brake reserve
+300,outage,0,218036303,Abort · Brake reserve
+300,outage,0,218037396,Abort · Brake reserve
+300,outage,1,217929189,Abort · Track lost
+300,outage,1,217930282,Abort · Track lost
+300,outage,1,217931375,Abort · Track lost
+300,outage,1,217932468,Abort · Track lost
+300,outage,1,217933561,Abort · Track lost
+300,outage,1,217934654,Abort · Track lost
+300,outage,1,217935747,Abort · Track lost
+300,outage,1,217936840,Abort · Track lost
+300,outage,1,217937933,Abort · Track lost
+300,outage,1,217939026,Abort · Track lost
+300,outage,1,217940119,Abort · Track lost
+300,outage,1,217941212,Abort · Track lost
+300,outage,1,217942305,Abort · Track lost
+300,outage,1,217943398,Abort · Track lost
+300,outage,1,217944491,Abort · Track lost
+300,outage,1,217945584,Abort · Track lost
+300,outage,1,217946677,Abort · Track lost
+300,outage,1,217947770,Abort · Track lost
+300,outage,1,217948863,Abort · Track lost
+300,outage,1,217949956,Abort · Track lost
+300,outage,1,217951049,Abort · Track lost
+300,outage,1,217952142,Abort · Track lost
+300,outage,1,217953235,Abort · Track lost
+300,outage,1,217954328,Abort · Track lost
+300,outage,1,217955421,Abort · Track lost
+300,outage,1,217956514,Abort · Track lost
+300,outage,1,217957607,Abort · Track lost
+300,outage,1,217958700,Abort · Track lost
+300,outage,1,217959793,Abort · Track lost
+300,outage,1,217960886,Abort · Track lost
+300,outage,1,217961979,Abort · Track lost
+300,outage,1,217963072,Abort · Track lost
+300,outage,1,217964165,Abort · Track lost
+300,outage,1,217965258,Abort · Track lost
+300,outage,1,217966351,Abort · Track lost
+300,outage,1,217967444,Abort · Track lost
+300,outage,1,217968537,Abort · Track lost
+300,outage,1,217969630,Abort · Track lost
+300,outage,1,217970723,Abort · Track lost
+300,outage,1,217971816,Abort · Track lost
+300,outage,1,217972909,Abort · Track lost
+300,outage,1,217974002,Abort · Track lost
+300,outage,1,217975095,Abort · Track lost
+300,outage,1,217976188,Abort · Track lost
+300,outage,1,217977281,Abort · Track lost
+300,outage,1,217978374,Abort · Track lost
+300,outage,1,217979467,Abort · Track lost
+300,outage,1,217980560,Abort · Track lost
+300,outage,1,217981653,Abort · Track lost
+300,outage,1,217982746,Abort · Track lost
+300,outage,1,217983839,Abort · Track lost
+300,outage,1,217984932,Abort · Track lost
+300,outage,1,217986025,Abort · Track lost
+300,outage,1,217987118,Abort · Track lost
+300,outage,1,217988211,Abort · Track lost
+300,outage,1,217989304,Abort · Track lost
+300,outage,1,217990397,Abort · Track lost
+300,outage,1,217991490,Abort · Track lost
+300,outage,1,217992583,Abort · Track lost
+300,outage,1,217993676,Abort · Track lost
+300,outage,1,217994769,Abort · Track lost
+300,outage,1,217995862,Abort · Track lost
+300,outage,1,217996955,Abort · Track lost
+300,outage,1,217998048,Abort · Track lost
+300,outage,1,217999141,Abort · Track lost
+300,outage,1,218000234,Abort · Track lost
+300,outage,1,218001327,Abort · Track lost
+300,outage,1,218002420,Abort · Track lost
+300,outage,1,218003513,Abort · Track lost
+300,outage,1,218004606,Abort · Track lost
+300,outage,1,218005699,Abort · Track lost
+300,outage,1,218006792,Abort · Track lost
+300,outage,1,218007885,Abort · Track lost
+300,outage,1,218008978,Abort · Track lost
+300,outage,1,218010071,Abort · Track lost
+300,outage,1,218011164,Abort · Track lost
+300,outage,1,218012257,Abort · Track lost
+300,outage,1,218013350,Abort · Track lost
+300,outage,1,218014443,Abort · Track lost
+300,outage,1,218015536,Abort · Track lost
+300,outage,1,218016629,Abort · Track lost
+300,outage,1,218017722,Abort · Track lost
+300,outage,1,218018815,Abort · Track lost
+300,outage,1,218019908,Abort · Track lost
+300,outage,1,218021001,Abort · Track lost
+300,outage,1,218022094,Abort · Track lost
+300,outage,1,218023187,Abort · Track lost
+300,outage,1,218024280,Abort · Track lost
+300,outage,1,218025373,Abort · Track lost
+300,outage,1,218026466,Abort · Track lost
+300,outage,1,218027559,Abort · Track lost
+300,outage,1,218028652,Abort · Track lost
+300,outage,1,218029745,Abort · Track lost
+300,outage,1,218030838,Abort · Track lost
+300,outage,1,218031931,Abort · Track lost
+300,outage,1,218033024,Abort · Track lost
+300,outage,1,218034117,Abort · Track lost
+300,outage,1,218035210,Abort · Track lost
+300,outage,1,218036303,Abort · Track lost
+300,outage,1,218037396,Abort · Track lost
+500,dim,0,218319189,Stable hover
+500,dim,0,218320282,Stable hover
+500,dim,0,218321375,Docked
+500,dim,0,218322468,Abort · Brake reserve
+500,dim,0,218323561,Abort · Approach unsafe
+500,dim,0,218324654,Stable hover
+500,dim,0,218325747,Stable hover
+500,dim,0,218326840,Docked
+500,dim,0,218327933,Abort · Brake reserve
+500,dim,0,218329026,Docked
+500,dim,0,218330119,Abort · Approach unsafe
+500,dim,0,218331212,Stable hover
+500,dim,0,218332305,Abort · Approach unsafe
+500,dim,0,218333398,Abort · Brake reserve
+500,dim,0,218334491,Stable hover
+500,dim,0,218335584,Stable hover
+500,dim,0,218336677,Stable hover
+500,dim,0,218337770,Docked
+500,dim,0,218338863,Abort · Brake reserve
+500,dim,0,218339956,Stable hover
+500,dim,0,218341049,Stable hover
+500,dim,0,218342142,Stable hover
+500,dim,0,218343235,Docked
+500,dim,0,218344328,Stable hover
+500,dim,0,218345421,Stable hover
+500,dim,0,218346514,Abort · Approach unsafe
+500,dim,0,218347607,Abort · Brake reserve
+500,dim,0,218348700,Abort · Brake reserve
+500,dim,0,218349793,Stable hover
+500,dim,0,218350886,Stable hover
+500,dim,0,218351979,Abort · Approach unsafe
+500,dim,0,218353072,Abort · Brake reserve
+500,dim,0,218354165,Abort · Brake reserve
+500,dim,0,218355258,Stable hover
+500,dim,0,218356351,Stable hover
+500,dim,0,218357444,Docked
+500,dim,0,218358537,Abort · Brake reserve
+500,dim,0,218359630,Stable hover
+500,dim,0,218360723,Stable hover
+500,dim,0,218361816,Stable hover
+500,dim,0,218362909,Abort · Brake reserve
+500,dim,0,218364002,Abort · Brake reserve
+500,dim,0,218365095,Stable hover
+500,dim,0,218366188,Abort · Approach unsafe
+500,dim,0,218367281,Abort · Brake reserve
+500,dim,0,218368374,Abort · Brake reserve
+500,dim,0,218369467,Abort · Brake reserve
+500,dim,0,218370560,Stable hover
+500,dim,0,218371653,Docked
+500,dim,0,218372746,Abort · Brake reserve
+500,dim,0,218373839,Abort · Brake reserve
+500,dim,0,218374932,Abort · Approach unsafe
+500,dim,0,218376025,Stable hover
+500,dim,0,218377118,Docked
+500,dim,0,218378211,Abort · Brake reserve
+500,dim,0,218379304,Abort · Brake reserve
+500,dim,0,218380397,Abort · Approach unsafe
+500,dim,0,218381490,Stable hover
+500,dim,0,218382583,Stable hover
+500,dim,0,218383676,Abort · Brake reserve
+500,dim,0,218384769,Abort · Brake reserve
+500,dim,0,218385862,Docked
+500,dim,0,218386955,Stable hover
+500,dim,0,218388048,Abort · Brake reserve
+500,dim,0,218389141,Abort · Approach unsafe
+500,dim,0,218390234,Abort · Brake reserve
+500,dim,0,218391327,Docked
+500,dim,0,218392420,Stable hover
+500,dim,0,218393513,Abort · Brake reserve
+500,dim,0,218394606,Abort · Approach unsafe
+500,dim,0,218395699,Stable hover
+500,dim,0,218396792,Stable hover
+500,dim,0,218397885,Docked
+500,dim,0,218398978,Abort · Brake reserve
+500,dim,0,218400071,Docked
+500,dim,0,218401164,Stable hover
+500,dim,0,218402257,Stable hover
+500,dim,0,218403350,Abort · Approach unsafe
+500,dim,0,218404443,Abort · Brake reserve
+500,dim,0,218405536,Docked
+500,dim,0,218406629,Stable hover
+500,dim,0,218407722,Stable hover
+500,dim,0,218408815,Abort · Approach unsafe
+500,dim,0,218409908,Abort · Brake reserve
+500,dim,0,218411001,Abort · Brake reserve
+500,dim,0,218412094,Docked
+500,dim,0,218413187,Stable hover
+500,dim,0,218414280,Docked
+500,dim,0,218415373,Abort · Brake reserve
+500,dim,0,218416466,Stable hover
+500,dim,0,218417559,Abort · Approach unsafe
+500,dim,0,218418652,Stable hover
+500,dim,0,218419745,Docked
+500,dim,0,218420838,Abort · Brake reserve
+500,dim,0,218421931,Stable hover
+500,dim,0,218423024,Abort · Approach unsafe
+500,dim,0,218424117,Abort · Brake reserve
+500,dim,0,218425210,Abort · Brake reserve
+500,dim,0,218426303,Stable hover
+500,dim,0,218427396,Stable hover
+500,dim,1,218319189,Stable hover
+500,dim,1,218320282,Stable hover
+500,dim,1,218321375,Stable hover
+500,dim,1,218322468,Stable hover
+500,dim,1,218323561,Stable hover
+500,dim,1,218324654,Stable hover
+500,dim,1,218325747,Stable hover
+500,dim,1,218326840,Stable hover
+500,dim,1,218327933,Stable hover
+500,dim,1,218329026,Stable hover
+500,dim,1,218330119,Stable hover
+500,dim,1,218331212,Stable hover
+500,dim,1,218332305,Stable hover
+500,dim,1,218333398,Stable hover
+500,dim,1,218334491,Stable hover
+500,dim,1,218335584,Stable hover
+500,dim,1,218336677,Stable hover
+500,dim,1,218337770,Stable hover
+500,dim,1,218338863,Stable hover
+500,dim,1,218339956,Stable hover
+500,dim,1,218341049,Stable hover
+500,dim,1,218342142,Stable hover
+500,dim,1,218343235,Stable hover
+500,dim,1,218344328,Stable hover
+500,dim,1,218345421,Stable hover
+500,dim,1,218346514,Stable hover
+500,dim,1,218347607,Stable hover
+500,dim,1,218348700,Stable hover
+500,dim,1,218349793,Stable hover
+500,dim,1,218350886,Stable hover
+500,dim,1,218351979,Stable hover
+500,dim,1,218353072,Stable hover
+500,dim,1,218354165,Stable hover
+500,dim,1,218355258,Stable hover
+500,dim,1,218356351,Stable hover
+500,dim,1,218357444,Stable hover
+500,dim,1,218358537,Stable hover
+500,dim,1,218359630,Stable hover
+500,dim,1,218360723,Stable hover
+500,dim,1,218361816,Stable hover
+500,dim,1,218362909,Stable hover
+500,dim,1,218364002,Stable hover
+500,dim,1,218365095,Stable hover
+500,dim,1,218366188,Stable hover
+500,dim,1,218367281,Stable hover
+500,dim,1,218368374,Stable hover
+500,dim,1,218369467,Stable hover
+500,dim,1,218370560,Stable hover
+500,dim,1,218371653,Stable hover
+500,dim,1,218372746,Stable hover
+500,dim,1,218373839,Stable hover
+500,dim,1,218374932,Stable hover
+500,dim,1,218376025,Stable hover
+500,dim,1,218377118,Stable hover
+500,dim,1,218378211,Stable hover
+500,dim,1,218379304,Stable hover
+500,dim,1,218380397,Stable hover
+500,dim,1,218381490,Stable hover
+500,dim,1,218382583,Stable hover
+500,dim,1,218383676,Stable hover
+500,dim,1,218384769,Stable hover
+500,dim,1,218385862,Stable hover
+500,dim,1,218386955,Stable hover
+500,dim,1,218388048,Stable hover
+500,dim,1,218389141,Hard contact
+500,dim,1,218390234,Stable hover
+500,dim,1,218391327,Stable hover
+500,dim,1,218392420,Stable hover
+500,dim,1,218393513,Stable hover
+500,dim,1,218394606,Stable hover
+500,dim,1,218395699,Stable hover
+500,dim,1,218396792,Stable hover
+500,dim,1,218397885,Stable hover
+500,dim,1,218398978,Stable hover
+500,dim,1,218400071,Stable hover
+500,dim,1,218401164,Stable hover
+500,dim,1,218402257,Stable hover
+500,dim,1,218403350,Stable hover
+500,dim,1,218404443,Stable hover
+500,dim,1,218405536,Stable hover
+500,dim,1,218406629,Stable hover
+500,dim,1,218407722,Stable hover
+500,dim,1,218408815,Stable hover
+500,dim,1,218409908,Stable hover
+500,dim,1,218411001,Stable hover
+500,dim,1,218412094,Stable hover
+500,dim,1,218413187,Stable hover
+500,dim,1,218414280,Stable hover
+500,dim,1,218415373,Stable hover
+500,dim,1,218416466,Stable hover
+500,dim,1,218417559,Stable hover
+500,dim,1,218418652,Stable hover
+500,dim,1,218419745,Stable hover
+500,dim,1,218420838,Stable hover
+500,dim,1,218421931,Stable hover
+500,dim,1,218423024,Stable hover
+500,dim,1,218424117,Stable hover
+500,dim,1,218425210,Stable hover
+500,dim,1,218426303,Stable hover
+500,dim,1,218427396,Stable hover
+500,gusts,0,218579189,Abort · Approach unsafe
+500,gusts,0,218580282,Abort · Approach unsafe
+500,gusts,0,218581375,Abort · Approach unsafe
+500,gusts,0,218582468,Abort · Approach unsafe
+500,gusts,0,218583561,Abort · Approach unsafe
+500,gusts,0,218584654,Abort · Approach unsafe
+500,gusts,0,218585747,Abort · Approach unsafe
+500,gusts,0,218586840,Abort · Approach unsafe
+500,gusts,0,218587933,Abort · Approach unsafe
+500,gusts,0,218589026,Abort · Approach unsafe
+500,gusts,0,218590119,Abort · Approach unsafe
+500,gusts,0,218591212,Abort · Approach unsafe
+500,gusts,0,218592305,Abort · Approach unsafe
+500,gusts,0,218593398,Abort · Approach unsafe
+500,gusts,0,218594491,Abort · Approach unsafe
+500,gusts,0,218595584,Abort · Approach unsafe
+500,gusts,0,218596677,Abort · Approach unsafe
+500,gusts,0,218597770,Roof strike
+500,gusts,0,218598863,Abort · Approach unsafe
+500,gusts,0,218599956,Roof strike
+500,gusts,0,218601049,Abort · Approach unsafe
+500,gusts,0,218602142,Abort · Approach unsafe
+500,gusts,0,218603235,Abort · Approach unsafe
+500,gusts,0,218604328,Abort · Approach unsafe
+500,gusts,0,218605421,Abort · Approach unsafe
+500,gusts,0,218606514,Abort · Approach unsafe
+500,gusts,0,218607607,Abort · Approach unsafe
+500,gusts,0,218608700,Abort · Approach unsafe
+500,gusts,0,218609793,Abort · Approach unsafe
+500,gusts,0,218610886,Abort · Approach unsafe
+500,gusts,0,218611979,Abort · Approach unsafe
+500,gusts,0,218613072,Roof strike
+500,gusts,0,218614165,Abort · Approach unsafe
+500,gusts,0,218615258,Abort · Approach unsafe
+500,gusts,0,218616351,Abort · Approach unsafe
+500,gusts,0,218617444,Abort · Approach unsafe
+500,gusts,0,218618537,Abort · Approach unsafe
+500,gusts,0,218619630,Abort · Approach unsafe
+500,gusts,0,218620723,Abort · Approach unsafe
+500,gusts,0,218621816,Abort · Approach unsafe
+500,gusts,0,218622909,Abort · Approach unsafe
+500,gusts,0,218624002,Abort · Approach unsafe
+500,gusts,0,218625095,Abort · Approach unsafe
+500,gusts,0,218626188,Abort · Approach unsafe
+500,gusts,0,218627281,Abort · Approach unsafe
+500,gusts,0,218628374,Abort · Approach unsafe
+500,gusts,0,218629467,Abort · Approach unsafe
+500,gusts,0,218630560,Abort · Approach unsafe
+500,gusts,0,218631653,Abort · Approach unsafe
+500,gusts,0,218632746,Abort · Approach unsafe
+500,gusts,0,218633839,Roof strike
+500,gusts,0,218634932,Abort · Approach unsafe
+500,gusts,0,218636025,Abort · Approach unsafe
+500,gusts,0,218637118,Abort · Approach unsafe
+500,gusts,0,218638211,Abort · Approach unsafe
+500,gusts,0,218639304,Abort · Approach unsafe
+500,gusts,0,218640397,Abort · Approach unsafe
+500,gusts,0,218641490,Abort · Approach unsafe
+500,gusts,0,218642583,Abort · Approach unsafe
+500,gusts,0,218643676,Abort · Approach unsafe
+500,gusts,0,218644769,Abort · Approach unsafe
+500,gusts,0,218645862,Abort · Approach unsafe
+500,gusts,0,218646955,Abort · Approach unsafe
+500,gusts,0,218648048,Abort · Approach unsafe
+500,gusts,0,218649141,Abort · Approach unsafe
+500,gusts,0,218650234,Abort · Approach unsafe
+500,gusts,0,218651327,Abort · Approach unsafe
+500,gusts,0,218652420,Abort · Approach unsafe
+500,gusts,0,218653513,Abort · Approach unsafe
+500,gusts,0,218654606,Abort · Approach unsafe
+500,gusts,0,218655699,Abort · Approach unsafe
+500,gusts,0,218656792,Abort · Approach unsafe
+500,gusts,0,218657885,Abort · Approach unsafe
+500,gusts,0,218658978,Abort · Approach unsafe
+500,gusts,0,218660071,Abort · Approach unsafe
+500,gusts,0,218661164,Abort · Approach unsafe
+500,gusts,0,218662257,Abort · Approach unsafe
+500,gusts,0,218663350,Abort · Approach unsafe
+500,gusts,0,218664443,Abort · Approach unsafe
+500,gusts,0,218665536,Abort · Approach unsafe
+500,gusts,0,218666629,Abort · Approach unsafe
+500,gusts,0,218667722,Abort · Approach unsafe
+500,gusts,0,218668815,Abort · Approach unsafe
+500,gusts,0,218669908,Abort · Approach unsafe
+500,gusts,0,218671001,Abort · Approach unsafe
+500,gusts,0,218672094,Abort · Approach unsafe
+500,gusts,0,218673187,Abort · Approach unsafe
+500,gusts,0,218674280,Abort · Approach unsafe
+500,gusts,0,218675373,Abort · Approach unsafe
+500,gusts,0,218676466,Abort · Approach unsafe
+500,gusts,0,218677559,Abort · Approach unsafe
+500,gusts,0,218678652,Abort · Approach unsafe
+500,gusts,0,218679745,Abort · Approach unsafe
+500,gusts,0,218680838,Abort · Approach unsafe
+500,gusts,0,218681931,Abort · Approach unsafe
+500,gusts,0,218683024,Abort · Approach unsafe
+500,gusts,0,218684117,Roof strike
+500,gusts,0,218685210,Abort · Approach unsafe
+500,gusts,0,218686303,Abort · Approach unsafe
+500,gusts,0,218687396,Abort · Approach unsafe
+500,gusts,1,218579189,Held at rail
+500,gusts,1,218580282,Held at rail
+500,gusts,1,218581375,Held at rail
+500,gusts,1,218582468,Held at rail
+500,gusts,1,218583561,Held at rail
+500,gusts,1,218584654,Held at rail
+500,gusts,1,218585747,Held at rail
+500,gusts,1,218586840,Held at rail
+500,gusts,1,218587933,Held at rail
+500,gusts,1,218589026,Held at rail
+500,gusts,1,218590119,Held at rail
+500,gusts,1,218591212,Held at rail
+500,gusts,1,218592305,Held at rail
+500,gusts,1,218593398,Held at rail
+500,gusts,1,218594491,Held at rail
+500,gusts,1,218595584,Held at rail
+500,gusts,1,218596677,Held at rail
+500,gusts,1,218597770,Held at rail
+500,gusts,1,218598863,Held at rail
+500,gusts,1,218599956,Held at rail
+500,gusts,1,218601049,Held at rail
+500,gusts,1,218602142,Held at rail
+500,gusts,1,218603235,Held at rail
+500,gusts,1,218604328,Held at rail
+500,gusts,1,218605421,Held at rail
+500,gusts,1,218606514,Held at rail
+500,gusts,1,218607607,Held at rail
+500,gusts,1,218608700,Held at rail
+500,gusts,1,218609793,Held at rail
+500,gusts,1,218610886,Held at rail
+500,gusts,1,218611979,Held at rail
+500,gusts,1,218613072,Held at rail
+500,gusts,1,218614165,Held at rail
+500,gusts,1,218615258,Held at rail
+500,gusts,1,218616351,Held at rail
+500,gusts,1,218617444,Held at rail
+500,gusts,1,218618537,Held at rail
+500,gusts,1,218619630,Held at rail
+500,gusts,1,218620723,Held at rail
+500,gusts,1,218621816,Held at rail
+500,gusts,1,218622909,Held at rail
+500,gusts,1,218624002,Held at rail
+500,gusts,1,218625095,Held at rail
+500,gusts,1,218626188,Held at rail
+500,gusts,1,218627281,Held at rail
+500,gusts,1,218628374,Held at rail
+500,gusts,1,218629467,Held at rail
+500,gusts,1,218630560,Held at rail
+500,gusts,1,218631653,Held at rail
+500,gusts,1,218632746,Held at rail
+500,gusts,1,218633839,Held at rail
+500,gusts,1,218634932,Held at rail
+500,gusts,1,218636025,Held at rail
+500,gusts,1,218637118,Held at rail
+500,gusts,1,218638211,Held at rail
+500,gusts,1,218639304,Held at rail
+500,gusts,1,218640397,Held at rail
+500,gusts,1,218641490,Held at rail
+500,gusts,1,218642583,Held at rail
+500,gusts,1,218643676,Held at rail
+500,gusts,1,218644769,Held at rail
+500,gusts,1,218645862,Held at rail
+500,gusts,1,218646955,Held at rail
+500,gusts,1,218648048,Held at rail
+500,gusts,1,218649141,Held at rail
+500,gusts,1,218650234,Held at rail
+500,gusts,1,218651327,Held at rail
+500,gusts,1,218652420,Held at rail
+500,gusts,1,218653513,Held at rail
+500,gusts,1,218654606,Held at rail
+500,gusts,1,218655699,Held at rail
+500,gusts,1,218656792,Held at rail
+500,gusts,1,218657885,Held at rail
+500,gusts,1,218658978,Held at rail
+500,gusts,1,218660071,Held at rail
+500,gusts,1,218661164,Held at rail
+500,gusts,1,218662257,Held at rail
+500,gusts,1,218663350,Held at rail
+500,gusts,1,218664443,Held at rail
+500,gusts,1,218665536,Held at rail
+500,gusts,1,218666629,Held at rail
+500,gusts,1,218667722,Held at rail
+500,gusts,1,218668815,Held at rail
+500,gusts,1,218669908,Held at rail
+500,gusts,1,218671001,Held at rail
+500,gusts,1,218672094,Held at rail
+500,gusts,1,218673187,Held at rail
+500,gusts,1,218674280,Held at rail
+500,gusts,1,218675373,Held at rail
+500,gusts,1,218676466,Held at rail
+500,gusts,1,218677559,Held at rail
+500,gusts,1,218678652,Held at rail
+500,gusts,1,218679745,Held at rail
+500,gusts,1,218680838,Held at rail
+500,gusts,1,218681931,Held at rail
+500,gusts,1,218683024,Held at rail
+500,gusts,1,218684117,Held at rail
+500,gusts,1,218685210,Held at rail
+500,gusts,1,218686303,Held at rail
+500,gusts,1,218687396,Held at rail
+500,motor_loss,0,217799189,Abort · Propulsion
+500,motor_loss,0,217800282,Abort · Propulsion
+500,motor_loss,0,217801375,Abort · Propulsion
+500,motor_loss,0,217802468,Abort · Propulsion
+500,motor_loss,0,217803561,Abort · Propulsion
+500,motor_loss,0,217804654,Abort · Propulsion
+500,motor_loss,0,217805747,Abort · Propulsion
+500,motor_loss,0,217806840,Abort · Propulsion
+500,motor_loss,0,217807933,Abort · Propulsion
+500,motor_loss,0,217809026,Abort · Propulsion
+500,motor_loss,0,217810119,Abort · Propulsion
+500,motor_loss,0,217811212,Abort · Propulsion
+500,motor_loss,0,217812305,Abort · Propulsion
+500,motor_loss,0,217813398,Abort · Propulsion
+500,motor_loss,0,217814491,Abort · Propulsion
+500,motor_loss,0,217815584,Abort · Propulsion
+500,motor_loss,0,217816677,Abort · Propulsion
+500,motor_loss,0,217817770,Abort · Propulsion
+500,motor_loss,0,217818863,Abort · Propulsion
+500,motor_loss,0,217819956,Abort · Propulsion
+500,motor_loss,0,217821049,Abort · Propulsion
+500,motor_loss,0,217822142,Abort · Propulsion
+500,motor_loss,0,217823235,Abort · Propulsion
+500,motor_loss,0,217824328,Abort · Propulsion
+500,motor_loss,0,217825421,Abort · Propulsion
+500,motor_loss,0,217826514,Abort · Propulsion
+500,motor_loss,0,217827607,Abort · Propulsion
+500,motor_loss,0,217828700,Abort · Propulsion
+500,motor_loss,0,217829793,Abort · Propulsion
+500,motor_loss,0,217830886,Abort · Propulsion
+500,motor_loss,0,217831979,Abort · Propulsion
+500,motor_loss,0,217833072,Abort · Propulsion
+500,motor_loss,0,217834165,Abort · Propulsion
+500,motor_loss,0,217835258,Abort · Propulsion
+500,motor_loss,0,217836351,Abort · Propulsion
+500,motor_loss,0,217837444,Abort · Propulsion
+500,motor_loss,0,217838537,Abort · Propulsion
+500,motor_loss,0,217839630,Abort · Propulsion
+500,motor_loss,0,217840723,Abort · Propulsion
+500,motor_loss,0,217841816,Abort · Propulsion
+500,motor_loss,0,217842909,Abort · Propulsion
+500,motor_loss,0,217844002,Abort · Propulsion
+500,motor_loss,0,217845095,Abort · Propulsion
+500,motor_loss,0,217846188,Abort · Propulsion
+500,motor_loss,0,217847281,Abort · Propulsion
+500,motor_loss,0,217848374,Abort · Propulsion
+500,motor_loss,0,217849467,Abort · Propulsion
+500,motor_loss,0,217850560,Abort · Propulsion
+500,motor_loss,0,217851653,Abort · Propulsion
+500,motor_loss,0,217852746,Abort · Propulsion
+500,motor_loss,0,217853839,Abort · Propulsion
+500,motor_loss,0,217854932,Abort · Propulsion
+500,motor_loss,0,217856025,Abort · Propulsion
+500,motor_loss,0,217857118,Abort · Propulsion
+500,motor_loss,0,217858211,Abort · Propulsion
+500,motor_loss,0,217859304,Abort · Propulsion
+500,motor_loss,0,217860397,Abort · Propulsion
+500,motor_loss,0,217861490,Abort · Propulsion
+500,motor_loss,0,217862583,Abort · Propulsion
+500,motor_loss,0,217863676,Abort · Propulsion
+500,motor_loss,0,217864769,Abort · Propulsion
+500,motor_loss,0,217865862,Abort · Propulsion
+500,motor_loss,0,217866955,Abort · Propulsion
+500,motor_loss,0,217868048,Abort · Propulsion
+500,motor_loss,0,217869141,Abort · Propulsion
+500,motor_loss,0,217870234,Abort · Propulsion
+500,motor_loss,0,217871327,Abort · Propulsion
+500,motor_loss,0,217872420,Abort · Propulsion
+500,motor_loss,0,217873513,Abort · Propulsion
+500,motor_loss,0,217874606,Abort · Propulsion
+500,motor_loss,0,217875699,Abort · Propulsion
+500,motor_loss,0,217876792,Abort · Propulsion
+500,motor_loss,0,217877885,Abort · Propulsion
+500,motor_loss,0,217878978,Abort · Propulsion
+500,motor_loss,0,217880071,Abort · Propulsion
+500,motor_loss,0,217881164,Abort · Propulsion
+500,motor_loss,0,217882257,Abort · Propulsion
+500,motor_loss,0,217883350,Abort · Propulsion
+500,motor_loss,0,217884443,Abort · Propulsion
+500,motor_loss,0,217885536,Abort · Propulsion
+500,motor_loss,0,217886629,Abort · Propulsion
+500,motor_loss,0,217887722,Abort · Propulsion
+500,motor_loss,0,217888815,Abort · Propulsion
+500,motor_loss,0,217889908,Abort · Propulsion
+500,motor_loss,0,217891001,Abort · Propulsion
+500,motor_loss,0,217892094,Abort · Propulsion
+500,motor_loss,0,217893187,Abort · Propulsion
+500,motor_loss,0,217894280,Abort · Propulsion
+500,motor_loss,0,217895373,Abort · Propulsion
+500,motor_loss,0,217896466,Abort · Propulsion
+500,motor_loss,0,217897559,Abort · Propulsion
+500,motor_loss,0,217898652,Abort · Propulsion
+500,motor_loss,0,217899745,Abort · Propulsion
+500,motor_loss,0,217900838,Abort · Propulsion
+500,motor_loss,0,217901931,Abort · Propulsion
+500,motor_loss,0,217903024,Abort · Propulsion
+500,motor_loss,0,217904117,Abort · Propulsion
+500,motor_loss,0,217905210,Abort · Propulsion
+500,motor_loss,0,217906303,Abort · Propulsion
+500,motor_loss,0,217907396,Abort · Propulsion
+500,motor_loss,1,217799189,Abort · Propulsion
+500,motor_loss,1,217800282,Abort · Propulsion
+500,motor_loss,1,217801375,Abort · Propulsion
+500,motor_loss,1,217802468,Abort · Propulsion
+500,motor_loss,1,217803561,Abort · Propulsion
+500,motor_loss,1,217804654,Abort · Propulsion
+500,motor_loss,1,217805747,Abort · Propulsion
+500,motor_loss,1,217806840,Abort · Propulsion
+500,motor_loss,1,217807933,Abort · Propulsion
+500,motor_loss,1,217809026,Abort · Propulsion
+500,motor_loss,1,217810119,Abort · Propulsion
+500,motor_loss,1,217811212,Abort · Propulsion
+500,motor_loss,1,217812305,Abort · Propulsion
+500,motor_loss,1,217813398,Abort · Propulsion
+500,motor_loss,1,217814491,Abort · Propulsion
+500,motor_loss,1,217815584,Abort · Propulsion
+500,motor_loss,1,217816677,Abort · Propulsion
+500,motor_loss,1,217817770,Abort · Propulsion
+500,motor_loss,1,217818863,Abort · Propulsion
+500,motor_loss,1,217819956,Abort · Propulsion
+500,motor_loss,1,217821049,Abort · Propulsion
+500,motor_loss,1,217822142,Abort · Propulsion
+500,motor_loss,1,217823235,Abort · Propulsion
+500,motor_loss,1,217824328,Abort · Propulsion
+500,motor_loss,1,217825421,Abort · Propulsion
+500,motor_loss,1,217826514,Abort · Propulsion
+500,motor_loss,1,217827607,Abort · Propulsion
+500,motor_loss,1,217828700,Abort · Propulsion
+500,motor_loss,1,217829793,Abort · Propulsion
+500,motor_loss,1,217830886,Abort · Propulsion
+500,motor_loss,1,217831979,Abort · Propulsion
+500,motor_loss,1,217833072,Abort · Propulsion
+500,motor_loss,1,217834165,Abort · Propulsion
+500,motor_loss,1,217835258,Abort · Propulsion
+500,motor_loss,1,217836351,Abort · Propulsion
+500,motor_loss,1,217837444,Abort · Propulsion
+500,motor_loss,1,217838537,Abort · Propulsion
+500,motor_loss,1,217839630,Abort · Propulsion
+500,motor_loss,1,217840723,Abort · Propulsion
+500,motor_loss,1,217841816,Abort · Propulsion
+500,motor_loss,1,217842909,Abort · Propulsion
+500,motor_loss,1,217844002,Abort · Propulsion
+500,motor_loss,1,217845095,Abort · Propulsion
+500,motor_loss,1,217846188,Abort · Propulsion
+500,motor_loss,1,217847281,Abort · Propulsion
+500,motor_loss,1,217848374,Abort · Propulsion
+500,motor_loss,1,217849467,Abort · Propulsion
+500,motor_loss,1,217850560,Abort · Propulsion
+500,motor_loss,1,217851653,Abort · Propulsion
+500,motor_loss,1,217852746,Abort · Propulsion
+500,motor_loss,1,217853839,Abort · Propulsion
+500,motor_loss,1,217854932,Abort · Propulsion
+500,motor_loss,1,217856025,Abort · Propulsion
+500,motor_loss,1,217857118,Abort · Propulsion
+500,motor_loss,1,217858211,Abort · Propulsion
+500,motor_loss,1,217859304,Abort · Propulsion
+500,motor_loss,1,217860397,Abort · Propulsion
+500,motor_loss,1,217861490,Abort · Propulsion
+500,motor_loss,1,217862583,Abort · Propulsion
+500,motor_loss,1,217863676,Abort · Propulsion
+500,motor_loss,1,217864769,Abort · Propulsion
+500,motor_loss,1,217865862,Abort · Propulsion
+500,motor_loss,1,217866955,Abort · Propulsion
+500,motor_loss,1,217868048,Abort · Propulsion
+500,motor_loss,1,217869141,Abort · Propulsion
+500,motor_loss,1,217870234,Abort · Propulsion
+500,motor_loss,1,217871327,Abort · Propulsion
+500,motor_loss,1,217872420,Abort · Propulsion
+500,motor_loss,1,217873513,Abort · Propulsion
+500,motor_loss,1,217874606,Abort · Propulsion
+500,motor_loss,1,217875699,Abort · Propulsion
+500,motor_loss,1,217876792,Abort · Propulsion
+500,motor_loss,1,217877885,Abort · Propulsion
+500,motor_loss,1,217878978,Abort · Propulsion
+500,motor_loss,1,217880071,Abort · Propulsion
+500,motor_loss,1,217881164,Abort · Propulsion
+500,motor_loss,1,217882257,Abort · Propulsion
+500,motor_loss,1,217883350,Abort · Propulsion
+500,motor_loss,1,217884443,Abort · Propulsion
+500,motor_loss,1,217885536,Abort · Propulsion
+500,motor_loss,1,217886629,Abort · Propulsion
+500,motor_loss,1,217887722,Abort · Propulsion
+500,motor_loss,1,217888815,Abort · Propulsion
+500,motor_loss,1,217889908,Abort · Propulsion
+500,motor_loss,1,217891001,Abort · Propulsion
+500,motor_loss,1,217892094,Abort · Propulsion
+500,motor_loss,1,217893187,Abort · Propulsion
+500,motor_loss,1,217894280,Abort · Propulsion
+500,motor_loss,1,217895373,Abort · Propulsion
+500,motor_loss,1,217896466,Abort · Propulsion
+500,motor_loss,1,217897559,Abort · Propulsion
+500,motor_loss,1,217898652,Abort · Propulsion
+500,motor_loss,1,217899745,Abort · Propulsion
+500,motor_loss,1,217900838,Abort · Propulsion
+500,motor_loss,1,217901931,Abort · Propulsion
+500,motor_loss,1,217903024,Abort · Propulsion
+500,motor_loss,1,217904117,Abort · Propulsion
+500,motor_loss,1,217905210,Abort · Propulsion
+500,motor_loss,1,217906303,Abort · Propulsion
+500,motor_loss,1,217907396,Abort · Propulsion
+500,outage,0,218059189,Stable hover
+500,outage,0,218060282,Hard contact
+500,outage,0,218061375,Stable hover
+500,outage,0,218062468,Stable hover
+500,outage,0,218063561,Stable hover
+500,outage,0,218064654,Stable hover
+500,outage,0,218065747,Stable hover
+500,outage,0,218066840,Stable hover
+500,outage,0,218067933,Stable hover
+500,outage,0,218069026,Abort · Brake reserve
+500,outage,0,218070119,Abort · Brake reserve
+500,outage,0,218071212,Stable hover
+500,outage,0,218072305,Stable hover
+500,outage,0,218073398,Load exceeded
+500,outage,0,218074491,Hard contact
+500,outage,0,218075584,Abort · Brake reserve
+500,outage,0,218076677,Stable hover
+500,outage,0,218077770,Stable hover
+500,outage,0,218078863,Stable hover
+500,outage,0,218079956,Abort · Brake reserve
+500,outage,0,218081049,Stable hover
+500,outage,0,218082142,Stable hover
+500,outage,0,218083235,Stable hover
+500,outage,0,218084328,Stable hover
+500,outage,0,218085421,Abort · Brake reserve
+500,outage,0,218086514,Stable hover
+500,outage,0,218087607,Stable hover
+500,outage,0,218088700,Load exceeded
+500,outage,0,218089793,Abort · Brake reserve
+500,outage,0,218090886,Abort · Brake reserve
+500,outage,0,218091979,Stable hover
+500,outage,0,218093072,Stable hover
+500,outage,0,218094165,Stable hover
+500,outage,0,218095258,Abort · Brake reserve
+500,outage,0,218096351,Hard contact
+500,outage,0,218097444,Stable hover
+500,outage,0,218098537,Stable hover
+500,outage,0,218099630,Abort · Brake reserve
+500,outage,0,218100723,Abort · Brake reserve
+500,outage,0,218101816,Stable hover
+500,outage,0,218102909,Stable hover
+500,outage,0,218104002,Stable hover
+500,outage,0,218105095,Abort · Brake reserve
+500,outage,0,218106188,Abort · Brake reserve
+500,outage,0,218107281,Stable hover
+500,outage,0,218108374,Stable hover
+500,outage,0,218109467,Stable hover
+500,outage,0,218110560,Abort · Brake reserve
+500,outage,0,218111653,Abort · Brake reserve
+500,outage,0,218112746,Stable hover
+500,outage,0,218113839,Stable hover
+500,outage,0,218114932,Abort · Brake reserve
+500,outage,0,218116025,Abort · Brake reserve
+500,outage,0,218117118,Stable hover
+500,outage,0,218118211,Stable hover
+500,outage,0,218119304,Stable hover
+500,outage,0,218120397,Abort · Brake reserve
+500,outage,0,218121490,Abort · Brake reserve
+500,outage,0,218122583,Stable hover
+500,outage,0,218123676,Stable hover
+500,outage,0,218124769,Abort · Brake reserve
+500,outage,0,218125862,Abort · Brake reserve
+500,outage,0,218126955,Abort · Brake reserve
+500,outage,0,218128048,Stable hover
+500,outage,0,218129141,Stable hover
+500,outage,0,218130234,Abort · Brake reserve
+500,outage,0,218131327,Abort · Brake reserve
+500,outage,0,218132420,Abort · Brake reserve
+500,outage,0,218133513,Stable hover
+500,outage,0,218134606,Abort · Brake reserve
+500,outage,0,218135699,Abort · Brake reserve
+500,outage,0,218136792,Abort · Brake reserve
+500,outage,0,218137885,Stable hover
+500,outage,0,218138978,Stable hover
+500,outage,0,218140071,Stable hover
+500,outage,0,218141164,Abort · Brake reserve
+500,outage,0,218142257,Abort · Brake reserve
+500,outage,0,218143350,Stable hover
+500,outage,0,218144443,Stable hover
+500,outage,0,218145536,Abort · Brake reserve
+500,outage,0,218146629,Abort · Brake reserve
+500,outage,0,218147722,Abort · Brake reserve
+500,outage,0,218148815,Stable hover
+500,outage,0,218149908,Abort · Approach unsafe
+500,outage,0,218151001,Abort · Brake reserve
+500,outage,0,218152094,Abort · Brake reserve
+500,outage,0,218153187,Stable hover
+500,outage,0,218154280,Stable hover
+500,outage,0,218155373,Stable hover
+500,outage,0,218156466,Abort · Brake reserve
+500,outage,0,218157559,Abort · Brake reserve
+500,outage,0,218158652,Stable hover
+500,outage,0,218159745,Stable hover
+500,outage,0,218160838,Abort · Brake reserve
+500,outage,0,218161931,Abort · Brake reserve
+500,outage,0,218163024,Abort · Brake reserve
+500,outage,0,218164117,Abort · Approach unsafe
+500,outage,0,218165210,Stable hover
+500,outage,0,218166303,Abort · Brake reserve
+500,outage,0,218167396,Abort · Brake reserve
+500,outage,1,218059189,Abort · Track lost
+500,outage,1,218060282,Abort · Track lost
+500,outage,1,218061375,Abort · Track lost
+500,outage,1,218062468,Abort · Track lost
+500,outage,1,218063561,Abort · Track lost
+500,outage,1,218064654,Abort · Track lost
+500,outage,1,218065747,Abort · Track lost
+500,outage,1,218066840,Abort · Track lost
+500,outage,1,218067933,Abort · Track lost
+500,outage,1,218069026,Abort · Track lost
+500,outage,1,218070119,Abort · Track lost
+500,outage,1,218071212,Abort · Track lost
+500,outage,1,218072305,Abort · Track lost
+500,outage,1,218073398,Abort · Track lost
+500,outage,1,218074491,Abort · Track lost
+500,outage,1,218075584,Abort · Track lost
+500,outage,1,218076677,Abort · Track lost
+500,outage,1,218077770,Abort · Track lost
+500,outage,1,218078863,Abort · Track lost
+500,outage,1,218079956,Abort · Track lost
+500,outage,1,218081049,Abort · Track lost
+500,outage,1,218082142,Abort · Track lost
+500,outage,1,218083235,Abort · Track lost
+500,outage,1,218084328,Abort · Track lost
+500,outage,1,218085421,Abort · Track lost
+500,outage,1,218086514,Abort · Track lost
+500,outage,1,218087607,Abort · Track lost
+500,outage,1,218088700,Abort · Track lost
+500,outage,1,218089793,Abort · Track lost
+500,outage,1,218090886,Abort · Track lost
+500,outage,1,218091979,Abort · Track lost
+500,outage,1,218093072,Abort · Track lost
+500,outage,1,218094165,Abort · Track lost
+500,outage,1,218095258,Abort · Track lost
+500,outage,1,218096351,Abort · Track lost
+500,outage,1,218097444,Abort · Track lost
+500,outage,1,218098537,Abort · Track lost
+500,outage,1,218099630,Abort · Track lost
+500,outage,1,218100723,Abort · Track lost
+500,outage,1,218101816,Abort · Track lost
+500,outage,1,218102909,Abort · Track lost
+500,outage,1,218104002,Abort · Track lost
+500,outage,1,218105095,Abort · Track lost
+500,outage,1,218106188,Abort · Track lost
+500,outage,1,218107281,Abort · Track lost
+500,outage,1,218108374,Abort · Track lost
+500,outage,1,218109467,Abort · Track lost
+500,outage,1,218110560,Abort · Track lost
+500,outage,1,218111653,Abort · Track lost
+500,outage,1,218112746,Abort · Track lost
+500,outage,1,218113839,Abort · Track lost
+500,outage,1,218114932,Abort · Track lost
+500,outage,1,218116025,Abort · Track lost
+500,outage,1,218117118,Abort · Track lost
+500,outage,1,218118211,Abort · Track lost
+500,outage,1,218119304,Abort · Track lost
+500,outage,1,218120397,Abort · Track lost
+500,outage,1,218121490,Abort · Track lost
+500,outage,1,218122583,Abort · Track lost
+500,outage,1,218123676,Abort · Track lost
+500,outage,1,218124769,Abort · Track lost
+500,outage,1,218125862,Abort · Track lost
+500,outage,1,218126955,Abort · Track lost
+500,outage,1,218128048,Abort · Track lost
+500,outage,1,218129141,Abort · Track lost
+500,outage,1,218130234,Abort · Track lost
+500,outage,1,218131327,Abort · Track lost
+500,outage,1,218132420,Abort · Track lost
+500,outage,1,218133513,Abort · Track lost
+500,outage,1,218134606,Abort · Track lost
+500,outage,1,218135699,Abort · Track lost
+500,outage,1,218136792,Abort · Track lost
+500,outage,1,218137885,Abort · Track lost
+500,outage,1,218138978,Abort · Track lost
+500,outage,1,218140071,Abort · Track lost
+500,outage,1,218141164,Abort · Track lost
+500,outage,1,218142257,Abort · Track lost
+500,outage,1,218143350,Abort · Track lost
+500,outage,1,218144443,Abort · Track lost
+500,outage,1,218145536,Abort · Track lost
+500,outage,1,218146629,Abort · Track lost
+500,outage,1,218147722,Abort · Track lost
+500,outage,1,218148815,Abort · Track lost
+500,outage,1,218149908,Abort · Track lost
+500,outage,1,218151001,Abort · Track lost
+500,outage,1,218152094,Abort · Track lost
+500,outage,1,218153187,Abort · Track lost
+500,outage,1,218154280,Abort · Track lost
+500,outage,1,218155373,Abort · Track lost
+500,outage,1,218156466,Abort · Track lost
+500,outage,1,218157559,Abort · Track lost
+500,outage,1,218158652,Abort · Track lost
+500,outage,1,218159745,Abort · Track lost
+500,outage,1,218160838,Abort · Track lost
+500,outage,1,218161931,Abort · Track lost
+500,outage,1,218163024,Abort · Track lost
+500,outage,1,218164117,Abort · Track lost
+500,outage,1,218165210,Abort · Track lost
+500,outage,1,218166303,Abort · Track lost
+500,outage,1,218167396,Abort · Track lost

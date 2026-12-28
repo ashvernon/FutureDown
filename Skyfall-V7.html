@@ -1,0 +1,2289 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyfall • V7 · Rescue engineering</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:0 3vw 24px;max-width:1680px;background:#090d15;color:#eef4ff;font:14px Arial,sans-serif;--mint:#83fada;--edge:#283141;color-scheme:dark}
+header,.line,.transport,.key,.hud,.data{display:flex;align-items:center;gap:12px}
+header{height:80px}h1{font-size:21px;letter-spacing:3px}.sub{border-left:1px solid var(--edge);padding-left:18px;margin-left:6px;color:#9daabe}
+button,select{font:600 13px Arial;color:inherit;background:#1b2432;border:1px solid #323e51;padding:10px 13px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{filter:brightness(1.28)}#info,.key label,#focus{margin-left:auto}#info,#focus{background:#0f1724cc}
+main{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:18px}
+section,article,dialog{background:#111824;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+section,aside{display:flex;flex-direction:column}aside{gap:14px}article{padding:20px}article:last-child{flex:1}
+.view{flex:1;position:relative;min-height:max(540px,calc(100vh - 222px));overflow:hidden}
+canvas{display:block;width:100%}#sky{position:absolute;height:100%}
+.hud,.data{position:absolute;left:0;right:0;padding:17px 20px;font:13px Consolas,monospace}
+.hud{top:0;background:linear-gradient(#081024a1,transparent)}#status,small{font:600 11px Arial;letter-spacing:1.1px;color:var(--mint);padding:7px 10px;background:#122e32;border-radius:6px}
+.data{bottom:0;justify-content:space-around;font:600 10px Arial;letter-spacing:1.5px;color:#9caec7;padding-top:44px;background:linear-gradient(transparent,#070e1b 80%)}
+strong{display:block;color:white;font:20px Consolas,monospace;letter-spacing:0;margin-top:6px}#alt{color:#ffc373}#saves,em,#best,a{color:var(--mint)}
+.transport,.key{padding:14px 20px;border-top:1px solid var(--edge)}.transport button{width:38px;height:38px;padding:0}#redo{font-size:22px}#play,#train{background:var(--mint);color:#092028;border:none}
+input{accent-color:var(--mint);cursor:pointer;margin:0;vertical-align:middle}input[type=range]{height:5px;width:100%}#seek{min-width:25px}
+.key{color:#b1bdd0;font-size:12px;gap:22px}.key span:before{content:'';display:inline-block;background:var(--c);width:8px;height:8px;border-radius:50%;margin-right:6px}
+.line{justify-content:space-between}h2{font-size:18px;margin:0}em{font: bold 19px Consolas}small{background:#1e293a;color:#aebed6;font-size:10px}
+.metrics{margin:18px 0 6px;color:#aab8cc;font-size:13px}.metrics b{margin-left:5px;font: bold 17px Consolas}#mean{color:#93caff}#chart{height:102px;margin-bottom:12px}.line button{flex:1}
+#reset{background:none;border:none;padding:4px;color:#aab8cc;font-weight:400;flex:none}
+#sliders label{display:block;margin:15px 0;font-size:13px;color:#bdc9da}output{float:right;font:14px Consolas;color:white}#sliders input{display:block;margin-top:10px}
+.note{border-top:1px solid var(--edge);padding:12px 0;color:#a0b0c7;font-size:12px;line-height:1.7}#restart{width:100%}
+dialog{max-width:min(580px,92vw);padding:28px;overflow:auto;color:white}dialog::backdrop{background:#030610bc}dialog button{float:right}dialog p{color:#bcc8dc;line-height:1.5}h3{color:var(--mint);margin:22px 0 0}
+nav{display:flex;align-items:center;gap:16px;margin-bottom:14px;color:#a9c3d9;font:13px Consolas,monospace}
+#mode{border-color:#36796e;color:var(--mint);background:#10292d}
+button:disabled{opacity:.42;cursor:default}
+.view{min-height:max(485px,calc(100vh - 410px))}
+.loads{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:11px 18px;gap:12px;border-top:1px solid var(--edge);color:#a5b7d1;font:600 10px Arial;letter-spacing:.6px}
+.loads b{display:block;font:15px Consolas,monospace;letter-spacing:0;margin-top:6px;color:white}
+.loads div:first-child{min-width:139px}
+#loadGraph{width:145px;height:39px}
+#profileBar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--edge);font-size:12px}
+#profileBar[hidden]{display:none}
+#profileBar span{display:block;color:#9aadc7;font:600 10px Arial;letter-spacing:1px;margin-bottom:5px}
+#profileBar b,#profile{font:15px Consolas,monospace}
+#profile{background:#0b1523;border:1px solid #33475f;border-radius:4px;color:var(--mint);width:90px;padding:2px 5px;cursor:text}
+#another{color:var(--mint)}#pin{margin-right:4px}
+@media(max-width:660px){#profileBar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}#profileBar b{font-size:13px}#another{grid-column:span 3;padding:6px}}
+@media(max-width:580px){nav{font-size:11px;gap:8px}#mode{padding:9px 4px}}
+.key{flex-wrap:wrap;gap:14px}.key label+label{margin-left:0}
+#review{background:#83fada;color:#092028}
+#portrait{width:56px;height:58px;background:linear-gradient(#bccddd,#879fb7);border-radius:8px}
+#optic{position:absolute;left:12px;bottom:89px;width:min(28%,270px);padding:5px;background:#091527e8;border:1px solid #465f79;box-shadow:0 3px 22px #01050f66;text-align:left}
+#optic:hover{filter:none;border-color:#83fada}
+#optic span{display:block;font:11px Consolas,monospace;letter-spacing:.3px;padding:3px 2px;color:#bfcee3}
+#optic b{float:right;color:#83fada}
+#livePixels,#magnify{image-rendering:pixelated}
+#inspector{width:720px;max-width:94vw}
+#inspector .line{margin:15px 0}
+#boxList{white-space:pre-line;color:#83fada;font:14px/1.7 Consolas,monospace;margin-top:14px}
+#inspector #stamp{color:white}
+@media(max-width:700px){#optic{width:118px;bottom:72px;left:5px}#optic span{font-size:9px}#optic b{float:none;display:block}#optic #optRead{display:none}#portrait{width:44px;height:48px}}
+#streetToggle{margin-left:auto;white-space:nowrap}
+#streetToggle[aria-pressed=true]{color:var(--mint);background:#112931;border-color:#36796e}
+#streetView{position:relative;height:clamp(120px,13vw,205px);border-top:1px solid #435367;background:#101728;overflow:hidden}
+#streetView.expanded{height:clamp(235px,26vw,415px)}
+@media(min-width:901px){
+ section:has(#streetView:not([hidden])) .view{min-height:max(430px,calc(100vh - 418px - clamp(120px,13vw,205px)))}
+}
+#streetView canvas{height:100%}
+#streetView span,#expandStreet{position:absolute;top:9px;background:#071121dc;border:1px solid #51678077;border-radius:5px;color:#e4eeff}
+#streetView span{left:12px;letter-spacing:1px;font:10px Consolas,monospace;padding:5px 8px}
+#expandStreet{right:12px;font-size:18px;padding:3px 8px}
+@media(max-width:620px){nav{flex-wrap:wrap}#verdict{order:3;width:100%}#streetToggle{padding:8px 10px}}
+#safety{width:740px;max-width:95vw;max-height:92vh}
+#safety .line{flex-wrap:wrap}
+#safety #agent{max-width:100%;flex:2}
+#safety .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;padding:14px;background:#0b121f;border-radius:10px;margin-top:15px}
+.summary span{font-size:12px;color:#9fb3cb}.summary b{display:block;font:17px Consolas;margin-top:6px}
+.hazard{display:flex;gap:16px;color:#afc0d9;font-size:13px;line-height:1.45;padding:11px 0;border-top:1px solid var(--edge)}
+.hazard b{color:#ffba66;font:17px Consolas}
+.hazard strong{font:600 14px Arial;margin:0 0 4px}
+.caution,.warning{color:#ffc287}.caution{background:#30251f;padding:12px;border-radius:8px}
+.exposure{display:grid;grid-template-columns:110px 1fr 135px;align-items:center;margin:12px 0;font-size:13px}
+.exposure i,.exposure u{display:block;height:5px;border-radius:5px;background:#2d3b4e}
+.exposure b{font:13px Consolas;text-align:right}
+summary{color:#83fada;cursor:pointer}
+@media(max-width:620px){header{gap:6px}header svg{display:none}header button,#info{font-size:11px;padding:8px 5px}header small{padding:5px}header h1{font-size:14px;letter-spacing:1px}#safety{padding:16px}.exposure{grid-template-columns:90px 1fr 120px}.key{gap:8px}}
+@media(max-width:900px){main{grid-template-columns:1fr}.view{min-height:65vh}aside{display:grid;grid-template-columns:1fr 1fr}.sub{display:none}}
+@media(max-width:650px){aside{display:flex}.key{gap:9px;flex-wrap:wrap;font-size:11px}.key label{margin:0}.hud,.transport{padding:12px;gap:7px}.data{padding:40px 5px 15px;font-size:9px;gap:3px}strong{font-size:14px}.view{min-height:510px}#info{font-size:11px}header{height:64px}h1{font-size:17px}}
+#lab,#inspect3d{color:var(--mint);background:#112931;border-color:#36796e}
+#lab{margin-top:14px;width:100%}
+#inspect3d{width:auto;white-space:nowrap;padding:0 10px}
+#flightData{background:#0c1522}
+#flightData b{color:#aacff8}
+#labInputs,#spaceData{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0}
+#labInputs label{font-size:13px;color:#bdd0e5}
+#labInputs input[type=range]{display:block;margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{padding:8px 10px}
+.auto{display:block;margin-top:10px}
+#applyLab{background:var(--mint);color:#092028}
+#conditions,#validation,#space{width:740px;max-width:95vw;max-height:92vh}
+#space{width:958px}
+#spaceData{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:12px}
+#volume{margin-bottom:16px;border:1px solid #2f465c;border-radius:8px;cursor:grab;touch-action:none}
+#volume:active{cursor:grabbing}
+.washKey{display:flex;align-items:center;gap:15px;color:#ffc275;font:13px Consolas}
+.washKey span+span{color:var(--mint)}
+#peakWash{margin-left:auto;font-size:12px;padding:7px 9px}
+#washGraph{margin:8px 0 16px;cursor:crosshair}
+#runSpace{min-width:75px}
+#spaceTime{min-width:45px}
+#viewRun{max-width:50%}
+.tableWrap{overflow:auto;margin:16px 0}
+#testData table{width:100%;text-align:right;font:14px Consolas;border-collapse:collapse;white-space:nowrap}
+#testData th,#testData td{padding:10px 6px;border-bottom:1px solid var(--edge)}
+#testData th{color:#aabbd1;font:12px Arial}
+#testData tr>:first-child{text-align:left}
+#testData td:nth-child(5){color:var(--mint)}
+#testData td:last-child{color:#ffb584}
+@media(max-width:680px){header{flex-wrap:wrap}#tests{padding:8px 5px;font-size:11px}#labInputs{grid-template-columns:1fr}#space,#conditions,#validation{padding:14px}#inspect3d{padding:0 5px;font-size:11px}#speed{padding:8px 2px}.transport button{flex-shrink:0}}
+</style>
+<header><svg width="38" height="38" viewBox="0 0 40 40" fill="#83fada"><path d="M2 9h36L20 36l-4-6 10-15H6zM8 19h12l-6 9z"/></svg><h1>SKYFALL</h1><small>V7</small><span class="sub">Rescue engineering</span><button id="info">Model &amp; sources</button><button id="tests">Validation</button><button id="review">Safety review</button></header>
+<nav><select id="mode" aria-label="Rescue scenario"><option value="bay">AI launch bay</option><option value="test">Decoys only</option><option value="free">Random starts</option></select><span id="verdict" aria-live="polite"></span><button id="streetToggle" aria-pressed="true">Street view</button></nav>
+<main>
+<section>
+<div id="profileBar">
+<canvas id="portrait" aria-label="Adult profile, enlarged" width="148" height="160"></canvas>
+<div><span>ADULT PROFILE</span><input id="profile" type="number" min="1" max="999999" step="1" aria-label="Adult profile number" title="Enter a number from 1 to 999999 and press Enter to reuse a profile"></div>
+<div><span>HEIGHT</span><b id="stature"></b></div>
+<div><span>MASS</span><b id="payload"></b></div>
+<div><span>POSTURE</span><b id="pose"></b></div>
+<div><span>DRAG AREA</span><b id="area"></b></div>
+<label><input id="pin" type="checkbox"> Keep adult</label>
+<button id="another">New adult</button>
+</div>
+<div class="view">
+<canvas id="sky" aria-label="Side view of rescue flights"></canvas>
+<div class="hud"><b id="status"></b><span id="timer"></span><button id="focus">All agents ⌄</button></div>
+<button id="optic" aria-label="Inspect car camera pixels"><span>CAR CAMERA <b id="optState"></b></span><canvas id="livePixels" width="256" height="160"></canvas><span id="optRead"></span></button>
+<div class="data"><div>ALTITUDE<strong id="alt"></strong></div><div>DESCENT<strong id="vel"></strong></div><div>WIND<strong id="wind"></strong></div><div>RESCUED<strong id="saves"></strong></div></div>
+</div>
+<div id="streetView"><canvas id="street" aria-label="Street-level panorama with passing traffic, shops, trees and sidewalks"></canvas><button id="expandStreet" aria-label="Enlarge street view">⛶</button><span>STREET LEVEL &nbsp; / &nbsp; 0 m</span></div>
+<div class="transport"><button id="play" title="Pause or play"></button><button id="redo" title="Replay generation">↺</button><input id="seek" type="range" min="0" value="0" aria-label="Flight time"><select id="speed" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option><option>10×</option></select><button id="skip" title="Next generation">▶▏</button><button id="inspect3d">3D replay</button></div><div class="loads" id="flightData"></div>
+<div class="loads">
+<div>LEAD CAR<b id="sensorState"></b></div>
+<div>IMPACT ENERGY<b id="impact"></b></div><div>PEAK FORCE<b id="force"></b></div>
+<div>CATCH PEAK<b id="catchLoad"></b></div><div>BRAKE PEAK<b id="brakeLoad"></b></div>
+<canvas width="300" height="78" id="loadGraph" aria-label="Passenger load versus time" title="Passenger load from contact onward. Amber shows the first 350 ms, green shows braking. Lines mark 1, 3.35 and 4 g."></canvas>
+</div>
+<div class="key"><span style="--c:#ffba66">Person</span><span style="--c:#83fada">Top controller</span><span style="--c:#93caff">Other agents</span><label><input type="checkbox" checked id="trueScale"> True scale</label><label><input type="checkbox" checked id="camera"> Cameras</label><label><input type="checkbox" checked id="trail"> Flight paths</label><label><input type="checkbox" id="cover"> Cover lens</label></div>
+</section>
+<aside>
+<article>
+<div class="line"><h2>Generation <em id="gen"></em></h2><small>16 AGENTS</small></div>
+<div class="line metrics"><span>Best fitness <b id="best"></b></span><span>Mean <b id="mean"></b></span></div>
+<canvas id="chart"></canvas>
+<div class="line"><button id="replay">↺ &nbsp;Best flight</button><button id="train">Train +10 &nbsp;»</button></div>
+</article>
+<article>
+<div class="line"><h2>Conditions</h2><button id="reset">Reset defaults</button></div>
+<button id="lab">Flight &amp; sensor settings ↗</button><div id="sliders"></div>
+<div class="note" id="spec"></div>
+<button id="restart">Restart training</button>
+</article>
+</aside>
+</main>
+
+<dialog id="conditions"><form method="dialog"><button aria-label="Close">✕</button></form>
+<h2>Flight &amp; sensor settings</h2>
+<p>Choose a preset or edit the values below. Applying changes starts a fresh population. Event times run from release.</p>
+<div class="presets"><button data-case="clear">Default</button><button data-case="wash">Strong wash</button><button data-case="fog">Dim &amp; obscured</button><button data-case="blackout">Radar outage</button><button data-case="fault">Engine loss</button></div>
+<div id="labInputs"></div><button id="applyLab">Apply &amp; restart</button>
+</dialog>
+<dialog id="space"><form method="dialog"><button aria-label="Close">✕</button></form>
+<h2>3D flight replay</h2><p id="spaceStatus"></p>
+<canvas width="900" height="470" id="volume" aria-label="Rotatable three-dimensional flight tracks"></canvas>
+<div class="washKey"><span>Jet at adult</span><span>Forecast made 0.35 s earlier</span><button id="peakWash">Go to peak wash</button></div>
+<canvas id="washGraph" width="900" height="80" aria-label="Jet speed measured in the simulation and forecast from radar"></canvas>
+<div class="line"><button id="runSpace">Play</button><input type="range" min="0" value="0" id="spaceTime" aria-label="Seconds from release"><select id="viewRun" aria-label="Flight"></select></div>
+<div id="spaceData" class="summary"></div>
+<p>Drag to orbit. The camera follows the car and adult. Gold tracks the fall and white dashes show the same release without wash. Cyan shows the vehicle and its exhaust direction. Symbols are enlarged. Each agent flies a separate trial.</p>
+</dialog>
+<dialog id="validation"><form method="dialog"><button aria-label="Close">✕</button></form>
+<h2>Held-out flight tests</h2><div id="testData"></div></dialog>
+<dialog id="inspector"><form method="dialog"><button aria-label="Close">✕</button></form>
+<h2>Car camera</h2>
+<p>Scrub through the optical acquisition. Each image is a 256 × 160 colour frame. Detection boxes are drawn after classification.</p>
+<canvas id="magnify" width="256" height="160"></canvas>
+<div class="line"><output id="stamp"></output><label><input type="checkbox" id="boxes" checked> Show detections</label></div>
+<input id="sample" type="range" aria-label="Optical frame" step="6">
+<div id="boxList"></div>
+<p>Three consecutive downward movements with at least 12 of 15 person votes establish a lock. The last image stays on screen during radar guidance. The camera uses synthetic graphics and an empty background reference. Its performance is specific to this simulated scene.</p>
+</dialog>
+<dialog id="safety"><form method="dialog"><button aria-label="Close">✕</button></form>
+<h2>Safety review</h2><p id="reviewTitle"></p>
+<div class="line"><select id="agent" aria-label="Choose flight"></select><button id="download">Export loads · CSV</button></div>
+<div id="assessment"></div>
+<p class="caution">Engineering screening only. A completed rescue does not establish that the passenger escaped injury. No medical diagnoses or survival probabilities are calculated.</p>
+<details><summary>How to interpret the results</summary>
+<p>Injury examples are ordered by potential seriousness. The ordering is qualitative, without individual injury probabilities or AIS codes. Exposure tests are separate, sorted by the fraction of each simulation limit used. Limits are design assumptions.</p>
+<p>The vertical response uses the oscillator in <a href="https://ntrs.nasa.gov/api/citations/20030086430/downloads/20030086430.pdf#page=47" target="_blank">NASA/TP-2003-212641, figure 40</a>. Natural frequency is 52.9 rad/s and damping ratio is 0.224. We drive it with the translating passenger mass’s vertical inertial acceleration as a proxy for support motion. The peak positive response is dimensionless. This differs from a measured seat-pan input and cannot establish spinal injury risk.</p>
+<p>Head impact criteria require head motion. Lumbar compression requires a specific internal load measurement. Whole-body force cannot replace either. Compare <a href="https://www.law.cornell.edu/cfr/text/14/25.562" target="_blank">aircraft seat test requirements</a>. This simulation does not establish compliance.</p>
+<p>Injury context comes from <a href="https://pubmed.ncbi.nlm.nih.gov/22792820/" target="_blank">a hospital study of falls</a>, <a href="https://www.merckmanuals.com/professional/injuries-poisoning/abdominal-trauma/overview-of-abdominal-trauma" target="_blank">Merck’s abdominal trauma review</a> and <a href="https://www.msdmanuals.com/home/injuries-and-poisoning/first-aid/first-aid-for-strains-sprains-or-bruises" target="_blank">MSD’s soft-tissue injury guide</a>. No outcome rates from those populations are transferred to this scenario.</p>
+</details>
+</dialog>
+<dialog id="help"><form method="dialog"><button>✕</button></form><h2>Model &amp; sources</h2>
+<h3>Geometry and mass</h3>
+<p>Both towers can reach 1,000 m. The bay roof follows 88% of the release tower height until adjusted independently. Reset defaults restores the link. The launch clamp sits at 61% of the release tower height or 10 m below the bay roof, whichever is lower.</p>
+<p>The street camera looks across the fall corridor at the last 15 m above the road. It shows the same agents as the tower view, with successful rescues hovering and impacts fading out. The expanded view crops the sides. Moving traffic and pedestrian volumes occupy separate depth lanes. Balconies and a power line are fixed obstacles. The ground and tower walls remain solid boundaries.</p>
+<p id="inventory"></p>
+<p>Both axes use the same pixels per meter. True scale draws projected envelopes. Turn it off for magnified symbols. Rings, sensor boxes, labels, scenery and camera insets are annotations. The car uses a 4.8 × 1.4 m envelope with a 3.3 m opening. Its default 1,760 kg and approximate dimensions use a road sedan as a size reference. See the <a href="https://www.tesla.com/ownersmanual/model3/en_cn/Owners_Manual.pdf#page=198" target="_blank">Model 3 manual, standard RWD</a>. Flying hardware, payload capability, thrust and damping are hypothetical.</p>
+<p>The <a href="https://www.allaboutbirds.org/guide/Ring-billed_Gull/id" target="_blank">ring-billed gull</a> uses a representative 0.50 kg, 0.49 m length and 1.11 m wingspan. Its flight is prescribed. A 100 cm² Norway maple leaf uses <a href="https://www.fs.usda.gov/nrs/pubs/gtr/gtrnrs200_appendixes/gtr_nrs200_appendix4.pdf" target="_blank">USDA’s 53.97 g/m² biomass factor</a>, giving 0.540 g. Projected area varies as it rolls. Its drag coefficient of 1.1 is assumed. Moisture is omitted. A shadow has no mass. Decoys do not collide with the car. Buildings are fixed boundaries.</p>
+<h3>AI launch bay</h3>
+<p>The 10 Hz virtual camera is aimed at the release platform. It renders a rectified telephoto view from the starting position with synthetic depth for the decoys. Magnification adjusts to keep the platform in view. Docked agents share the same view. Airborne agents acquire independently from their starting positions, assuming a stabilized viewpoint for the first 1.5 seconds.</p>
+<p>Each RGB image is compared with an empty reference. Connected foreground pixels yield a silhouette grid, colour statistics and pixel footprint. A 15-neighbor classifier trains on rendered adult, bird, leaf and shadow images. It has no access to profile numbers, physical dimensions, sprite names or motion data. A visually matched region needs at least 12 person votes and downward displacement for three successive frames. The clamp releases 0.2 s after lock.</p>
+<p>Select the camera to inspect pixels and votes. Cover lens blocks the image before processing and restarts the trials. The identical profile geometry drives the portrait, camera and flight figure. Weight affects build through BMI. Clothing, colour, pose, stature and limb motion affect the visible silhouette. Individual body shape is illustrative. The optical model uses a synthetic training set, a fixed occluder and quantized low-light frames with a repeatable noise pattern. The occlusion slider controls the edge of the obstruction, not the percentage of a person hidden.</p>
+<h3>What the pilot knows</h3>
+<p>Only the selected track reaches the pilot. Simulated radar reports position, velocity and vertical span at 20 Hz with a 50 ms delay. Noisy navigation, air, inertial, latch and force measurements arrive at 60 Hz. The pilot estimates drag from recent speed changes. It knows the empty car mass, gravity and cradle geometry. The adult profile, true trajectory, obstacle map and scores remain outside the pilot.</p>
+<p>Side lidar reports the gap to each modeled wall out to 120 m. The pilot reserves space for steering delay and braking. An amber line marks an avoidance maneuver. Passing within 3 m costs fitness and a building strike scores zero. These estimates can fail at high speed.</p>
+<h3>Adult profiles</h3>
+<p>All 16 agents share one adult per generation. Keep adult holds that profile while wind and flight trials vary. Enter a profile number to bring someone back. New adult advances one generation with a fresh profile. Best flight restores the original adult and weather. The six shared training cases use their own fixed adults to test generalization.</p>
+<p>Height and BMI are interpolated separately between the 5th and 95th percentiles of one of two equally likely adult reference groups from <a href="https://www.cdc.gov/nchs/data/series/sr_03/sr03-050.pdf" target="_blank">CDC/NCHS 2021–2023, tables 8 and 10</a>. Mass equals BMI times height in meters squared. This approximates a range of US adults ages 20 and up. Independent draws within each group do not reproduce the full population distribution.</p>
+<h3>Flight model</h3>
+<p>Default release speed ranges from 0.35 to 1.85 m/s horizontally on a platform extending 18 m from the wall. At 1.75 m and 75 kg, the three assumed drag areas are 0.39, 0.57 and 0.71 m². These scale with the square root of relative mass times relative height. A jacket adds 10% and limb motion varies drag by ±8%. These are illustrative aerodynamic assumptions.</p>
+<p>Terminal speed is the theoretical vertical equilibrium at surface density and mean posture in still air. The actual fall can be much slower. The car starts at rest with 1.55 m² drag area.</p>
+<p>At 60 steps per second, gravity (9.80665 m/s²), thrust and drag determine acceleration. Drag is ½ρCᴅA times squared air-relative speed, opposite the relative velocity. Density follows the ideal gas law and hydrostatic balance with a 6.5 K/km lapse rate. Wind is specified at 100 m with a 1/7 power profile and three gust components with randomized phase. White streaks show wind drift.</p>
+<h3>Three-dimensional motion and wash</h3>
+<p>X runs across the gap, Y up and Z along the facade. A rotating fall changes drag area. Wind shear, facade downdrafts, channel acceleration and sinusoidal eddies approximate urban flow. The white reference in 3D replay shares the initial conditions and wind, with jet influence removed.</p>
+<p>Each engine adds a widening jet to the air at the adult and nearby pedestrians. Peak exit speed scales as √(2T/ρA) from ideal momentum theory. See <a href="https://ntrs.nasa.gov/api/citations/19970005490/downloads/19970005490.pdf#page=40" target="_blank">NASA rotor theory</a>. Radial decay, weak intake flow and a 55 m cutoff are assumptions. There is no fluid solver or wake history. The pilot projects a radar track 0.35 s ahead and steers away from expected exhaust. The wash setting changes the environment only.</p>
+<h3>Two vectoring thrusters</h3>
+<p>Each thrust command is capped at half the rating scaled by density and remaining charge. Gimbals slew at 160°/s with a 0.12 s thrust response. Uneven thrust rolls the vehicle. Induced power assumes 2.32 m² per disk, 74% efficiency, 4.8 kW auxiliary draw and a 3.8 MW supply ceiling. An engine fault spins down the right motor. These parameters are hypothetical.</p>
+<p>Range conflicts, a blind zone beneath the hull and intermittent losses affect tracking. Public risk comes from a noisy short-range projection of obstacles over up to 1.6 seconds. The pilot can divert or abort for risk, low energy, propulsion loss or a stale track. An abort command does not guarantee a safe stop.</p>
+<h3>What counts as a rescue?</h3>
+<p>The passenger must enter the cradle from above through a net deployed over 0.65 s, within 1.65 m of center across the gap and 1.25 m in depth at ≤3 m/s relative speed and ≤1.5 m/s sideways. Hard and side impacts fail immediately. Impact energy is relative kinetic energy using reduced mass. Force and load are calculated only for accepted captures.</p>
+<p>Eight linked masses share a 12 kN/m spring and 950 N·s/m damper at 240 Hz. Cushioning stiffens at 28 cm and a restraint engages after 95 ms. Relative motion permits rebound. Head, neck, spine, torso, arms and legs use assumed fractions of 7%, 2%, 12%, 37%, 5% per arm and 16% per leg. See <a href="https://pubmed.ncbi.nlm.nih.gov/8872282/" target="_blank">de Leva on body segments</a> for context. The segment splits and link stiffnesses here are approximations. Both receive equal and opposite cradle forces. The graph shows passenger acceleration excluding gravity, with 1 g at rest. Amber covers the first 350 ms and green covers braking. Peak force is the largest cradle force. The viewer shows true simulation outcomes separately from pilot inputs.</p>
+<p>A rescue requires one second below 0.25 m/s before timeout. A cradle displacement over 0.52 m, load above 4 g during capture or 3.35 g afterward, or accumulated squared load above 1.6 g exceeding 9 g²·s fails the attempt. These are design targets for this simulation. They cannot establish whether someone would be injured. The model omits joint bending, detailed restraint placement and local tissue stresses. See <a href="https://ntrs.nasa.gov/citations/19920008811" target="_blank">NASA’s discussion of acceleration and restraint</a>.</p>
+<h3>Evolution</h3>
+<p>Sixteen controllers evolve intercept timing, position and velocity gains, closing speed, braking strength, ramp time, final slowdown, net timing, the abort threshold and wash avoidance. The score penalizes contact energy, peak passenger loads, abrupt changes in load, prolonged loading and cradle compression. Public strikes score zero. Energy, head acceleration and jet exposure carry penalties. Tests cover six shared adults and wind conditions. The live population starts with three presets, copies of the two benchmark controllers and eleven random policies. Benchmark training uses random policies in place of the two copies.</p>
+<p>The top three survive. Twelve offspring mix and mutate the top four, and one new random controller joins. The chart shows training fitness. Each generation uses a new weather sample, so rescue counts can fluctuate. Best flight replays the highest-scoring visible attempt so far.</p>
+<p>Cars run in separate 3D trials overlaid here. They cannot collide with one another. The skyline is scenery. Both foreground walls and the ground are obstacles in bay mode. Adjusting a slider restarts evolution.</p>
+<a href="https://www.grc.nasa.gov/www/k-12/airplane/drageq.html" target="_blank">NASA drag equation</a> · <a href="https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html" target="_blank">NASA atmosphere model</a>
+</dialog>
+<script>// A software colour camera, shared by the browser and the headless physics tests.
+// Only RGB images enter the detector. All dimensions here are sensor pixels.
+const filmW=256,filmH=160
+const colour=(r,g,b)=>0xff000000|(b<<16)|(g<<8)|r
+const cloth=[0xff5255ce,0xff427bdf,0xff9c8050,0xff8b5597,0xff726738,0xff554652]
+const skin=[0xff83addb,0xff578abd,0xff39598c,0xffaac9f0,0xff334e71]
+function personModel(p,t,segment){
+ // Coordinates in metres, local y points down. Endpoints include the projected pose.
+ const L=p.extent,W=p.width(t)/2,M=p.motion(t)
+ const bulk=p.height*(p.bmi/25)**.43
+ const trunk=bulk*(p.coat?.248:.205),limb=bulk*.068
+ const shirt=cloth[p.id%cloth.length],face=skin[Math.floor(p.id/7)%skin.length]
+ const hair=0xff27202a,pants=0xff49372e,shoe=0xff201e25
+ const tilt=.042*M
+ function part(x,y,u,v,d,color){
+   segment(x+tilt*y*L,y*L,u+tilt*v*L,v*L,d,color)
+ }
+ for(const side of [-1,1]){
+   const knee=side*L*(.13+.065*p.pose)+M*.04
+   const foot=side*L*(.18+.103*p.pose)+M*.052
+   const ankle=.91-.065*(1+side*M)*p.pose
+   part(side*trunk*.21,.07,knee,.5,limb*1.38,pants)
+   part(knee,.5,foot,ankle,limb*.95,pants)
+   part(foot,ankle,foot+side*.08,ankle+.02,limb*.82,shoe)
+ }
+ part(0,-.39,0,.025,trunk,shirt)
+ part(0,-.37,0,.07,.014,p.coat?0xffbab1a8:shirt)
+ for(const side of [-1,1]){
+   const shoulder=trunk*.38*side,hand=side*(W-.04)
+   const elbow=side*W*(p.pose===0?.91:.7)
+   const bend=[-.14,-.05,-.32][p.pose]+side*M*.09
+   const end=[.18,-.35,-.56][p.pose]+side*M*.16
+   part(shoulder,-.44,elbow,bend,limb*(p.coat?1.32:1.08),shirt)
+   part(elbow,bend,hand,end,limb*.83,p.coat?shirt:face)
+   part(hand,end,hand,end,limb*.83,face)
+ }
+ part(0,-.56,0,-.72,.106,face)
+ part(0,-.82,0,-.77,.215*p.height/1.72,face)
+ part(-.035,-.86,.03,-.87,.16*p.height/1.72,hair)
+ part(-.081,-.85,-.08,-.78,.061,hair)
+}
+function drawAdult(ctx,p,t,pixels){
+ ctx.save();ctx.scale(pixels,pixels);ctx.lineCap='round'
+ personModel(p,t,(x,y,u,v,d,col)=>{
+   ctx.strokeStyle='rgb('+(col&255)+','+((col>>>8)&255)+','+((col>>>16)&255)+')'
+   ctx.lineWidth=d;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u+.0001,v);ctx.stroke()
+ })
+ ctx.restore()
+}
+function brush(rgb,x,y,scale){
+ return (a,b,u,v,width,col)=>{
+   a=x+a*scale;b=y+b*scale;u=x+u*scale;v=y+v*scale
+   const r=Math.max(.53,width*scale*.5),dx=u-a,dy=v-b,len=dx*dx+dy*dy||1
+   const x0=Math.max(0,Math.floor(Math.min(a,u)-r)),x1=Math.min(filmW-1,Math.ceil(Math.max(a,u)+r))
+   const y0=Math.max(0,Math.floor(Math.min(b,v)-r)),y1=Math.min(filmH-1,Math.ceil(Math.max(b,v)+r))
+   for(let j=y0;j<=y1;j++)for(let k=x0;k<=x1;k++){
+     const f=Math.max(0,Math.min(1,((k-a)*dx+(j-b)*dy)/len))
+     if((k-a-dx*f)**2+(j-b-dy*f)**2<=r*r)rgb[j*filmW+k]=col
+   }
+ }
+}
+function renderSprite(rgb,body,p,t,x,y,s){
+ const line=brush(rgb,x,y,s)
+ if(body.sprite==='human'){
+   const a=body.tilt||0,C=Math.cos(a),S=Math.sin(a),width=Math.max(.55,Math.abs(Math.cos(body.yaw||0)))
+   personModel(p,t,(x,y,u,v,d,col)=>line(C*x*width-S*y,S*x*width+C*y,C*u*width-S*v,S*u*width+C*v,d,col))
+ }
+ else if(body.sprite==='leaf'){
+   const a=.056*Math.cos(body.theta),b=.056*Math.sin(body.theta)
+   line(-a,b,a,-b,.062,0xff3484db)
+   line(-a*.8,b*.8,a*.8,-b*.8,.022,0xff67caf7)
+ }else{
+   const shadow=body.sprite==='shadow',wing=shadow?0xff27232a:0xffdecbbb
+   for(let j of [-1,1]){
+     line(0,0,j*.27,-.16*body.wing,.15,wing)
+     line(j*.27,-.16*body.wing,j*.53,-.29*body.bend,.09,wing)
+   }
+   line(-.19,0,.2,.02,.14,shadow?wing:0xfffcf9f4)
+ }
+}
+function cameraOptics(origin,h){
+ // Rectified telephoto image of the release zone, fixed aim. The transverse coordinate
+ // is visual depth across the facade, perpendicular to the 2-D flight plane.
+ const scale=15
+ const bg=new Uint32Array(filmW*filmH)
+ for(let y=0;y<filmH;y++)for(let x=0;x<filmW;x++){
+   const glass=(x+5)%34,level=(y+31)%57
+   let c=colour(159-y*.22,177-y*.21,202-y*.17)
+   if(x<70||x>198){
+     c=glass<3||level<4?colour(80,101,124):colour(108+glass,142+glass*.4,160+glass*.6)
+     if(level===4)c=0xffd6d6c6
+   }
+   if(y<34&&x>69&&x<199)c=colour(128+y,153+y*.7,201)
+   if(y>=34&&y<41&&x>65&&x<205)c=y<36?0xffeae1cf:0xff526079
+   bg[y*filmW+x]=c
+ }
+ function project(b,i){
+   const ratio=origin.x/Math.max(.1,origin.x-b.x)
+   const u=b.transverse??b.z??0
+   return {x:filmW/2+scale*u*ratio,y:52+scale*((h-origin.y)-(b.y-origin.y)*ratio),s:scale*ratio}
+ }
+ function expose(objects,p,i){
+   const rgb=bg.slice()
+   for(const b of objects){
+     const {x,y,s}=project(b,i)
+     if(x< -s||x>filmW+s||y< -s||y>filmH+s||s>200)continue
+     renderSprite(rgb,b,p,i/60,x,y,s)
+   }
+   return rgb
+ }
+ return {bg,project,expose}
+}
+// Background subtraction and connected components. No object IDs, boxes or depths supplied.
+function regions(rgb,bg,threshold=36){
+ if(rgb[0]===rgb[filmW-1]&&rgb[0]===rgb[rgb.length-1]){
+   let uniform=true
+   for(let i=1;i<rgb.length;i++)if(rgb[i]!==rgb[0]){uniform=false;break}
+   if(uniform)return []
+ }
+ const mask=new Uint8Array(rgb.length),queue=new Int32Array(rgb.length)
+ let list=[]
+ for(let j=0;j<rgb.length;j++){
+   const a=rgb[j],b=bg[j]
+   if(a!==b&&Math.abs((a&255)-(b&255))+Math.abs((a>>8&255)-(b>>8&255))+Math.abs((a>>16&255)-(b>>16&255))>threshold)mask[j]=1
+ }
+ for(let j=0;j<rgb.length;j++){
+   if(!mask[j])continue
+   let left=filmW,right=0,top=filmH,bottom=0,n=1,gray=0,sat=0
+   queue[0]=j;mask[j]=0
+   for(let a=0;a<n;a++){
+     const slot=queue[a],x=slot%filmW,y=slot/filmW|0,c=rgb[slot]
+     const r=c&255,g=c>>8&255,b=c>>16&255
+     gray+=(r+g+b)/765;sat+=(Math.max(r,g,b)-Math.min(r,g,b))/255
+     left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
+     for(let yp=Math.max(0,y-1);yp<=Math.min(filmH-1,y+1);yp++)
+       for(let xp=Math.max(0,x-1);xp<=Math.min(filmW-1,x+1);xp++){
+         let v=yp*filmW+xp
+         if(mask[v]){mask[v]=0;queue[n++]=v}
+       }
+   }
+   const w=right-left+1,h=bottom-top+1
+   if(w>filmW*.8||h>filmH*.9)continue
+   const features=new Float32Array(84)
+   for(let i=0;i<n;i++){
+     const x=queue[i]%filmW-left,y=(queue[i]/filmW|0)-top
+     features[Math.floor(y*10/h)*8+Math.floor(x*8/w)]+=1/n
+   }
+   features[80]=.22*Math.log(w/h);features[81]=gray/n*.43;features[82]=sat/n*.22
+   features[83]=.18*Math.log(n)
+   list.push({left,top,w,h,x:(left+right)/2,y:(top+bottom)/2,features,n})
+ }
+ return list.sort((a,b)=>b.n-a.n)
+}
+function trainPixels(){
+ let seed=6352
+ const random=()=>((seed=seed*16807%2147483647)/2147483647)
+ const examples=[],bg=new Uint32Array(filmW*filmH).fill(0xffafa18b)
+ for(let k=0;k<4;k++)for(let j=0;j<112;j++){
+   const rgb=bg.slice(),p=adult(1+Math.floor(random()*999999))
+   const sprite=['human','bird','leaf','shadow'][k]
+   renderSprite(rgb,{sprite,theta:random()*6.28,wing:random()*2-1,bend:random()*2-1},p,random()*3,128+random(),80+random(),k===0?13+random()*5:7+random()*43)
+   if(j%3===1)for(let y=88;y<filmH;y++)rgb.fill(bg[0],y*filmW,(y+1)*filmW)
+   if(j%3===2)for(let y=0;y<filmH;y++)rgb.fill(bg[0],y*filmW,y*filmW+125)
+   const region=regions(rgb,bg)[0]
+   if(region&&j%2)region.features[81]*=.25
+   if(region)examples.push([k,region.features])
+ }
+ return features=>{
+   let nearest=[]
+   for(const [k,target] of examples){
+     let d=0
+     for(let j=0;j<84;j++)d+=(target[j]-features[j])**2
+     if(nearest.length===15&&nearest[14].d<d)continue
+     nearest.push({d,k});nearest.sort((a,b)=>a.d-b.d);nearest.length=Math.min(15,nearest.length)
+   }
+   const votes=[0,0,0,0]
+   for(const v of nearest)votes[v.k]++
+   return {votes:votes[0],label:labels[votes.indexOf(Math.max(...votes))]}
+ }
+}
+let pixelModel
+function pixelTracker(background){
+ pixelModel??=trainPixels()
+ const threshold=Math.max(6,Math.min(36,(background[0]&255)*.34))
+ let last=[]
+ return rgb=>{
+   const boxes=regions(rgb,background,threshold)
+   const free=new Set(last)
+   for(const b of boxes){
+     Object.assign(b,pixelModel(b.features));delete b.features
+     let match,dist=36
+     for(const a of free){
+       const d=Math.hypot(a.x-b.x,a.y-b.y)
+       if(d<dist){dist=d;match=a}
+     }
+     free.delete(match)
+     const drop=match?b.y-match.y:0
+     b.count=b.votes>=12&&match?.votes>=12&&drop>=1&&Math.abs(b.x-match.x)<8?(match.count||0)+1:0
+     b.drop=drop
+   }
+   last=boxes
+   return boxes
+ }
+}
+</script><script>// Scene generation, optical acquisition and radar handoff.
+const preRoll=180
+const bay=(h,roof=.88*h)=>({x:.36*h,y:Math.min(.61*h,roof-10)})
+const station=o=>bay(o.height,o.bayHeight)
+const labels=['Person','Bird','Leaf','Shadow']
+const gullSpec={mass:.50,length:.49,span:1.11}
+const leafSpec={area:.010,length:.155,width:.117,mass:.010*53.97/1000}
+function watch(path,h,empty=false,person,wind,density,origin,airborne=false,filter=null,settings={}){
+ const phase=rand(0,6.28)
+ function gull(i){
+   let t=i/60,f=phase+t*24,stroke=Math.max(0,Math.min(1,.35+1.6*Math.sin(t*1.9+phase)))
+   const wing=stroke*Math.sin(f),bend=stroke*Math.sin(f-.84)
+   return {x:h*.215-i*Math.min(.156,h*.00063)+2*Math.sin(t*.7),y:h*.77+3*Math.sin(t*.91+phase)+.045*wing,transverse:-1.8+Math.sin(t*2),
+     wing,bend,bank:.29*Math.sin(t*1.15+phase),height:.34+.16*Math.abs(wing),width:gullSpec.span-.25*Math.abs(wing),contrast:.74,depth:.88}
+ }
+ const leaves=new Map()
+ let lx=h*.095,ly=h*.9-3,lu=wind(ly,-3),lv=-1
+ for(let i=-preRoll-12;i<path.length;i++){
+   const t=i/60,theta=phase+t*5.2+.65*Math.sin(t*3.1),roll=Math.sin(t*6+phase)
+   leaves.set(i,{x:lx,y:ly,theta,roll,transverse:3+.5*Math.sin(t),height:leafSpec.length,width:leafSpec.width*(.25+.75*Math.abs(roll))})
+   for(let k=0;k<4;k++){
+     const u=lu-wind(ly,t+k/240)
+     const area=leafSpec.area*(.24+.76*Math.abs(roll))
+     const drag=.5*density(ly)*1.1*area*Math.hypot(u,lv)/leafSpec.mass
+     lu-=drag*u/240;lv-=(9.80665+drag*lv)/240
+     lx+=lu/240;ly+=lv/240
+   }
+ }
+ const tracks=[
+   {sprite:'bird',at:gull},
+   {sprite:'leaf',at:i=>leaves.get(i)},
+   {sprite:'shadow',at:i=>({...gull(i),x:-3,y:h-6-i*.043,transverse:-6+Math.sin(i*.02),height:.8,width:1.67})}
+ ]
+ if(!empty)tracks.push({sprite:'human',at:i=>i<0?null:{...path[i],height:person.extent*2}})
+ let launch=Infinity,lock=Infinity,frames=[],selected
+ const optics=cameraOptics(origin,h),captures=new Map()
+ const light=settings.light??1,cover=settings.occlusion??0
+ function process(rgb){
+   if(light<1)for(let j=0;j<rgb.length;j++){
+     if(rgb!==reference&&rgb[j]===optics.bg[j]){rgb[j]=reference[j];continue}
+     const c=rgb[j],noise=(j*37%9)-4
+     const channel=x=>Math.max(0,Math.round((x*light+noise)/4)*4)
+     rgb[j]=colour(channel(c&255),channel(c>>8&255),channel(c>>16&255))
+   }
+   if(cover)for(let y=0;y<filmH;y++)rgb.fill(0xff524233,y*filmW+84,y*filmW+Math.floor(120+16*cover))
+ }
+ const reference=optics.bg.slice();process(reference)
+ const detect=pixelTracker(reference)
+ const first=airborne?0:-preRoll
+ for(let i=first;i<path.length;i++){
+   let visible=[]
+   for(let t of tracks){
+     let p=t.at(i)
+     if(!p||p.y<0||p.x< -30)continue
+     visible.push({...p,sprite:t.sprite})
+   }
+   frames[i+preRoll]=visible
+   if(i%6===0&&i<=lock){
+     const rgb=optics.expose(visible,person,i)
+     process(rgb)
+     if(filter)filter(rgb,optics.bg)
+     const boxes=detect(rgb)
+     captures.set(i,boxes)
+     const winner=boxes.find(b=>b.count>=3)
+     if(winner){
+       lock=i;launch=i+12
+       // Associate the winning pixel centroid to the nearest projected radar return.
+       let best=12
+       for(let t of tracks){
+         const v=t.at(i)
+         if(!v)continue
+         const projected=optics.project(v,i)
+         const d=Math.hypot(projected.x-winner.x,projected.y-winner.y)
+         if(d<best){best=d;selected=t}
+       }
+     }
+   }
+   if(airborne&&(i>=lock||i>=90))break
+ }
+ // Radar measurements are sampled later from each flight's disturbed trajectory.
+ const radar=[]
+ function imageAt(i){
+   const k=Math.max(first,Math.min(lock,Math.floor(Math.min(path.length-1,i)/6)*6))
+   const rgb=optics.expose(frames[k+preRoll],person,k)
+   process(rgb)
+   if(filter)filter(rgb,optics.bg)
+   return {rgb,boxes:captures.get(k)||[],k}
+ }
+ return {frames,launch,lock,radar,imageAt,echo(i,q){
+   if(!selected||i<lock)return
+   const b=selected.sprite==='human'?q:selected.at(i)
+   if(!b)return
+   return {x:b.x,y:b.y,z:b.z??b.transverse??0,u:b.u??0,v:b.v??0,w:b.w??0,span:b===q?2*person.extent:b.height}
+ }}
+}
+
+// Sensor transducers are part of the simulator, outside the controller.
+function instruments(p,i,wind,density,sample,noise,facades){
+ const n=noise[i%noise.length],b=noise[(i+113)%noise.length]
+ const range=(distance,top)=>distance>120||p.y>top+Math.max(6,-p.v*1.5)?null:
+   Math.max(0,Math.round((distance+.06*b)*20)/20)
+ return {clock:i/60,radar:sample,
+   lidar:{left:range(p.x-facades.left,facades.height),
+     right:range(facades.right-p.x,facades.bayHeight)},
+   nav:{x:p.x+.018*n,y:p.y+.018*b,u:p.u+.024*b,v:p.v+.024*n},
+   weather:{wind:wind(p.y,i/60)+.28*n,rho:density(p.y)+.005*b},
+   latch:{closed:!!p.latched,force:Math.max(0,Math.round((p.tension||0)+5*b))},
+   imu:{vertical:(p.vertical??9.80665)+.025*n}}
+}
+</script><script>// Flight software. Only calibrated vehicle constants, policy weights and sensor messages cross this interface.
+function pilot(weights,dryMass,ratedKN=51){
+ const [timing,kx,vx,ky,vy,closing,brake,ramp,flare]=weights
+ const gravity=9.80665
+ let estimate=.005,aim,deadline,prevSample,first,contact,loadError=0
+ const history=[]
+ function predict(obs,wind,seconds){
+   let {x,y,u,v}=obs
+   while(seconds>1e-6&&y>0){
+     const step=Math.min(seconds,.1),rel=u-wind
+     const k=estimate*Math.hypot(rel,v)
+     const a=-k*rel,b=-gravity-k*v
+     x+=(u+a*step/2)*step;y+=(v+b*step/2)*step
+     u+=a*step;v+=b*step;seconds-=step
+   }
+   return {x,y,u,v,remaining:seconds}
+ }
+ let lost=0,aborted='',charge=0
+ return function control({clock,nav,weather,radar,latch,imu,lidar,system}){
+   let {x,y,u,v}=nav
+   let az=-2*(nav.w||0),deploy=false,anticipation=0
+   if(system){
+     if(radar&&system.disagreement>3&&prevSample)radar=undefined
+     if(radar)lost=0;else lost+=1/60
+     if(!latch.closed&&!aborted){
+       if(system.failed||system.battery<.18)aborted='Propulsion'
+       else if(lost>.75&&first)aborted='Track lost'
+       else if(system.risk>(weights[10]??.79)&&v< -3)aborted='Public risk'
+     }
+   }
+   const {wind,rho}=weather
+   let ax=0,ay=0
+   if(latch.closed){
+     if(contact===undefined)contact=clock
+     const since=clock-contact
+     // Ramp into the braking load. Altimeter and speed determine the stopping margin.
+     const required=v<0?v*v/(2*Math.max(2,y-3+v*.15)):0
+     const budget=Math.min(2.35,Math.max(brake-1,required/gravity*1.08))
+     const ease=Math.min(1,(since+.02)/ramp)
+     ay=Math.min(-v*flare,budget*gravity*(.18+.82*ease))
+     ax=-u*2.8
+     if(v< -2)ay-=Math.max(0,latch.force/1000-2.3)*1.3
+     loadError=Math.min(2,Math.max(-1,loadError+.05*(ay+gravity-imu.vertical)))
+     ay+=loadError
+   }else if(radar){
+     if(!first)first=radar
+     if(radar!==prevSample){
+       prevSample=radar
+       history.push(radar)
+       if(history.length>12)history.shift()
+       const old=history[0],span=radar.stamp-old.stamp
+       if(span>.3&&radar.v< -9){
+         const vertical=(old.v+radar.v)/2
+         const drag=(radar.v-old.v)/span+gravity
+         const k=drag/(-vertical*Math.hypot(vertical,radar.u-wind))
+         estimate+=.24*(Math.max(.0015,Math.min(.012,k))-estimate)
+       }
+       if(deadline===undefined||radar.stamp-first.stamp<3.4){
+         const horizon=radar.y>550?65:20
+         const eta=radar.stamp+horizon-predict(radar,wind,horizon).remaining
+         const planned=first.stamp+(eta-first.stamp)*timing
+         deadline=deadline===undefined?planned:.8*deadline+.2*planned
+       }
+       aim=predict(radar,wind,Math.max(.32+clock-radar.stamp,deadline-radar.stamp))
+     }
+     const t=Math.max(.32,deadline-clock)
+     if(system){
+       const s=Math.max(.35,t+clock-radar.stamp)
+       az=6*(radar.z-nav.z+(radar.w-nav.w)*s)/(s*s)+2*(nav.w-radar.w)/s
+       deploy=t<(weights[9]??2.2)||Math.hypot(radar.x-x,radar.y-y)<24
+     }
+     ax=kx*(aim.x-x-u*t)/(t*t)+vx*(u-aim.u)/t
+     ay=ky*(aim.y-.7-radar.span/2+.12-y-v*t)/(t*t)+vy*(v-aim.v-closing)/t
+   }else{
+     ax=-u*2;ay=-v*2
+   }
+   // Keep a stopping reserve for actuator latency. Positive u travels right.
+   let avoiding=false
+   for(const side of [-1,1]){
+     const gap=side<0?lidar.left:lidar.right
+     if(gap===null)continue
+     const closing=Math.max(0,side*u)
+     const reserve=2.5+.25*closing+closing**2/26
+     if(gap<reserve){
+       const away=Math.min(21,4*(reserve-gap)+closing)
+       if(side*ax> -away){ax=-side*away;avoiding=true}
+     }
+   }
+   if(aborted){
+     ax=-2*u;ay=-2.7*v;az=-2*nav.w;deploy=false
+   }
+   if(system){
+     if(system.risk>.18){
+       az+=system.heading*system.risk*10
+       if(v< -3)ay=Math.max(ay,system.risk*14)
+       avoiding=true
+     }
+     // Predict where the requested jet will cross the measured track 0.35 s ahead.
+     if(radar&&!latch.closed&&!aborted){
+       const up=Math.max(0,ay+gravity)
+       const norm=Math.hypot(ax,up,az)||1e-9
+       const nx=ax/norm,ny=up/norm,nz=az/norm
+       // Estimate equal disk loading at the commanded attitude, using rated
+       // motor power, measured air density and the indicated charge reserve.
+       const area=2.32,watts=(3.8e6-4800)/2
+       const supply=(.74*watts*Math.sqrt(2*rho*area))**(2/3)
+       const ceiling=ratedKN*500*Math.max(.6,Math.min(1.04,rho/1.225))*Math.min(1,system.battery/.3)
+       const perMotor=Math.min(dryMass*norm/2,ceiling,supply)
+       const ahead=.35+Math.max(0,clock-radar.stamp)
+       for(const side of [-1,1]){
+         const dx=radar.x-x+radar.u*ahead-u*.35-side*1.45,dy=radar.y-y+radar.v*ahead-v*.35+.43,dz=radar.z-nav.z+radar.w*ahead-nav.w*.35
+         const d=-dx*nx-dy*ny-dz*nz
+         if(d< -7||d>55)continue
+         const radius=.86+.135*Math.abs(d)
+         const jet=Math.sqrt(2*perMotor/(rho*area))*.86/radius*Math.exp(-Math.max(0,dx*dx+dy*dy+dz*dz-d*d)/(radius*radius))
+         anticipation+=jet*(d<0?.32*Math.exp(d/1.7):1)
+         if(d<0)continue
+         const correction=Math.min(7,jet*.28)*(weights[11]??1)
+         az+=(dz>0?1:-1)*correction
+         ay-=correction*.45
+       }
+     }
+     charge=system.failed?0:1
+   }
+   const drag=.5*rho*1.55*Math.hypot(u-wind,v,nav.w||0)
+   return {horizontal:dryMass*ax+drag*(u-wind),vertical:Math.max(0,dryMass*(gravity+ay)+drag*v),depth:dryMass*az+drag*((nav.w||0)-(weather.cross||0)),avoiding,aborted,deploy:deploy&&!!charge,anticipation}
+ }
+}
+</script><script>// Metres, seconds, newtons. x across the street, y up, z along the facade.
+const speed3=p=>Math.hypot(p.u,p.v,p.w||0)
+function move3(p,a,b,c,h=dt){
+ return {x:p.x+h*(p.u+a*h/2),y:p.y+h*(p.v+b*h/2),z:p.z+h*(p.w+c*h/2),u:p.u+a*h,v:p.v+b*h,w:p.w+c*h}
+}
+function canyon(p,t,o,wind){
+ const edge=Math.min(p.x+18,o.dock?station(o).x+6.4-p.x:1e3)
+ const wake=Math.exp(-Math.max(0,edge)/24),s=o.urban??1
+ const eddy=Math.sin(.15*p.x+.12*p.z+.043*p.y+2.4*t)+.4*Math.cos(4.7*t-.2*p.z)
+ const v=wind(p.y,t),speed=Math.abs(v)
+ return [v*(1+s*(.18-.25*wake)),s*(o.gust*.37*eddy-speed*.44*wake),s*(.22*v+.52*o.gust*eddy)]
+}
+// Quasi-steady pair of expanding jets. Above each disk a weaker inflow draws air toward it.
+function downwash(car,q,rho,gain=1){
+ const out=[0,0,0]
+ if(!car||!gain)return out
+ for(let sign of [-1,1]){
+   const thrust=sign<0?car.left:car.right
+   if(!thrust)continue
+   const x=q.x-car.x-sign*1.45,y=q.y-car.y+.43,z=q.z-car.z
+   const d=-(x*car.nx+y*car.ny+z*car.nz)
+   if(d< -7||d>55)continue
+   const r2=Math.max(0,x*x+y*y+z*z-d*d),radius=.86+.135*Math.abs(d)
+   const jet=Math.sqrt(2*thrust/(rho*2.32))*.86/radius*Math.exp(-r2/(radius*radius))*gain
+   const velocity=jet*(d<0?.32*Math.exp(d/1.7):1)
+   out[0]-=car.nx*velocity;out[1]-=car.ny*velocity;out[2]-=car.nz*velocity
+ }
+ return out
+}
+function fallStep(q,car,i,o,person,wind,density){
+ const t=i*dt,air=canyon(q,t,o,wind),rho=density(q.y)
+ const jet=downwash(car,q,rho,o.wash??1)
+ const u=q.u-air[0]-jet[0],v=q.v-air[1]-jet[1],w=q.w-air[2]-jet[2]
+ const k=-.5*rho*person.dragArea(t)*(1+.13*Math.sin(q.tilt)**2)/person.mass*Math.hypot(u,v,w)
+ const n=move3(q,k*u,k*v-G,k*w)
+ const torque=.035*(air[2]+jet[0])+.28*Math.sin(t*2.2+person.id)
+ n.spin=q.spin+dt*(torque-.08*q.spin);n.tilt=q.tilt+dt*n.spin
+ n.yaw=q.yaw+dt*(.22*q.spin+.035*air[2]);n.jet=Math.hypot(...jet)
+ return n
+}
+function engineStep(e,cmd,p,o,rho,i,failAt){
+ const failed=i>=failAt
+ const angle=Math.atan2(cmd.horizontal,cmd.vertical)-e.roll
+ const lateral=Math.atan2(cmd.depth,Math.hypot(cmd.vertical,cmd.horizontal))
+ const slew=2.79*dt
+ e.a=clamp(e.a+clamp(angle-e.a,-slew,slew),-1.57,1.57)
+ e.b=clamp(e.b+clamp(lateral-e.b,-slew,slew),-1.4,1.4)
+ const total=Math.hypot(cmd.horizontal,cmd.vertical,cmd.depth)
+ const ceiling=o.thrust*500*clamp(rho/1.225,.6,1.04)*clamp(e.battery/.3,0,1)
+ const trim=o.mass*(12*e.roll+3.6*e.rate)
+ const spool=1-Math.exp(-dt/.12)
+ e.left+=(clamp(total/2+trim,0,ceiling)-e.left)*spool
+ e.right+=(clamp(total/2-trim,0,failed?0:ceiling)-e.right)*spool
+ const power=f=>f*Math.sqrt(f/(2*rho*2.32))/.74
+ const watts=power(e.left)+power(e.right)+4800
+ const supply=Math.min(1,e.battery*3.6e6/(watts*dt),3.8e6/watts)
+ e.left*=supply**(2/3);e.right*=supply**(2/3)
+ e.battery=Math.max(0,e.battery-watts*supply*dt/3.6e6)
+ e.rate+=dt*((e.right-e.left)*1.45*Math.cos(e.a)/(2.2*o.mass)-.8*e.rate)
+ e.roll+=dt*e.rate
+ const nx=Math.sin(e.a+e.roll)*Math.cos(e.b),ny=Math.cos(e.a+e.roll)*Math.cos(e.b),nz=Math.sin(e.b)
+ return {left:e.left,right:e.right,roll:e.roll,nx,ny,nz,failed,battery:e.battery,kw:watts*supply/1000}
+}
+// Moving occupancy volumes shared with the street renderer. Along-street offsets separate lanes.
+function streetObjects(t,centre){
+ const wrap=v=>((v+100)%1480+1480)%1480-100
+ const list=[]
+ for(let j=0;j<14;j++){
+   const dir=j%3?-1:1,s=dir*(14+j%6)
+   list.push({kind:'Pedestrian',x:centre+((((j*193+s*t)%1280+1280)%1280)-640)*.075,z:-3.2+(j%4)*.34,u:s*.075,r:.32,h:1.8})
+ }
+ for(let j=0;j<9;j++){
+   const far=j<5,s=far?109:-132,u=far?j*296+85:(j-5)*370+256
+   list.push({kind:'Traffic',x:centre+(wrap(u+s*t)-640)*.075,z:far?-1.45:1.65,u:s*.075,r:j===1?5:2.35,h:j===1?2.8:1.6})
+ }
+ return list
+}
+function hazards(o,h){
+ const items=[{kind:'Balcony',x:-15,z:0,y:h*.46,r:3,d:6,b:.6},{kind:'Balcony',x:-15,z:0,y:h*.75,r:3,d:6,b:.6},
+ {kind:'Power line',x:Math.min(42,h*.125),z:0,y:12,r:.08,d:15,b:.08}]
+ if(o.dock)items.push({kind:'Balcony',x:station(o).x+4,z:0,y:(o.bayHeight??h*.88)*.27,r:2.4,d:5,b:.6})
+ return items
+}
+function proximity(p,items,traffic,noise){
+ let hit='',risk=0,heading=0,closest=Infinity,threat='',washRisk=0
+ const h=.7+1.9*Math.abs(Math.sin(p.roll||0))
+ function visit(item,moving){
+   const dx=item.x-p.x,dy=(moving?item.h/2:item.y)-p.y,dz=item.z-p.z
+   const rx=2.4+item.r,ry=h+(moving?item.h/2:item.b),rz=1.55+(moving?(item.kind==='Traffic'?1:.32):item.d)
+   const gap=Math.hypot(Math.max(0,Math.abs(dx)-rx),Math.max(0,Math.abs(dy)-ry),Math.max(0,Math.abs(dz)-rz))
+   if(!gap)hit=item.kind+' strike'
+   closest=Math.min(closest,gap)
+   if(gap>90)return
+   const horizon=clamp(dy/Math.min(-.5,p.v),0,1.6)
+   const away=Math.hypot(Math.max(0,Math.abs(dx+((item.u||0)-p.u)*horizon)-rx),Math.max(0,Math.abs(dz-p.w*horizon)-rz))
+   const alert=clamp(1-(away+Math.max(0,Math.abs(dy-p.v*horizon)-ry)*.2)/7+noise*.025,0,1)
+   if(alert>risk){risk=alert;heading=dz>=0?-1:1;threat=item.kind}
+   if(item.kind==='Pedestrian'&&p.y<35){
+     const jet=downwash(p,{x:item.x,y:1.5,z:item.z},1.2,p.washGain)
+     washRisk=Math.max(washRisk,Math.hypot(...jet))
+   }
+ }
+ for(const a of items)visit(a,false)
+ if(p.y<95)for(const a of traffic)visit(a,true)
+ return {hit,risk,heading,closest,threat,washRisk}
+}
+</script><script>// Reduced translating segments about a rotated capture pose. SI units.
+const regions7=['Head','Neck','Spine','Torso','Left arm','Right arm','Left leg','Right leg']
+function captureBody(person,q,p){
+ const fractions=[.07,.02,.12,.37,.05,.05,.16,.16]
+ const links=[[0,1,1600,42],[1,3,2300,60],[2,3,5500,190],[4,3,1250,48],[5,3,1250,48],[6,2,2400,88],[7,2,2400,88]]
+ const supports=[.055,.015,.14,.43,.04,.04,.14,.14]
+ const nodes=fractions.map((f,k)=>{
+   const off=[.41,.3,-.06,.16,.02,.02,-.29,-.29][k]*person.height
+   return {m:f*person.mass,d:[0,0,0],v:[q.u+off*q.spin*Math.cos(q.tilt),q.v-off*q.spin*Math.sin(q.tilt),q.w],force:[0,0,0],peak:0}
+ })
+ const anchor=[q.x-p.x,q.y-p.y,q.z-p.z]
+ let elapsed=0,strap=false,rebound=0,maxLink=0
+ function step(car,air,rho){
+   const h=dt/4
+   let fx=0,fy=0,fz=0,stroke=0
+   if(elapsed>=.095)strap=true
+   for(let k=0;k<nodes.length;k++){
+     const n=nodes[k],f=supports[k]
+     for(let a=0;a<3;a++){
+       const speed=n.v[a]-(a===0?car.u:a===1?car.v:car.w)
+       const d=n.d[a]
+       let push=-vehicle.stiffness*d-vehicle.damping*speed
+       if(a===1){
+         if(!strap)push=Math.max(0,push)
+         if(d<-.28)push+=32000*(-d-.28)
+         if(strap&&d>.055)push-=6000*(d-.055)
+       }else if(!strap)push*=.34
+       push*=f
+       n.force[a]=push
+       if(!a)fx+=push;else if(a===1)fy+=push;else fz+=push
+     }
+     stroke=Math.max(stroke,Math.hypot(...n.d))
+   }
+   for(const [a,b,k,c] of links){
+     let force2=0
+     for(let j=0;j<3;j++){
+       const force=k*(nodes[b].d[j]-nodes[a].d[j])+c*(nodes[b].v[j]-nodes[a].v[j])
+       force2+=force*force;nodes[a].force[j]+=force;nodes[b].force[j]-=force
+     }
+     maxLink=Math.max(maxLink,Math.sqrt(force2))
+   }
+   const com=[0,0,0],velocity=[0,0,0],sum=[0,0,0]
+   for(const n of nodes){
+     const drag=-.5*rho*.35*person.size/person.mass*Math.hypot(n.v[0]-air[0],n.v[1]-air[1],n.v[2]-air[2])
+     let a2=0
+     for(let j=0;j<3;j++){
+       const a=n.force[j]/n.m+drag*(n.v[j]-air[j])
+       sum[j]+=a*n.m/person.mass;a2+=a*a
+       n.v[j]+=(a-(j===1?G:0))*h
+       n.d[j]+=(n.v[j]-(j===0?car.u:j===1?car.v:car.w))*h
+       com[j]+=n.d[j]*n.m/person.mass;velocity[j]+=n.v[j]*n.m/person.mass
+     }
+     n.peak=Math.max(n.peak,Math.sqrt(a2)/G)
+   }
+   elapsed+=h
+   rebound=Math.max(rebound,velocity[1]-car.v)
+   return {fx,fy,fz,stroke,strap,rebound,maxLink,sum,passenger:{x:car.x+anchor[0]+com[0],y:car.y+anchor[1]+com[1],z:car.z+anchor[2]+com[2],u:velocity[0],v:velocity[1],w:velocity[2]}}
+ }
+ return {nodes,step}
+}
+</script><script>const dt=1/60,G=9.80665,N=16,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const rand=(a,b)=>a+Math.random()*(b-a)
+const vehicle={length:4.8,height:1.4,opening:3.3,travel:.52,stiffness:12000,damping:950}
+const limits={catchPeak:4,brakePeak:3.35,dose:9,stroke:vehicle.travel}
+// Exact constant-input update for the vertical response oscillator, NASA/TP-2003-212641.
+// The passenger support is approximated by the translating mass. No anatomical forces inferred.
+function verticalResponse(step){
+ const w=52.9,z=.224,a=z*w,b=Math.sqrt(w*w-a*a),e=Math.exp(-a*step)
+ const C=e*Math.cos(b*step),S=e*Math.sin(b*step)/b
+ let x=0,v=0
+ return acceleration=>{
+   const rest=acceleration/(w*w),d=x-rest
+   x=rest+(C+a*S)*d+S*v
+   v=(C-a*S)*v-w*w*S*d
+   return x*w*w/G
+ }
+}
+// CDC/NCHS Series 3 no. 50, tables 8 and 10, adults 20+, 5th–95th percentiles.
+function adult(id=Math.floor(rand(1,1000000))){
+ let state=id
+ const sample=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296)
+ const p=[5,10,15,25,50,75,85,90,95]
+ function quantile(data){
+   const v=5+90*sample(),k=p.findIndex(a=>a>v)
+   return data[k-1]+(data[k]-data[k-1])*(v-p[k-1])/(p[k]-p[k-1])
+ }
+ const group=sample()<.5
+ const height=quantile(group?[63.9,65,65.9,66.9,69,70.9,72.1,72.7,73.7]:[58.9,59.8,60.6,61.6,63.5,65.4,66.4,67.1,67.9])*.0254
+ const bmi=quantile(group?[20.9,22.3,23.4,24.9,28.2,32.6,35.1,37.8,42.1]:[19.7,21.5,22.4,24.1,28.3,34.4,38.4,40.9,44.9])
+ const mass=bmi*height*height
+ const size=Math.sqrt(height*mass/(1.75*75))
+ const pose=Math.floor(sample()*3),coat=sample()<.35
+ const area=size*[.39,.57,.71][pose]*(coat?1.1:1)
+ const phase=sample()*Math.PI*2,rate=1.2+sample()*1.3
+ const motion=t=>Math.sin(phase+t*rate)
+ const dragArea=t=>area*(1+.08*motion(t))
+ const width=t=>height*[.32,.48,.68][pose]*(1+.07*motion(t))*(bmi/25)**.14
+ const extent=height*[.50,.46,.41][pose]
+ return {id,height,mass,bmi,size,pose,coat,area,motion,dragArea,width,extent,
+   cradle:.7+extent,speed:.35+sample()*1.5,stance:['Arms close','Bent limbs','Arms wide'][pose]}
+}
+function environment(o,person=adult()){
+ const {mass:payload,cradle,extent,dragArea}=person
+ const density=h=>o.pressure*100/(287.05*(273.15+o.temp))*Math.pow(1-.0065*Math.max(h,0)/(273.15+o.temp),G/(287.05*.0065)-1)
+ const meanWind=h=>o.wind*Math.pow(Math.max(h,5)/100,.14)
+ const phase=rand(0,Math.PI*2)
+ const wind=(h,t)=>meanWind(h)+o.gust*(.55*Math.sin(t*1.7+h*.015+phase)+.3*Math.sin(t*3.1+2*phase)+.15*Math.sin(t*.61-h*.04+phase))
+ const town=hazards(o,o.height)
+ const seedAngle=rand(-1,1)
+ const start={x:0,y:o.height,z:0,u:o.release??person.speed,v:0,w:o.side??seedAngle*.8,tilt:0,spin:o.spin??seedAngle*.45,yaw:0,jet:0}
+ const path=[start]
+ while(path.at(-1).y>extent&&path.at(-1).x> -18&&path.length<6000)
+   path.push(fallStep(path.at(-1),null,path.length-1,o,person,wind,density))
+ const centre=path.at(-1).x
+ const traffic=[]
+ const trafficAt=i=>traffic[i]??=streetObjects((i+(o.dock?180:0))*dt,centre)
+ const last=path.length-1
+ const cover=o.covered?rgb=>rgb.fill(0xff080808):null
+ const scan=o.dock?watch(path,o.height,o.empty,person,wind,density,station(o),false,cover,o):null
+ const cameras=new WeakMap()
+ const noise=Float64Array.from({length:2003},()=>rand(-1,1))
+ const facades={left:-18+vehicle.length/2,right:o.dock?station(o).x+6.4-vehicle.length/2:Infinity,height:o.height,bayHeight:o.bayHeight??o.height*.88}
+ function fly(g,start,show=false){
+   let camera=scan||cameras.get(start)
+   if(!camera){
+     camera=watch(path,o.height,false,person,wind,density,start,true,cover,o)
+     cameras.set(start,camera)
+   }
+   let p={...start,u:0,v:0,z:start.z||0,w:0},track=show?[p]:null, caught=0,save=0,best=Infinity,near=Infinity,impact=0
+   const command=pilot(g,o.mass,o.thrust)
+   let radar,passenger,body,net=0,abort='',dropouts=0,conflicts=0
+   const engine={a:0,b:0,roll:0,rate:0,left:scan?0:o.mass*G/2,right:scan?0:o.mass*G/2,battery:o.energy??36}
+   const failAt=o.failure>0?Math.round(o.failure*60):Infinity
+   const pending=[]
+   let peakJet=0,maxShift=0,peakPublic=0,closest=Infinity,anticipated=0,riskEvents=0,publicHit=false
+   let rebound=0,maxLink=0,peakPower=0
+   const ownPath=show?path.slice():null
+   let catchPeak=0,brakePeak=0,dose=0,peakForce=0,stroke=0,peakRate=0,energy=0
+   const loads=[],trace=[],response=verticalResponse(dt/4)
+   let verticalPeak=0,lateralPeak=0,indexPeak=0,above2=0,impulse=0
+   let wallHit=false
+   let clearance=Infinity,avoidance=0
+   let stable=0,peak=0,reason='Missed',contactX=0
+   const startFrame=scan?Math.max(0,scan.launch):0
+   if(scan){
+     p.fy=0
+     if(show)while(track.length<=Math.min(last,startFrame))track.push(p)
+     if(startFrame>=last)return {track,caught,save,score:0,near,impact,peak,reason:'Docked',contactX,trace,clearance,energy,ownPath,used:0,peakJet:0,maxShift:0,closest,dropouts,conflicts,peakPublic}
+   }else p.fy=o.mass*G/1000
+   let q=path[startFrame]
+   for(let i=startFrame;i<last+480;i++){
+     const prev=p,prior=q
+     const air=canyon(p,i*dt,o,wind)
+     const hazard=proximity(p,town,p.y<95?trafficAt(i):[],noise[i%2003])
+     const error=o.interference??.12
+     const n=noise[(i+201)%2003],nb=noise[(i+452)%2003]
+     if(!caught&&i%3===0&&i>=camera.lock){
+       const echo=camera.echo(i,q)
+       const blind=q.y<p.y&&Math.abs(q.x-p.x)<1.3&&Math.abs(q.z-p.z)<1.5
+       const outage=o.outage&&i*dt>=o.outage&&i*dt<o.outage+1.2
+       if(!echo||blind||outage||n< -1+error*.9)dropouts++
+       else{
+         const spike=nb>1-error*.6?7:0
+         if(spike)conflicts++
+         pending[i+3]={stamp:i*dt,x:echo.x+n*.04+spike,rangeX:echo.x+nb*.23,y:echo.y+nb*.04,z:echo.z+nb*.03,u:echo.u+.05*nb,v:echo.v+.05*n,w:echo.w+.04*n,span:echo.span+.035*n}
+       }
+     }
+     if(pending[i])radar=pending[i]
+     if(radar&&i*dt-radar.stamp>.21)radar=undefined
+     const packet=instruments(p,i,wind,density,radar,noise,facades)
+     packet.nav.z=p.z+n*.018;packet.nav.w=p.w+nb*.024
+     packet.weather.wind=air[0]+n*.22;packet.weather.cross=air[2]+nb*.21
+     packet.system={battery:Math.round(engine.battery*100)/100,failed:i>=failAt,risk:hazard.risk,heading:hazard.heading,disagreement:radar?Math.abs(radar.x-radar.rangeX):0}
+     const cmd=command(packet)
+     if(cmd.avoiding)avoidance++
+     if(cmd.aborted)abort=cmd.aborted
+     if(hazard.risk>.25)riskEvents++
+     if(cmd.deploy||caught)net=Math.min(1,net+dt/.65)
+     const rho=density(p.y)
+     const thrust=engineStep(engine,cmd,p,o,rho,i,failAt)
+     peakPower=Math.max(peakPower,thrust.kw)
+     anticipated=Math.max(anticipated,cmd.anticipation)
+     const total=thrust.left+thrust.right,fx=total*thrust.nx,fy=total*thrust.ny,fz=total*thrust.nz,m=o.mass
+     const du=p.u-air[0],dv=p.v-air[1],dw=p.w-air[2]
+     const drag=-.5*rho*(1.55+.07*net)/m*Math.hypot(du,dv,dw)
+     const ax0=fx/m+du*drag,ay0=fy/m+dv*drag,az0=fz/m+dw*drag
+     let a=ax0,b=ay0,c=az0
+     if(!passenger){
+       q=fallStep(q,{...p,...thrust},i,o,person,wind,density)
+       if(ownPath)ownPath[i+1]=q
+       peakJet=Math.max(peakJet,q.jet)
+       const ref=path[i+1]
+       if(ref)maxShift=Math.max(maxShift,Math.hypot(q.x-ref.x,q.y-ref.y,q.z-ref.z))
+       p=move3(p,a,b-G,c)
+     }else{
+       let tension=0,load=0,result
+       for(let sub=0;sub<4;sub++){
+         result=body.step(p,air,rho)
+         const {fx:hx,fy:hy,fz:hz,sum:[ax,ay,az],stroke:travel}=result
+         a=ax0-hx/m;b=ay0-hy/m;c=az0-hz/m
+         p=move3(p,a,b-G,c,dt/4)
+         passenger=result.passenger
+         load=Math.hypot(ax,ay,az)/G;tension=Math.hypot(hx,hy,hz)
+         stroke=Math.max(stroke,travel)
+         if(show){
+           const index=response(ay-G)
+           indexPeak=Math.max(indexPeak,index)
+           verticalPeak=Math.max(verticalPeak,Math.abs(ay/G))
+           lateralPeak=Math.max(lateralPeak,Math.hypot(ax,az)/G)
+           if(load>2)above2+=dt/4
+           impulse+=hy*dt/4
+           trace.push([(i-caught+sub/4)*dt,ax/G,ay/G,load,hx,hy,tension,travel,index,az/G,hz])
+         }
+         peak=Math.max(peak,load);peakForce=Math.max(peakForce,tension)
+         if(i-caught<21)catchPeak=Math.max(catchPeak,load)
+         else brakePeak=Math.max(brakePeak,load)
+         dose+=Math.max(0,load-1.6)**2*dt/4
+         loads.push(load)
+         peakRate=Math.max(peakRate,Math.abs(load-(loads.at(-25)??0))/.1)
+       }
+       rebound=result.rebound;maxLink=result.maxLink
+       Object.assign(p,{latched:true,tension,load,passenger,catchPeak,brakePeak,peakForce,stroke,dose,peakRate,strap:result.strap})
+     }
+     Object.assign(p,thrust,{washGain:o.wash??1,net})
+     p.vertical=b
+     if(show){
+       p.fx=fx/1000
+       p.fy=fy/1000
+       p.load??=Math.hypot(a,b,c)/G; p.fz=fz/1000;p.abort=abort;p.jet=q.jet;p.anticipation=cmd.anticipation;p.risk=hazard.risk;p.threat=hazard.threat;p.lost=!radar&&!caught;p.depth=q.z
+       p.reading=packet
+       p.avoiding=cmd.avoiding
+       track.push(p)
+     }
+     closest=Math.min(closest,hazard.closest)
+     peakPublic=Math.max(peakPublic,hazard.washRisk)
+     if(hazard.hit){reason=hazard.hit;publicHit=true;break}
+     if(abort&&!caught&&speed3(p)<.35&&p.y>5&&!thrust.failed){reason='Abort · '+abort;break}
+     if(p.y<=vehicle.height/2+1.9*Math.abs(Math.sin(engine.roll))){reason='Ground strike';break}
+     if(passenger&&((passenger.x-person.width(i*dt)/2<=-18&&passenger.y-extent<=o.height)||
+       (scan&&passenger.x+person.width(i*dt)/2>=facades.right+vehicle.length/2&&passenger.y-extent<=facades.bayHeight))){
+       wallHit=true;reason='Passenger strike';break
+     }
+     if(p.y<facades.bayHeight+.7)clearance=Math.min(clearance,facades.right-p.x)
+     if(p.y<o.height+.7)clearance=Math.min(clearance,p.x-facades.left)
+     if(scan&&p.x>=facades.right&&p.y<facades.bayHeight+.7){reason='Bay strike';break}
+     if(p.x<=facades.left&&p.y<o.height+.7){reason='Tower strike';break}
+     if(caught){
+       stable=speed3(p)<.25?stable+1:0
+       if(stroke>limits.stroke){reason='Cradle bottomed';break}
+       if(stable>=60&&G*(m+payload)<=o.thrust*1000){
+         if(catchPeak>limits.catchPeak||brakePeak>limits.brakePeak||dose>limits.dose){reason='Load exceeded';break}
+         save=i+1;reason='Stable hover';break
+       }
+       continue
+     }
+     const x=q.x-p.x,y=q.y-p.y-cradle,z=q.z-p.z,d=Math.hypot(x,y,z),s=Math.hypot(q.u-p.u,q.v-p.v,q.w-p.w)
+     near=Math.min(near,d)
+     best=Math.min(best,d+1.1*s)
+     if(q.y<=extent||q.x<=-18){reason=q.x<=-18?'Fall into wall':'Missed';break}
+     let above=prior.y-prev.y-cradle
+     if(above>=0&&y<=0&&net>=.99&&Math.abs(x)<=vehicle.opening/2&&Math.abs(z)<=1.25&&s<=3&&Math.hypot(q.u-p.u,q.w-p.w)<=1.5){
+       contactX=x;reason='Unstable hover'
+       caught=i+1;impact=s;body=captureBody(person,q,p)
+       energy=.5*(m*payload/(m+payload))*s*s
+       passenger={...q};p.latched=true;p.passenger=passenger
+     }else if(Math.abs(x)<2.4&&Math.abs(z)<1.45&&y<=0&&y>-2*cradle){
+       impact=s;energy=.5*(m*payload/(m+payload))*s*s
+       reason=above>=0?'Hard contact':'Side contact';break
+     }
+   }
+   const penalty=loadPenalty({energy,catchPeak,brakePeak,dose,peakRate,stroke})
+   let score=save?96+4*clamp(p.y/o.height,0,1)-Math.min(34,penalty):
+     caught?Math.max(18,46+14/(1+Math.hypot(p.u,p.v)/15)-penalty*.32):
+     42/(1+best/12)*(impact ? .8 : 1)
+   if(publicHit||wallHit||clearance<=0||reason==='Ground strike')score=0
+   else if(reason.startsWith('Abort'))score=riskEvents||failAt<Infinity?31:8
+   score=Math.max(0,score-peakJet*.23-peakPublic*.4-((o.energy??36)-engine.battery)*.18-Math.max(0,(body?.nodes[0].peak||0)-3)*1.8)
+   score=wallHit||clearance<=0?0:Math.max(0,score-12*Math.max(0,1-clearance/3))
+   if(ownPath&&!caught){
+     let j=track.length-1
+     while(q.y>extent&&q.x> -18&&j<last+480){
+       q=fallStep(q,null,j,o,person,wind,density)
+       ownPath[++j]=q
+     }
+     ownPath.length=j+1
+   }
+   return {ownPath,peakJet,maxShift,anticipated,publicHit,peakPublic,closest,used:(o.energy??36)-engine.battery,peakPower,rebound,maxLink,segments:body?.nodes.map(n=>n.peak),abort,dropouts,conflicts,track,caught,save,score,near,impact,peak,reason,contactX,energy,catchPeak,brakePeak,peakForce,dose,peakRate,stroke,clearance,avoidance,trace,verticalPeak,lateralPeak,indexPeak,above2,impulse,optical:show?camera:null}
+ }
+ return {fly,path,last,wind,density,scan,person,town,centre,trafficAt}
+}
+function loadPenalty({energy,catchPeak,brakePeak,dose,peakRate,stroke}){
+ return 8*energy/(energy+90)+3*Math.max(0,catchPeak-1)+5*Math.max(0,brakePeak-1)+dose+peakRate*.09+stroke*5
+}
+const ranges=[[.44,.94],[3,9],[.8,3.6],[3,9],[.8,3.6],[.25,2.6],[1.65,3.1],[.07,.8],[1.1,3.3],[1,4],[.48,.95],[.2,1.9]]
+function experiment(o,prior=[]){
+ const pad=()=>o.dock?station(o):({x:rand(.27,.91)*o.height,y:rand(.46,1.05)*o.height})
+ const tests=Array.from({length:6},(_,i)=>({start:pad(),weather:environment({...o,failure:o.failure||(i===5?4:0),outage:o.outage||(i===4?3:0)})}))
+ let genes=Array.from({length:N},()=>ranges.map(([a,b])=>rand(a,b))),history=[],champ
+ // Three cubic guidance starting points alongside random controllers.
+ for(let j=0;j<3;j++)genes[j]=[.59+.075*j,6,2,6,2,1.5,2.5,.26,2.2]
+ // Warm start one bay agent with a policy evolved on mixed adult profiles.
+ if(o.dock)genes[0]=[.85,6.03,1.95,6.04,2.4,1.45,2.53,.19,2.12]
+ for(const g of genes)if(g.length===9)g.push(2.3,.78,1)
+ // The live simulator can seed two slots with frozen policies. Benchmark training starts cold.
+ prior.slice(0,2).forEach((m,j)=>genes[j+3]=m.genes.slice())
+ function next(){
+   const world=environment(o,adult(o.profile))
+   let runs=genes.map((g,id)=>{
+     let trials=tests.map(p=>p.weather.fly(g,p.start))
+     let fitness=trials.reduce((s,r)=>s+r.score,0)/tests.length
+     return {...world.fly(g,pad(),true),g,id,fitness}
+   }).sort((a,b)=>b.fitness-a.fitness)
+   let gen=history.length+1
+   if(!champ||runs[0].fitness>champ.fitness)champ={...runs[0],gen}
+   history.push([champ.fitness,runs.reduce((s,r)=>s+r.fitness,0)/N])
+   genes=runs.map((r,i)=>{
+     if(i<3)return r.g.slice()
+     if(i===N-1)return ranges.map(([a,b])=>rand(a,b))
+     let a=runs[Math.floor(rand(0,4))].g,b=runs[Math.floor(rand(0,4))].g
+     return ranges.map(([lo,hi],j)=>clamp((Math.random()<.7?a:b)[j]+(Math.random()+Math.random()-1)*(hi-lo)*(i%3?.07:.23),lo,hi))
+   })
+   return {runs,gen,champ,history,world,frames:Math.max(world.last,...runs.map(r=>Math.max(r.ownPath.length,r.track.length)-1))}
+ }
+ return next
+}
+</script><script>// Vector field marks and wing articulation are purely visual.
+function drawObject(c,p,scale=1){
+ c.save()
+ c.scale(scale,scale)
+ c.lineCap='round'
+ function shape(path,color,edge,width=.32){
+   const d=new Path2D(path)
+   c.fillStyle=color;c.fill(d)
+   if(edge){c.lineWidth=width;c.strokeStyle=edge;c.stroke(d)}
+ }
+ function oval(x,y,a,b,color){
+   c.fillStyle=color;c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fill()
+ }
+ function fade(y1,y2,colors){
+   const g=c.createLinearGradient(0,y1,0,y2)
+   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g
+ }
+ if(p.sprite==='leaf'){
+   c.rotate(p.theta);c.scale(.25+.75*Math.abs(p.roll),1)
+   const under=p.roll<0
+   const skin=fade(-13,11,under?['#f8dc81','#bd9244','#986333']:['#ffd16b','#e79827','#b44620'])
+   shape('M0 8 Q1 12 -2 16 L-1 16 Q2 12 1 8Z','#86512e','#ffdb87')
+   shape('M0 10 Q-7 8 -9 3 L-7 3 -11 -2 -8 -2 -9 -7 -4 -5 -4 -9 -2 -8 0 -14 2 -9 4 -10 4 -5 9 -7 8 -3 11 -3 8 2 10 2 Q7 9 0 10Z',skin,'#ffe1a8',.48)
+   shape('M0 10 Q2 7 8 4 L5 4 9 0 6 0 8 -5 4 -3 3 -7 0 -12Z','#80351d36')
+   shape('M0 10 Q-1 4 0 -12 M0 6 L-7 2 M0 6 L7 2 M0 2 L-7 -3 M0 2 L7 -3 M0 -3 L-3 -7 M0 -3 L3 -7','transparent','#ffe4a0',.54)
+   oval(-3,4,.73,.42,'#995334');oval(4,-1,.47,.59,'#ae5921')
+ }else{
+   const dark=p.sprite==='shadow'
+   if(dark){c.filter='blur(1.35px)';c.transform(1,.16,-.44,1.2,0,0)}
+   const ink=v=>dark?'#010713':v
+   c.rotate(p.bank*.47)
+   function wing(side){
+     c.save()
+     const reach=side*(.8-.23*Math.abs(p.wing))+.2
+     c.transform(reach,.05,0,1,0,-1)
+     const elbow=-5-7*p.wing,tip=-4-13*p.bend
+     const spread=22+2*Math.cos(p.bank*4)
+     let shade=fade(-16,10,side===1?['#ecfcff','#b2c5da','#526078']:['#cbd9eb','#687b98','#35435d'])
+     shape('M-3 0 Q1 '+(elbow-4)+' 8 '+elbow+' Q17 '+(tip-2)+' '+spread+' '+tip+' L17 '+(tip+4)+' Q11 '+(elbow+7)+' 4 3 L0 3Z',ink(shade),ink('#32465e'))
+     for(let j=0;j<5;j++){
+       const x=spread-j*1.45,y=tip+j*1.35
+       shape('M9 '+(elbow+j*.65)+' Q16 '+(y-.8)+' '+x+' '+y+' Q'+(x-1)+' '+(y+1.5)+' 9 '+(elbow+j*.65+1.8)+'Z',ink(j<3?'#263346':'#657e98'))
+       if(!dark)oval(x-1,y+.28,.74,.38,'#e1eeff')
+     }
+     shape('M-2 0 Q1 '+(elbow-2)+' 8 '+elbow+' L15 '+tip,'transparent',ink('#e6f0ff'),.68)
+     c.restore()
+   }
+   wing(-1)
+   shape('M6 -1 L16 -4 15 -2 17 -1 15 0 16 2 5 2Z',ink('#becde2'),ink('#465778'))
+   shape('M-11 0 C-12 -4 -7 -5 -5 -3 Q2 -4 12 0 Q5 5 -3 3 Q-6 2 -8 1Z',ink(fade(-4,4,['#fffffc','#e6edf8','#899bb4'])),ink('#445679'))
+   shape('M-10 -1 L-15 .6 -10 .7Z',ink('#ffc364'))
+   oval(-8.6,-1.8,.66,.66,ink('#10192a'));oval(-8.8,-2,.18,.18,ink('#ffffff'))
+   wing(1)
+ }
+ c.restore()
+}
+</script><script>// A separate side camera below the flight elevation. Draw the static block just once.
+const boulevard=(()=>{
+ const panel=document.getElementById('streetView'),screen=document.getElementById('street')
+ const toggle=document.getElementById('streetToggle'),expand=document.getElementById('expandStreet')
+ toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-pressed',String(!panel.hidden));dirty=true}
+ expand.onclick=()=>{
+   const large=panel.classList.toggle('expanded')
+   expand.setAttribute('aria-label',large?'Shrink street view':'Enlarge street view')
+   expand.textContent=large?'−':'⛶';dirty=true
+ }
+ const W=1280,H=240,base=document.createElement('canvas'),scene=document.createElement('canvas')
+ for(const canvas of [base,scene]){canvas.width=W*2;canvas.height=H*2}
+ let g=base.getContext('2d'),seed=1863
+ g.scale(2,2)
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+ const box=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)}
+ function oval(x,y,a,b,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}
+ function poly(col,...pts){g.beginPath();for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.fillStyle=col;g.fill()}
+ function shade(y,y2,...colors){
+   const grad=g.createLinearGradient(0,y,0,y2)
+   colors.forEach((color,k)=>grad.addColorStop(k/(colors.length-1),color));return grad
+ }
+ function light(x,y,r,rgb,alpha){
+   const glow=g.createRadialGradient(x,y,0,x,y,r)
+   glow.addColorStop(0,'rgba('+rgb+','+alpha+')');glow.addColorStop(1,'rgba('+rgb+',0)')
+   box(x-r,y-r,r*2,r*2,glow)
+ }
+ function label(text,x,y,size,color){
+   g.font='bold '+size+'px Arial';g.textAlign='center';g.fillStyle=color;g.fillText(text,x,y)
+ }
+ box(0,0,W,H,shade(0,140,'#6f779b','#edac87','#463f5b'))
+ for(let layer=0;layer<3;layer++)for(let x=0;x<W;){
+   let w=12+38*rnd(),y=rnd()*76-28+layer*29
+   box(x,y,w,160,['#6f657e','#4e5169','#303950'][layer])
+   box(x+5,y-7,w*.45,8,'#535570')
+   for(let i=x+5;i<x+w-4;i+=7)for(let j=y+6;j<153;j+=9)if(rnd()<.45)box(i,j,3.4,4,rnd()<.7?'#ffce9485':'#acccff6b')
+   x+=w+3
+ }
+ // Brick piers, glass mezzanines, shop interiors and recessed doorways.
+ function building(x,w,name,accent,warm,style){
+   const wall=['#233047','#40333d','#1d2a3d','#363542'][style]
+   box(x,0,w,159,wall)
+   for(let y=0;y<152;y+=4)box(x,y,w,.6,'#00000026')
+   const cols=Math.round(w/34),pitch=(w-14)/cols
+   for(let j=0;j<cols;j++){
+     let u=x+8+j*pitch
+     for(let y=-25;y<71;y+=51){
+       box(u-2,y-2,pitch-3,44,'#111a29')
+       box(u,y,pitch-7,37,rnd()<.28?shade(y,y+38,'#ffe0ad','#bd845f','#775e62'):shade(y,y+38,'#324366','#1f314b','#516078'))
+       for(let k=0;k<5;k++)box(u,y+k*2,pitch-7,1,'#121e3266')
+       box(u+pitch*.48-4,y,1.8,38,'#182234')
+       box(u,y+20,pitch-7,1.4,'#172032')
+       box(u-3,y+39,pitch,2,'#72819b66')
+     }
+   }
+   box(x,72,w,5,'#0c1727');box(x,73,w,1,'#657087')
+   box(x+5,79,w-10,77,'#0a1220')
+   for(let j=0;j<cols;j++){
+     let u=x+8+j*pitch
+     box(u,100,pitch-4,51,warm?shade(100,151,'#c37853','#ffe0a8','#9c5848'):shade(100,151,'#33566a','#97cec9','#50798c'))
+     for(let k=0;k<4;k++){
+       let a=110+k*10
+       box(u,a,pitch-4,1,'#241d2799')
+       for(let z=0;z<pitch-7;z+=4)if(rnd()<.65)box(u+z,a-rnd()*5,3,5,'#1a243661')
+     }
+     box(u,135,pitch-4,16,'#1a243596')
+     poly('#ddddff25',u,102,u+10,102,u+pitch-4,145,u+pitch-4,151,u+pitch-11,151)
+     box(u-2,99,3,55,'#182133')
+     if(j%2){box(u+9,100,1,10,'#132035');oval(u+9,110,4,2,'#fff3cf');light(u+9,112,19,'255,182,99',.47)}
+   }
+   box(x+w*.53-10,109,23,46,'#253245')
+   box(x+w*.53-8,111,19,40,'#122132c4');box(x+w*.53+6,128,1,9,'#dde1cc')
+   box(x+2,79,w-4,19,'#121b2a');box(x+5,97,w-10,1.4,accent)
+   g.shadowColor=accent;g.shadowBlur=10;label(name,x+w/2,92,11,accent);g.shadowBlur=0
+   if(style===1)for(let a=x+4,k=0;a<x+w-8;a+=9,k++){
+     let col=k%2?'#bc5949':'#f4d8ad'
+     poly(col,a,98,a+9,98,a+10,105,a,105);box(a,105,9,3,col)
+   }
+   for(let u of [x,x+w-5]){box(u,0,5,156,'#111b2b');box(u,0,1,154,'#80879761')}
+   box(x,154,w,5,'#192537')
+ }
+ building(-28,210,'M E T R O   0 7','#a7edff',false,0)
+ building(182,175,'C A F É   L U N A','#ffe4b9',true,1)
+ building(357,162,'BOOKS   +   PRINT','#afeee2',true,3)
+ building(732,161,'N O R T H   /   8','#d5e9ff',false,2)
+ building(893,212,'N I G H T   M A R K E T','#ffd2a0',true,1)
+ building(1105,185,'T R A N S I T','#75fff0',false,0)
+ // Side street receding toward the evening skyline.
+ poly('#283045',520,0,584,63,584,149,520,159)
+ poly('#212d44',731,0,660,71,660,149,731,159)
+ for(let j=0;j<7;j++){
+   let x=523+j*10
+   for(let k=0;k<4;k++){
+     box(x,55+k*22+j*(10-2*k),5,9,rnd()<.5?'#ffc178':'#475375')
+     box(726-j*10,50+k*22+j*(10-2*k),5,9,rnd()<.5?'#ffe0ad':'#475375')
+   }
+ }
+ poly('#444357',520,161,592,144,650,144,733,161)
+ for(let x of [539,557,573,684,701,716]){box(x,126,1,27,'#101d35');light(x,128,10,'255,167,67',.8);box(x-2,127,5,1,'#ffefb8')}
+ box(0,157,W,20,shade(157,177,'#465061','#76747a','#414352'))
+ for(let x=0;x<W;x+=24)poly('#28324888',x,157,x+1,157,x+(x-620)*.012,174,x+(x-620)*.012-1,174)
+ box(0,172,W,2,'#bcaa94');box(0,174,W,4,'#22283a')
+ box(0,178,W,62,shade(178,240,'#2d3444','#414355','#242d40','#151f32'))
+ for(let i=0;i<2800;i++)box(rnd()*W,179+rnd()*61,1+rnd()*8,rnd()*.7,rnd()<.4?'#e2eaff23':'#080e233e')
+ for(let x=0;x<W;x+=54)box(x,203,28,1.6,'#efe4bdad')
+ for(let k=0;k<9;k++)poly('#cdd1c7a8',576+k*12,178,583+k*12,178,577+k*14,240,568+k*14,240)
+ for(let x of [33,197,285,454,544,702,782,1000,1165,1250]){
+   for(let j=0;j<85;j++){
+     let v=rnd()
+     box(x+(rnd()-.5)*(10+v*43),178+v*58,rnd()*17,.3+rnd(),x%2?'#83cfff26':'#ffb26d2b')
+   }
+ }
+ function tree(x,y){
+   box(x-2,y-48,4,48,'#171b24')
+   poly('#161d25',x,y-21,x-14,y-47,x-9,y-45,x,y-26,x+11,y-49,x+15,y-46)
+   for(let i=0;i<135;i++){
+     let a=rnd()*6.28,r=Math.sqrt(rnd()),dx=Math.cos(a)*r*22,dy=Math.sin(a)*r*25
+     oval(x+dx,y-55+dy,3+rnd()*6,3+rnd()*5,dy>6?'#112830':['#2e4944','#233e3c','#39574b','#132e35'][i%4])
+   }
+   for(let i=0;i<165;i++)oval(x+rnd()*42-21,y-64+rnd()*27,1.7,.8,rnd()<.2?'#ad995899':'#72905e66')
+   box(x-14,y-6,28,7,'#182438');box(x-15,y-7,30,2,'#6c726e')
+ }
+ for(let x of [89,376,825,1158])tree(x,166)
+ for(let x of [142,467,758,1050,1250]){
+   box(x-2,83,3,86,'#121c2d');box(x-4,156,7,14,'#142030')
+   box(x-1,82,19,2,'#1c293d');box(x+7,84,13,2,'#fff2c0')
+   light(x+14,86,34,'255,193,108',.56)
+   poly('#ffc8700e',x+8,85,x+20,85,x+50,165,x-23,165)
+   oval(x+12,167,39,3,'#ffd09c33')
+ }
+ for(let x of [532,720]){
+   box(x,105,3,64,'#131c2c');box(x-5,100,13,29,'#090e17')
+   for(let k=0;k<3;k++)oval(x+1,106+k*8,3,3,k===2?'#69ffd0':'#423744')
+   light(x+1,122,10,'69,255,160',.48)
+   box(x-9,133,21,9,'#245784');label('↔',x+1,141,10,'white')
+ }
+ for(let x of [58,317,955,1111]){
+   box(x,151,32,5,'#432f29');box(x,157,32,2,'#a57351')
+   for(let u of [x+3,x+28])box(u,158,2,9,'#0f1927')
+ }
+ for(let x of [26,127,199,343,412,498,744,919,1062,1193]){
+   box(x,158,3,13,'#202839');box(x,159,3,2,'#f4cf89')
+ }
+ g=scene.getContext('2d');g.scale(2,2)
+ function walker(x,y,dir,t,j){
+   g.save();g.translate(x,y);g.scale(dir,1)
+   let a=Math.sin(t*5+j)*4
+   g.lineCap='round'
+   function limb(x,y,u,v,col,width){g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+   oval(0,0,6,1.4,'#10172788')
+   limb(0,-10,a,-1,'#162136',2.6);limb(0,-10,-a,-1,'#1c2432',2.3)
+   const coat=['#c48d52','#39455e','#792f3b','#2c4c55','#172333'][j%5]
+   limb(0,-17,0,-10,coat,5.8);limb(0,-16,-a,-10,'#161e2eb0',2)
+   oval(.4,-21,2.4,2.8,'#bd9079');oval(-.2,-22,2.8,2,'#131b29')
+   g.restore()
+ }
+ function traffic(x,y,d,size,paint,bus=false){
+   g.save();g.translate(x,y);g.scale(d*size,size)
+   const a=bus?69:30
+   oval(0,1,a+6,3.5,'#060b16bf')
+   poly('#fff7c32b',a-2,-6,a+44,1,a+30,4,a-4,1)
+   if(bus){
+     box(-a,-36,a*2,32,shade(-36,0,'#b9dedf','#285873','#127978','#0f424e'))
+     for(let j=-a+4;j<a-14;j+=13)box(j,-32,11,15,shade(-32,-16,'#fed797','#624946','#243746'))
+     box(a-13,-33,12,21,'#162736');box(-a+2,-14,a*2-5,2,'#ffcc73')
+     box(a-36,-32,16,27,'#132433');box(a-28,-32,1,27,'#79919d')
+     label('07',a-6,-24,6,'#fff090')
+   }else{
+     poly(paint,-30,-6,-28,-14,-18,-15,-11,-21,8,-21,19,-14,28,-12,31,-6,29,-3,-28,-3)
+     poly('#101e32',-16,-14,-10,-20,7,-20,16,-14)
+     poly('#586984',-13,-15,-9,-19,-2,-19,-8,-15)
+     box(-1,-20,2,7,paint)
+     box(-26,-12,53,1,'#ffedcc96');box(-28,-7,57,4,'#101b305e')
+     box(1,-11,4,1,'#151e30')
+   }
+   for(let u of [-a*.62,a*.62]){oval(u,-4,5.2,5.2,'#0a101c');oval(u,-4,3.1,3.1,'#657184');oval(u,-4,1.6,1.6,'#1d2434')}
+   box(a-5,-10,6,2.3,'#fffddc');box(-a,-11,4,3,'#ff6752')
+   light(a,-10,14,'255,238,175',.85);light(-a,-10,11,'255,46,41',.72)
+   oval(a+3,5,10,1.7,'#fff2bd55');oval(-a,4,7,2,'#ff574344')
+   g.restore()
+ }
+ let lastTime
+ function draw(ctx,w,ground,ppm,t,world,fleet,i,freeAlpha){
+   if(t!==lastTime){
+     lastTime=t
+     g.drawImage(base,0,0,W,H)
+     for(let j=0;j<14;j++){
+       const dir=j%3?-1:1
+       walker(((j*193+dir*t*(14+j%6))%W+W)%W,162+j%6,dir,t,j)
+     }
+     const wrap=v=>((v+100)%1480+1480)%1480-100
+     for(let j=0;j<5;j++)traffic(wrap(j*296+85+t*109),190,1,.89,['#d6af40','#6683a5','#d2d8df','#834b54','#a8c4ce'][j],j===1)
+     for(let j=0;j<4;j++)traffic(wrap(j*370+256-t*132),220,-1,1.13,['#b45442','#5e7188','#d0cfbd','#d19e38'][j])
+   }
+   // The panorama spans approximately 96 m. Repeat blocks in the elevation.
+   const span=96*ppm,high=span*H/W
+   ctx.save();ctx.beginPath();ctx.rect(0,ground-high,w,high*1.24);ctx.clip()
+   const center=w/2-span/2
+   ctx.drawImage(scene,center,ground-high*.77,span+.45,high)
+   // Only the central junction has a cross street. Continue the shopfronts to either side.
+   const block=span*.39
+   for(let j=0;j*block<center;j++){
+     const src=j%2?0:scene.width*.61
+     ctx.drawImage(scene,src,0,scene.width*.39,scene.height,center-(j+1)*block,ground-high*.77,block+.45,high)
+     ctx.drawImage(scene,scene.width*.61-src,0,scene.width*.39,scene.height,center+span+j*block,ground-high*.77,block+.45,high)
+   }
+   ctx.restore()
+   if(panel.hidden)return
+   const width=screen.clientWidth,height=screen.clientHeight,dpr=devicePixelRatio
+   if(!width||!height)return
+   if(screen.width!==Math.round(width*dpr)||screen.height!==Math.round(height*dpr)){
+     screen.width=Math.round(width*dpr);screen.height=Math.round(height*dpr)
+   }
+   const k=Math.max(screen.width/scene.width,screen.height/scene.height)
+   const street=screen.getContext('2d')
+   street.save()
+   street.translate((screen.width-scene.width*k)/2,screen.height-scene.height*k)
+   street.scale(k*2,k*2)
+   street.drawImage(scene,0,0,W,H)
+   // Same metre scale on both axes. Centre the crosswalk on the fall corridor.
+   const px=W/96,road=202
+   const centre=world.centre
+   const sx=x=>W/2+(x-centre)*px
+   const sy=y=>road-y*px
+   const visible=(p)=>sy(p.y)>-42&&sx(p.x)>-50&&sx(p.x)<W+50
+   street.beginPath();street.rect(0,0,W,road);street.clip()
+   function passenger(p,alpha){
+     if(!alpha||!p||!visible(p))return
+     street.save()
+     street.globalAlpha=alpha
+     street.translate(sx(p.x),sy(p.y));street.rotate(p.tilt||0)
+     street.shadowBlur=5;street.shadowColor='#ffda91'
+     drawAdult(street,world.person,i*dt,px)
+     street.restore()
+   }
+   for(let j=fleet.length-1;j>=0;j--){
+     const r=fleet[j],p=r.track[Math.min(i,r.track.length-1)]
+     if(!visible(p))continue
+     const alpha=flightOpacity(r,i)*(j===0?1:.65)
+     if(!alpha)continue
+     const x=sx(p.x),y=sy(p.y)
+     street.save()
+     street.globalAlpha=alpha*Math.max(0,1-p.y/16)
+     street.fillStyle='#050e23a6'
+     street.beginPath();street.ellipse(x,road-2,34+p.y*.65,2.5,0,0,Math.PI*2);street.fill()
+     street.fillStyle=j===0?'#86ffe788':'#82c5ff77'
+     street.shadowBlur=9;street.shadowColor=street.fillStyle
+     for(let off of [-20,20])street.fillRect(x+off-6,road-3,12,1.5)
+     street.shadowBlur=0;street.globalAlpha=alpha
+     car(p,j===0,i,r,vehicle.length*px/35,x,y,street,false)
+     street.restore()
+     passenger(p.passenger,alpha)
+   }
+   passenger(world.path[i],freeAlpha)
+   street.restore()
+ }
+ return draw
+})()
+</script><script>const $=id=>document.getElementById(id)
+let o={dock:true},next,batch,record,frame=0,playing=true,solo=false,replaying=false,dirty=true
+const beginning=()=>o.dock?-preRoll:0
+$('mode').onchange=()=>{
+ o.dock=$('mode').value!=='free';o.empty=$('mode').value==='test'
+ solo=false;restart();play(true)
+}
+const settings=[
+ ['height','Tower height',150,1000,10,300,'m'],
+ ['bayHeight','Bay tower height',100,1000,1,264,'m'],
+ ['wind','Wind speed',-15,20,1,5,'m/s'],
+ ['gust','Gust amplitude',0,10,1,2,'m/s'],
+ ['temp','Air temperature',-20,45,1,15,'°C'],
+ ['pressure','Surface pressure',750,1050,1,1013,'hPa'],
+ ['mass','Car mass',900,2200,10,1760,'kg'],
+ ['thrust','Total thrust',20,65,1,51,'kN']]
+for(let [k,label,min,max,step,d,unit] of settings){
+ let el=document.createElement('label')
+ el.innerHTML=label+'<output></output><input type="range" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+d+'">'
+ $('sliders').append(el)
+ let input=el.lastChild
+ input.oninput=()=>{
+   o[k]=+input.value;el.querySelector('output').value=input.value+' '+unit
+   if(k==='bayHeight')o.customBay=true
+   if(k==='height'&&!o.customBay){
+     const bayControl=$('sliders').children[1]
+     o.bayHeight=Math.round(o.height*.88)
+     bayControl.lastChild.value=o.bayHeight
+     bayControl.querySelector('output').value=o.bayHeight+' m'
+   }
+   restart()
+ }
+ o[k]=d;el.querySelector('output').value=d+' '+unit
+}
+function currentWorld(){return replaying?record.world:batch.world}
+function profilePanel(){
+ const world=currentWorld(),p=world.person
+ $('profileBar').hidden=!!o.empty
+ $('profile').value=p.id
+ $('pin').checked=!!o.profile
+ $('profile').disabled=$('pin').disabled=replaying
+ $('stature').textContent=(p.height*100).toFixed(1)+' cm'
+ $('payload').textContent=p.mass.toFixed(1)+' kg'
+ $('pose').textContent=p.stance
+ let terminal=Math.sqrt(2*p.mass*G/(world.density(0)*p.area))
+ let loaded=o.mass+p.mass
+ $('spec').innerHTML='Twin thrusters · '+o.thrust/2+' kN each · Air '+world.density(0).toFixed(2)+' kg/m³'+(o.empty?'':
+   '<br>'+(p.coat?'Jacket':'Light clothing')+' · Release '+(o.release??p.speed).toFixed(2)+' m/s'+
+   '<br>Terminal speed ≈ '+terminal.toFixed(1)+' m/s · Loaded '+loaded.toFixed(0)+' kg'+
+   '<br>Loaded thrust / weight '+(o.thrust*1000/loaded/G).toFixed(2)+
+   (o.thrust*1000<loaded*G?' · <span style="color:#ffba66">Cannot hover</span>':''))
+}
+$('pin').onchange=()=>{o.profile=$('pin').checked?batch.world.person.id:undefined}
+$('profile').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+$('profile').onchange=e=>{
+ if(!e.target.value||!e.target.validity.valid){e.target.value=batch.world.person.id;return}
+ o.profile=Number(e.target.value);generation();play(true)
+}
+$('another').onclick=()=>{
+ o.profile=$('pin').checked?adult().id:undefined
+ generation();play(true)
+}
+function generation(n=1){
+ for(let j=0;j<n;j++){
+  batch=next()
+  for(let r of batch.runs)if(!record||r.score>record.score)record={...r,gen:batch.gen,world:batch.world}
+ }
+ replaying=false;frame=beginning();dirty=true
+ $('seek').min=frame
+ profilePanel()
+ $('seek').max=batch.frames
+ $('gen').textContent=String(batch.gen).padStart(3,'0')
+ let [a,b]=batch.history.at(-1)
+ $('best').textContent=a.toFixed(1);$('mean').textContent=b.toFixed(1)
+ for(let id of ['train','replay','skip','focus'])$(id).disabled=!!o.empty
+ if(o.empty){$('gen').textContent='—';$('best').textContent=$('mean').textContent='—'}
+}
+function restart(){
+ $('sliders').children[1].style.display=o.dock?'block':'none'
+ next=experiment(o,evaluation.models);record=null;generation()
+}
+function play(v){playing=v;$('play').textContent=v?'❚❚':'▶'}
+function focusMode(){ $('focus').textContent=replaying?'Exit replay':solo?'Top only ⌄':'All agents ⌄' }
+$('play').onclick=()=>{if(frame>=+$('seek').max)frame=beginning();play(!playing)}
+$('seek').oninput=e=>{frame=+e.target.value;play(false)}
+$('redo').onclick=()=>{frame=beginning();play(true)}
+$('focus').onclick=()=>{if(replaying){frame=beginning();replaying=false;$('seek').max=batch.frames;profilePanel()}else solo=!solo;focusMode()}
+$('replay').onclick=()=>{replaying=true;frame=beginning();$('seek').max=record.track.length-1;profilePanel();focusMode();play(true)}
+$('train').onclick=()=>{generation(10);play(true)}
+$('skip').onclick=()=>{generation();play(true)}
+$('restart').onclick=()=>{restart();play(true)}
+$('reset').onclick=()=>{resetLab();o.customBay=false;settings.forEach(([k,l,a,b,s,d,u],i)=>{o[k]=d;let el=$('sliders').children[i];el.lastChild.value=d;el.querySelector('output').value=d+' '+u});restart();play(true)}
+let resume
+$('info').onclick=()=>{resume=playing;play(false);$('help').showModal()}
+$('help').onclose=()=>play(resume)
+function fit(canvas){
+ let w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio
+ canvas.width=w*d;canvas.height=h*d
+ let c=canvas.getContext('2d');c.scale(d,d);return [c,w,h]
+}
+function graph(){
+ let [c,w,h]=fit($('chart')),data=batch.history.slice(-100)
+ c.font='10px Consolas'
+ for(let v of [0,50,100]){
+  let y=8+(100-v)*.78
+  c.fillStyle='#74849d';c.fillText(v,0,y+3);c.fillStyle='#273143';c.fillRect(26,y,w-26,1)
+ }
+ for(let j of [1,0]){
+  c.beginPath();let x,y
+  data.forEach((p,i)=>{x=28+i*(w-32)/Math.max(9,data.length-1);y=86-p[j]*.78;c.lineTo(x,y)})
+  c.strokeStyle=c.fillStyle=j?'#83baff':'#83fada';c.lineWidth=2;c.stroke()
+  c.beginPath();c.arc(x,y,3,0,7);c.fill()
+ }
+ $('chart').title='Generations '+(batch.gen-data.length+1)+' – '+batch.gen
+}
+let c,w,h,bg,X,Y,ground,ppm
+$('trueScale').onchange=()=>dirty=true
+function scenery(){
+ ;[c,w,h]=fit($('sky'));graph();focusMode()
+ bg=document.createElement('canvas');bg.width=$('sky').width;bg.height=$('sky').height
+ let b=bg.getContext('2d');b.scale(devicePixelRatio,devicePixelRatio)
+ let seed=237,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ ground=h-76
+ const right=o.dock?station(o).x+6.4:o.height*.96
+ ppm=Math.min((ground-104)/Math.max(o.height,o.dock?o.bayHeight:0),(w-100)/(right+18))
+ X=x=>w/2+(x-(right-18)/2)*ppm
+ Y=y=>ground-y*ppm
+ const rect=(x,y,a,d,color)=>{b.fillStyle=color;b.fillRect(x,y,a,d)}
+ let sky=b.createLinearGradient(0,0,0,ground)
+ ;['#091329','#192e56','#415784','#a37790','#feae7e','#493b59'].forEach((v,i)=>sky.addColorStop([0,.27,.53,.68,.81,1][i],v))
+ rect(0,0,w,h,sky)
+ for(let i=0;i<250;i++)rect(r()*w,r()*ground*.52,1.4,1.4,'#ffffff55')
+ let sun=b.createRadialGradient(.73*w,.76*ground,0,.73*w,.76*ground,w*.26)
+ sun.addColorStop(0,'#ffdb9388');sun.addColorStop(1,'#ff986000');rect(0,0,w,h,sun)
+ b.fillStyle='#ffe1ab';b.beginPath();b.arc(.73*w,.76*ground,w*.041,0,7);b.fill()
+ for(let i=0;i<65;i++)rect(r()*w,ground*(.45+r()*.38),r()*w*.25,r()*3,'#ffd7cf16')
+ for(let k=0;k<4;k++){
+  for(let x=0;x<w;){
+   let a=(12+r()*28)*(1+k*.35),y=ground*(.84+.055*k-r()**3*.18)
+   let color=['#69577988','#393958cc','#212840','#10192c'][k]
+   rect(x,y,a,h-y,color);rect(x+a*.2,y-6,a*.5,6,color)
+   if(r()<.34){rect(x+a*.4,y-24,1,24,color);rect(x+a*.4,y-25,2,2,'#ff7662')}
+   for(let u=x+4;u<x+a-4;u+=6)for(let v=y+6;v<ground;v+=8)if(r()<.24)rect(u,v,3,2,r()<.65?'#9cceff55':'#ffb47977')
+   x+=a+2
+  }
+ }
+ rect(0,ground,w,100,'#080f1d')
+ let wall=X(-18),roof=Y(o.height)
+ rect(0,roof,wall,ground-roof,'#0a1123')
+ for(let x=3;x<wall-5;x+=10){
+  rect(x,roof,1,ground-roof,'#27374f')
+  for(let y=roof+10;y<ground;y+=12)rect(x+2,y,5,7,r()<.19?'#47779a':'#15233e')
+ }
+ rect(wall-5,roof,5,ground-roof,'#394765');rect(wall-2,roof,2,ground-roof,'#ffb88ba1')
+ rect(0,roof,X(0),5,'#778498');rect(0,roof+5,X(0),4,'#121b30')
+ for(let i=0;i<=o.height;i+=o.height>=400?100:50){
+  let y=Y(i);rect(wall,y,7,1,'#bed7ffbb')
+  b.font='11px Consolas';b.textAlign='right';b.fillStyle='#d4e1f8';b.fillText(i+' m',wall-9,y-4)
+  for(let x=wall+12;x<w;x+=10)rect(x,y,3,1,'#cfe8ff26')
+ }
+ if(o.dock){
+   const pad=station(o),x=X(pad.x),y=Y(pad.y),edge=X(pad.x+6.4),top=Y(o.bayHeight)
+   rect(edge,top,w-edge,ground-top,'#101e33')
+   for(let j=edge+5;j<w;j+=13)for(let k=top+9;k<ground;k+=15)rect(j,k,8,9,r()<.2?'#427584':'#1d344d')
+   rect(edge,top,3,ground-top,'#4f748b');rect(edge,top,w-edge,3,'#7cabbc')
+   b.textAlign='left';b.font='11px Consolas';b.fillStyle='#d4e1f8';b.fillText(o.bayHeight+' m',edge+8,top-5)
+   const bayHalf=$('trueScale').checked?ppm*4:34
+   rect(edge,y-bayHalf,w-edge,2*bayHalf,'#061122')
+   rect(edge,y-bayHalf,w-edge,1,'#64c7c0')
+   rect(edge,y+bayHalf,w-edge,1,'#64c7c0')
+   b.textAlign='center';b.font='bold 11px Consolas';b.fillStyle='#83fada'
+   b.fillText(w>600?'RESCUE  /  01':'BAY 01',(edge+w)/2,y-bayHalf-7)
+   for(let j=edge+9;j<w;j+=10)rect(j,y+bayHalf*.64,5,2,'#4ec8b2')
+   rect(x+ppm*2.4,y+ppm*.7,w-x-ppm*2.4,2,'#58778d')
+ }
+ for(const a of currentWorld().town){
+   const y=Y(a.y)
+   if(a.kind==='Balcony'){
+     rect(X(a.x-a.r),y-1,2*a.r*ppm,Math.max(2,1.2*ppm),'#8996af')
+     rect(X(a.x-a.r),y-4,2*a.r*ppm,1,'#ffc684')
+   }else rect(X(a.x)-2,y-2,4,4,'#ffb771')
+ }
+ const bar=ppm>2?25:50
+ b.textAlign='left';b.fillStyle='#daebff';b.font='11px Consolas'
+ b.fillText(bar+' m   /   '+($('trueScale').checked?'True scale':'Enlarged icons'),17,71)
+ rect(17,78,bar*ppm,1,'#daebff')
+ for(let k=0;k<=4;k++)rect(17+bar*ppm*k/4,75,1,7,'#daebff')
+ dirty=false
+}
+function line(points,color,width=1){strokePath(c,points,color,width)}
+function strokePath(c,points,color,width=1){
+ c.beginPath();for(let [a,b] of points)c.lineTo(a,b)
+ c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function flightOpacity(run,i){
+ if(run.save)return 1
+ const remaining=run.track.length-1-i
+ if(remaining<=0)return 0
+ return /strike|contact|bottomed/i.test(run.reason)?Math.min(1,remaining/6):1
+}
+function fallingOpacity(fleet,world,i){
+ if(i>=world.last)return 0
+ let fade=0
+ for(const r of fleet){
+   if(r.caught&&i>=r.caught)continue
+   const end=/contact/i.test(r.reason)?r.track.length-1:world.last
+   fade=Math.max(fade,Math.min(1,(end-i)/5))
+ }
+ return fade
+}
+function car(p,top,i,r,s=w<550?.65:top?1.32:.92,x0=X(p.x),y0=Y(p.y),target=c,drawRider=true){
+ const c=target
+ const line=(points,color,width)=>strokePath(c,points,color,width)
+ const color=top?'#77ffe0':'#88bdff'
+ c.save();c.translate(x0,y0);c.rotate(-(p.roll||0));c.scale(s,s)
+ c.lineJoin='round'
+ function shape(points,fill,edge){
+   c.beginPath();for(let [x,y] of points)c.lineTo(x,y)
+   c.closePath();c.fillStyle=fill;c.fill()
+   if(edge){c.strokeStyle=edge;c.lineWidth=.6;c.stroke()}
+ }
+ for(let x of [-11,11]){
+  c.save();c.translate(x,3);c.rotate(Math.atan2(p.fx||0,p.fy||1)+(p.roll||0))
+  let f=((x<0?p.left:p.right)||0)/(500*o.thrust)
+  let length=4+f*(22+2*Math.sin(i*1.77+x))
+  let glow=c.createLinearGradient(0,3,0,length)
+  glow.addColorStop(0,'#ffffff');glow.addColorStop(.25,color);glow.addColorStop(1,'#4f86ff00')
+  c.shadowBlur=top?8:3;c.shadowColor=color
+  if(f>.001)shape([[-2.4,3],[-1.6,length*.69],[0,length],[1.6,length*.69],[2.4,3]],glow)
+  if(f>.05)line([[0,3],[0,3+f*10]],'#ffffff',.85)
+  c.shadowBlur=0
+  shape([[-3,-2],[-2.4,3],[2.4,3],[3,-2]],'#1b293e','#8198ac')
+  line([[-2.5,3],[2.5,3]],color,1);c.restore()
+ }
+ let metal=c.createLinearGradient(0,-4,0,4)
+ metal.addColorStop(0,'#f8ffff');metal.addColorStop(.48,top?'#9de5da':'#a6bbde');metal.addColorStop(.52,'#50667e');metal.addColorStop(1,'#111c30')
+ shape([[-18,0],[-14,-2.4],[-9,-3],[-5,-6],[6,-6],[11,-3],[17,-4],[16,1],[12,3],[-13,3]],metal,top?color:'#789bbc')
+ shape([[-8,-2.6],[-4.6,-5.5],[5,-5.5],[9,-2.6]],'#10233d')
+ line([[-2,-5.5],[-3,-2.5]],'#668099',.8)
+ line([[-16,1],[5,1],[12,-.5]],'#0a1d32',1.4)
+ line([[-16,0],[-11,0]],'#ffffff',1.3);line([[13,-1],[16,-1]],'#ff5745',1.6)
+ if(p.net){
+   let a=13*p.net
+   line([[-a,-9],[-a*.8,-6],[a*.8,-6],[a,-9]],p.strap?'#ffcc83':color,.9)
+   for(let j=-3;j<=3;j++)line([[a*j/4,-8],[a*(j+.5)/4,-6]],color,.45)
+ }
+ if(drawRider&&r.caught&&i>=r.caught){
+   const body=currentWorld().person
+   c.save();c.translate(r.contactX*6,-12);c.rotate(-1.35)
+   drawAdult(c,body,i*dt,6.4);c.restore()
+ }
+ c.restore()
+}
+function tracking(r,i,q){
+ const {person,last}=currentWorld()
+ if(!$('camera').checked||w<480)return
+ let n=Math.min(i,r.track.length-1),p=r.track[n],done=i>=r.track.length-1
+ let aboard=r.caught&&i>=r.caught
+ let scale=w<480?.75:1
+ c.save();c.translate(w-16-283*scale,ground-143*scale);c.scale(scale,scale)
+ c.beginPath();c.roundRect(0,0,283,133,12);c.fillStyle='#071326eb';c.fill();c.strokeStyle='#708da977';c.stroke();c.clip()
+ c.fillStyle='#84fbdc';c.font='bold 11px Arial'
+ c.fillText(replaying?'BEST FLIGHT':'LEAD CAR',13,21)
+ c.textAlign='right';c.fillStyle=done&&!r.save?'#ffaf7b':'#e6f7ff'
+ c.fillText(done?r.reason:p.abort?'Abort · '+p.abort:p.avoiding?'Avoiding obstacle':aboard?'Braking':p.reading?.radar?'Intercept':'Searching',269,21)
+ c.font='12px Consolas'
+ const packet=p.reading
+ const wall=Math.min(packet?.lidar.left??Infinity,packet?.lidar.right??Infinity)
+ const rows=[['Speed',speed3(p).toFixed(1)+' m/s'],['Thrust',Math.hypot(p.fx||0,p.fy||0,p.fz||0).toFixed(1)+' kN'],[aboard?'Contact':'Gap',aboard?r.impact.toFixed(2)+' m/s':Math.hypot(q.x-p.x,q.y-p.y-person.cradle,q.z-p.z).toFixed(1)+' m'],['Lidar',isFinite(wall)?wall.toFixed(1)+' m':'—']]
+ rows.forEach(([key,v],j)=>{c.textAlign='left';c.fillStyle='#91a6c5';c.fillText(key,145,47+j*23);c.textAlign='right';c.fillStyle='#ffffff';c.fillText(v,269,47+j*23)})
+ c.beginPath();c.rect(3,26,135,107);c.clip()
+ for(let k=0;k<6;k++)line([[0,30+k*20],[138,30+k*20]],'#42546b44')
+ c.globalAlpha=flightOpacity(r,i)
+ if(c.globalAlpha>0)car(p,true,n,r,3.05,70,83)
+ if(!aboard&&i<last&&!o.empty&&c.globalAlpha>0){
+   c.globalAlpha=fallingOpacity([r],currentWorld(),i)
+   c.translate(70+(q.x-p.x)*22-X(q.x),51-(q.y-p.y-person.cradle)*22-Y(q.y));human(q,i)
+ }
+ c.restore()
+}
+function human(q,i,overview=false){
+ c.save();c.translate(X(q.x),Y(q.y))
+ c.strokeStyle='#ffba66';c.lineWidth=1.2;c.beginPath();c.arc(0,0,17,0,7);c.stroke()
+ const p=currentWorld().person
+ c.rotate(q.tilt||0);drawAdult(c,p,i/60,overview&&$('trueScale').checked?ppm:14)
+ c.restore()
+}
+function surveillance(time,scan){
+ const objects=scan.frames[time+preRoll]||[]
+ const pad=station(o),sx=X(pad.x),sy=Y(pad.y)
+ const active=time>=scan.launch,locked=time>=scan.lock
+ const detections=lastFrame?.boxes||[]
+ const candidate=detections.find(b=>b.votes>=12)
+ const message=o.covered?'Lens covered  ·  No visual lock':active?'Visual lock  ·  Launch at '+(scan.launch/60).toFixed(2)+' s  ·  Radar guidance':
+ locked?'Person confirmed  ·  Releasing clamp':candidate?'Person votes '+candidate.votes+'/15  ·  Fall checks '+candidate.count+'/3':
+ 'Camera  ·  '+detections.length+' regions  ·  No launch'
+ if($('verdict').textContent!==message)$('verdict').textContent=message
+ c.save()
+ if(!active){
+   if(!o.covered){
+     let y=Y(o.height-2)
+     let light=c.createLinearGradient(sx,0,X(0),0)
+     light.addColorStop(0,'#69fede06');light.addColorStop(1,'#69fede35')
+     c.fillStyle=light;c.beginPath();c.moveTo(sx,sy);c.lineTo(X(0),y-5*ppm);c.lineTo(X(0),y+5*ppm);c.fill()
+   }
+   if(!$('trueScale').checked)line([[sx-10,sy+8],[sx+12,sy+8],[sx+18,sy+4]],'#9caec5',3)
+ }else if(!$('trueScale').checked){
+   line([[sx+13,sy+4],[sx+26,sy+4]],'#83fada',2)
+ }
+ for(let p of objects){
+   let x=X(p.x),y=Y(p.y)
+   if(p.sprite==='human'&&active)continue
+   if(p.sprite==='shadow')x=Math.max(27,X(-18)-Math.max(34,6*ppm))
+   c.save();c.translate(x,y)
+   if(p.sprite!=='human'){
+     if($('trueScale').checked){
+       c.fillStyle=p.sprite==='leaf'?'#ffb353':p.sprite==='bird'?'#ffffff':'#000000'
+       c.fillRect(-p.width*ppm/2,-p.height*ppm/2,p.width*ppm,p.height*ppm)
+     }else drawObject(c,p,p.sprite==='leaf'?.88:1.08)
+   }
+   c.restore()
+ }
+ c.restore()
+}
+function telemetry(r,i,docked){
+ const n=Math.min(i,r.track.length-1),p=r.track[n],end=i>=r.track.length-1
+ const aboard=r.caught&&i>=r.caught
+ const fmt=(x,s,d=2)=>Number.isFinite(x)?x.toFixed(d)+s:'—'
+ $('sensorState').textContent=docked?'Scanning':end?r.reason:p.abort?'Abort · '+p.abort:p.avoiding?'Avoiding obstacle':aboard?'Cradle latched':p.reading?.radar?'Radar locked':'Searching'
+ $('sensorState').style.color=end&&!r.save||p.avoiding?'#ffb779':'#83fada'
+ $('impact').textContent=aboard||end&&r.impact?fmt(r.energy,' J',0):'—'
+ $('force').textContent=fmt(p.peakForce/1000,' kN')
+ $('catchLoad').textContent=fmt(p.catchPeak,' g')
+ $('brakeLoad').textContent=fmt(p.brakePeak,' g')
+ $('catchLoad').style.color=p.catchPeak>4?'#ff9677':''
+ $('brakeLoad').style.color=p.brakePeak>3.35?'#ff9677':''
+ let graph=$('loadGraph'),g=graph.getContext('2d')
+ g.clearRect(0,0,300,78)
+ let ceiling=Math.max(5,p.catchPeak||0,p.brakePeak||0)
+ let y=v=>74-70*v/ceiling
+ for(let v of [1,3.35,4]){g.fillStyle=v===1?'#53708b':'#a45d45';g.fillRect(0,y(v),300,1)}
+ if(!aboard)return
+ g.lineWidth=3
+ for(let k=r.caught+1;k<=n;k++){
+   let x=(k-r.caught)*300/Math.max(300,n-r.caught)
+   g.beginPath();g.strokeStyle=k-r.caught<=21?'#ffba66':'#83fada'
+   g.moveTo(x-1,y(k===r.caught+1?0:r.track[k-1].load))
+   g.lineTo(x,y(r.track[k].load));g.stroke()
+ }
+}
+function draw(){
+ if(dirty)scenery()
+ c.drawImage(bg,0,0,w,h)
+ let time=Math.floor(frame),i=Math.max(0,time),reference=currentWorld(),runs=batch.runs,leader=replaying?record:runs[0],fleet=solo||replaying?[leader]:runs
+ const world={...reference,path:leader.ownPath,last:leader.ownPath.length-1}
+ flightReadings(leader,i)
+ $('area').textContent=(world.person.dragArea(Math.min(i,world.last)*dt)*(1+.13*Math.sin(world.path[Math.min(i,world.last)].tilt)**2)).toFixed(2)+' m²'
+ if(!reference.drift)reference.drift=Array.from({length:46},(_,j)=>{
+   let d=new Float32Array(world.last+481)
+   for(let k=1;k<d.length;k++)d[k]=d[k-1]+dt*world.wind((j*.618%1)*o.height,k*dt)
+   return d
+ })
+ const docked=world.scan&&time<world.scan.launch,falling=time>=0&&!o.empty
+ const freeAlpha=falling?fallingOpacity([leader],world,i):0
+ boulevard(c,w,ground,ppm,(frame-beginning())*dt,world,fleet,i,freeAlpha)
+ showOptics(world.scan||leader.optical,time,world.person)
+ telemetry(leader,i,docked)
+ if(world.scan)surveillance(time,world.scan)
+ else $('verdict').textContent='Airborne training  ·  Independent random starts'
+ let saved=fleet.filter(r=>r.save&&r.save<=i),caught=fleet.find(r=>r.caught&&r.caught<=i&&i<=r.track.length-1)
+ let q=world.path[Math.min(world.last,i)]
+ for(let j=1;j<=45;j++){
+   let y=(j*.618%1)*o.height,v=world.wind(y,i*dt)
+   let x=((j*133.7+reference.drift[j][i]*w/o.height)%w+w)%w
+   if(x>X(-18)+35&&Math.abs(v)>.4)line([[x,Y(y)],[x+v*1.6,Y(y)]],'#d5efff47',1)
+ }
+ if($('trail').checked){
+  for(let r of [...fleet].reverse()){
+   let pts=[]
+   for(let j=0;j<=Math.min(i,r.track.length-1);j+=3)pts.push([X(r.track[j].x),Y(r.track[j].y)])
+   line(pts,r===leader?'#83fada':'#9ed4ff70',r===leader?2.4:1.2)
+  }
+  let end=leader.caught?Math.min(leader.caught,i):i
+  if(falling){c.setLineDash([4,6]);line(world.path.slice(0,end+1).map(p=>[X(p.x),Y(p.y)]),'#ffc173',2);c.setLineDash([])}
+ }
+ for(let r of [...fleet].reverse()){
+  if(docked&&r!==leader)continue
+  let p=r.track[Math.min(i,r.track.length-1)]
+  const alpha=flightOpacity(r,i)
+  if(!alpha)continue
+  if(r===leader&&p.avoiding&&p.reading&&!(p.risk>.18)){
+    const toward=p.reading.lidar.left!==null&&(p.reading.lidar.right===null||p.reading.lidar.left<p.reading.lidar.right)?-18:station(o).x+6.4
+    c.setLineDash([3,3]);line([[X(p.x),Y(p.y)],[X(toward),Y(p.y)]],'#ff905b',2);c.setLineDash([])
+  }
+  c.globalAlpha=alpha*(r===leader?1:.72)
+  if($('trueScale').checked){
+    c.fillStyle=r===leader?'#83fada':'#bfdaff'
+    c.fillRect(X(p.x-vehicle.length/2),Y(p.y+vehicle.height/2),vehicle.length*ppm,vehicle.height*ppm)
+    if(p.passenger){
+      const v=p.passenger,d=world.person
+      c.save();c.translate(X(v.x),Y(v.y));drawAdult(c,d,i*dt,ppm);c.restore()
+    }
+    if(r===leader){c.strokeStyle='#82f9de';c.lineWidth=1;c.beginPath();c.arc(X(p.x),Y(p.y),Math.max(9,ppm*3),0,7);c.stroke()}
+  }else car(p,r===leader,i,r)
+  c.globalAlpha=1
+ }
+ if(freeAlpha){c.globalAlpha=freeAlpha;human(q,i,true);c.globalAlpha=1}
+ if(!docked)tracking(leader,i,q)
+ if(leader.caught&&i>=leader.caught){let p=leader.track[Math.min(i,leader.track.length-1)];q=p.passenger||q}
+ $('status').textContent=(replaying?'REPLAY G'+record.gen:!playing?'PAUSED':saved.length?'RESCUED':caught?'BRAKING':i>=world.last?'MISSED':'● LIVE')
+ if(docked){
+   $('status').textContent=o.covered?'BLOCKED':time>=world.scan.lock?'LOCKED':o.empty&&i>=world.last?'CLEAR':'SCANNING'
+   $('sensorState').textContent=o.covered?'Lens covered':time>=world.scan.lock?'Visual lock':'Scanning'
+ }
+ $('timer').textContent=((frame-beginning())/60).toFixed(2)+' s'
+ $('alt').textContent=Math.max(0,q.y).toFixed(1)+' m'
+ $('vel').textContent=Math.max(0,-q.v).toFixed(1)+' m/s'
+ $('wind').textContent=world.wind(q.y,frame/60).toFixed(1)+' m/s'
+ $('saves').textContent=saved.length+' / '+fleet.length
+ if(!falling)$('alt').textContent=$('vel').textContent='—'
+ if(o.empty)$('saves').textContent='—'
+ $('seek').value=time
+}
+let then=performance.now(),hold=0
+function loop(now){
+ let elapsed=clamp((now-then)/1000,0,.1);then=now
+ if(playing){
+  let end=+$('seek').max
+  frame=Math.min(end,frame+elapsed*60*parseFloat($('speed').value))
+  if(frame>=end){
+   hold+=elapsed
+   if(replaying||o.empty||o.covered)play(false)
+   else if(hold>.95)generation()
+  }else hold=0
+ }
+ draw();requestAnimationFrame(loop)
+}
+window.onresize=()=>dirty=true
+window.addEventListener("DOMContentLoaded",()=>{restart();play(true);draw();requestAnimationFrame(loop)})
+</script><script>// Post-flight analysis only. None of these measurements are pilot inputs.
+function inventory(){
+ const p=currentWorld().person
+ const weight=m=>m<.01?(m*G*1000).toFixed(2)+' mN':(m*G).toFixed(2)+' N'
+ const list=[['Car',o.mass],['Gull',gullSpec.mass],['Leaf',leafSpec.mass]]
+ if(!o.empty)list.splice(1,0,['Adult',p.mass],['Loaded car',o.mass+p.mass])
+ return list.map(([k,m])=>k+' · '+(m<1?(m*1000).toFixed(3)+' g':m.toFixed(1)+' kg')+' · '+weight(m)).join('<br>')
+}
+$('info').onclick=()=>{resume=playing;play(false);$('inventory').innerHTML=inventory();$('help').showModal()}
+$('safety').onclose=()=>play(resume)
+const reviewRuns=()=>replaying?[record]:batch.runs
+const selection=()=>reviewRuns()[Number($('agent').value)]
+$('review').onclick=()=>{
+ resume=playing;play(false)
+ $('agent').replaceChildren(...reviewRuns().map((r,j)=>new Option('Agent '+(r.id+1)+' · '+r.reason,j)))
+ $('reviewTitle').textContent='Full trial  /  Generation '+(replaying?record.gen:batch.gen)+(o.empty?'  /  Decoys only':'  /  Adult '+currentWorld().person.id)
+ $('safety').showModal();$('safety').scrollTop=0
+ assess()
+}
+$('agent').onchange=assess
+function assess(){
+ const r=selection(),world=currentWorld(),p=world.person
+ const end=r.track.at(-1),free=r.ownPath.at(-1),load=r.trace.length>0
+ $('download').disabled=!load
+ if(o.empty){$('assessment').innerHTML='<h3>No passenger</h3><p>Decoy detection trial. No human exposure to evaluate.</p>';return}
+ const struck=/strike/.test(r.reason)
+ const collision=r.caught&&struck
+ const impact=r.impact>0
+ let explanation
+ if(!r.caught){
+   if(impact)explanation='Unrestrained contact at '+r.impact.toFixed(2)+' m/s relative speed. Stopping distance and contact site are unknown. The model ends here.'
+   else explanation='No capture. The separate fall trajectory reaches the '+(free.x<=-18?'tower wall':'ground')+' at '+speed3(free).toFixed(1)+' m/s. The impact pulse is unresolved.'
+ }else if(collision)explanation='Collision with the passenger aboard. Values below end before the collision impulse. Structural crush and secondary impacts are unknown.'
+ else if(r.save)explanation='Hover held for at least one second. The modeled exposure stayed inside the selected design limits.'
+ else explanation='The flight failed the rescue criteria. Review passenger loads and the final vehicle state.'
+ const tag=(title,body)=>'<div><span>'+title+'</span><b>'+body+'</b></div>'
+ let html='<h3 class="'+(r.save?'':'warning')+'">'+r.reason+'</h3><p>'+explanation+'</p>'
+ html+='<div class="summary">'+tag('Adult',p.mass.toFixed(1)+' kg')+tag('Contact energy',impact?r.energy.toFixed(1)+' J':'—')+tag('Min. wall gap',Number.isFinite(r.clearance)?Math.max(0,r.clearance).toFixed(2)+' m':'—')+tag('Final car speed',speed3(end).toFixed(1)+' m/s')+'</div>'
+ html+='<h3>Flight and public exposure</h3><div class="summary">'+tag('Energy used',r.used.toFixed(2)+' kWh')+tag('Peak jet at adult',r.peakJet.toFixed(2)+' m/s')+tag('Fall shift',r.maxShift.toFixed(3)+' m')+tag('Jet at pedestrians',r.peakPublic.toFixed(2)+' m/s')+tag('Obstacle gap',isFinite(r.closest)?r.closest.toFixed(1)+' m':'—')+tag('Lost samples',r.dropouts)+tag('Range spikes',r.conflicts)+tag('Abort order',r.abort||'—')+'</div>'
+ if(load)html+='<h3>Segment peaks · specific acceleration</h3><div class="summary">'+r.segments.map((v,j)=>tag(regions7[j],v.toFixed(2)+' g')).join('')+'</div><p>Peak rebound '+r.rebound.toFixed(2)+' m/s · Maximum link force '+r.maxLink.toFixed(0)+' N. These values describe the simplified linked masses.</p>'
+ html+='<h3>Potential injuries by seriousness</h3><p>Review priorities for this mechanism. Injury occurrence is unknown.</p>'
+ let uncontrolled=!r.caught||collision||r.reason==='Cradle bottomed'
+ const row=(priority,title,why)=>'<div class="hazard"><b>'+priority+'</b><div><strong>'+title+'</strong>'+why+'</div></div>'
+ html+=row('01','Severe head or cervical spine injury',uncontrolled?'Uncontrolled contact warrants review. Head impact and neck bending are unresolved.':'Segment acceleration leaves neck bending and head contact unresolved. A restrained torso does not rule out head contact.')
+ html+=row('02','Chest or abdominal trauma with internal bleeding',load?'Peak cradle force '+(r.peakForce/1000).toFixed(2)+' kN. Local pressure and organ loading are unknown.':'No restraint force history. The site and duration of impact are unknown.')
+ html+=row('03','Vertebral, pelvic or limb fractures',load?'Vertical peak '+r.verticalPeak.toFixed(2)+' g · lateral peak '+r.lateralPeak.toFixed(2)+' g. Bone and joint loads remain unknown.':'No local compression, bending or joint forces were resolved.')
+ html+=row('04','Bruising, abrasions or muscle strain',load?'Cradle travel reached '+(r.stroke*100).toFixed(1)+' cm. Contact area and skin shear are not modeled.':'Surface friction and soft tissue deformation are not modeled.')
+ if(load){
+   html+='<h3>Exposure against design limits</h3>'
+   const tests=[['Catch peak','catchPeak','g'],['Braking peak','brakePeak','g'],['Load dose','dose','g²·s'],['Cradle travel','stroke','m']]
+   const measured=tests.filter(t=>t[1]!=='brakePeak'||r.trace.length>84)
+   for(const [name,k,unit] of measured.sort((a,b)=>r[b[1]]/limits[b[1]]-r[a[1]]/limits[a[1]])){
+     let ratio=r[k]/limits[k]
+     html+='<div class="exposure"><span>'+name+'</span><i><u style="width:'+Math.min(100,ratio*100)+'%;background:'+(ratio>1?'#ff9c79':'#83fada')+'"></u></i><b>'+r[k].toFixed(2)+' / '+limits[k]+' '+unit+'</b></div>'
+   }
+   html+='<div class="summary">'+tag('Time above 2 g',r.above2.toFixed(3)+' s')+tag('Vertical impulse',r.impulse.toFixed(0)+' N·s')+tag('Vertical response',r.indexPeak.toFixed(2))+tag('Load samples',r.trace.length)+'</div>'
+   html+='<p>Values cover the simulated cradle phase only. The vertical response is an experimental proxy. CSV samples start at capture, 240 per second. Positive axes point right, up and along the facade.</p>'
+ }else html+='<p>Cradle loads and vertical response are unavailable. Missing values do not indicate zero exposure.</p>'
+ $('assessment').innerHTML=html
+}
+$('download').onclick=()=>{
+ const r=selection(),p=currentWorld().person
+ const header='agent,profile,adult_kg,car_kg,time_since_catch_s,lateral_specific_g,vertical_specific_g,resultant_g,force_x_N,force_y_N,force_N,travel_m,vertical_response,depth_specific_g,force_z_N'
+ const csv=[header,...r.trace.map(row=>[r.id+1,p.id,p.mass,o.mass,...row].join(','))].join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+ a.download='Skyfall-V7-'+p.id+'-agent-'+(r.id+1)+'.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+</script><script>let opticalSource,lastFrame
+function paintPixels(canvas,image,boxes){
+ const ctx=canvas.getContext('2d')
+ const raw=ctx.createImageData(filmW,filmH)
+ new Uint32Array(raw.data.buffer).set(image.rgb)
+ ctx.putImageData(raw,0,0)
+ if(!boxes)return
+ for(const b of image.boxes){
+   const hue=b.label==='Person'?'#ffca69':'#9effea'
+   ctx.strokeStyle=hue;ctx.lineWidth=1
+   ctx.strokeRect(b.left-2.5,b.top-2.5,b.w+5,b.h+5)
+   const x=Math.max(0,Math.min(212,b.left-3)),y=b.top<15?b.top+b.h+4:b.top-14
+   ctx.fillStyle='#091320df';ctx.fillRect(x,y,42,10)
+   ctx.fillStyle=hue;ctx.font='bold 9px Consolas';ctx.fillText(b.label,x+3,y+8)
+ }
+}
+function showOptics(source,time,person){
+ $('optic').hidden=!$('camera').checked
+ const ctx=$('portrait').getContext('2d')
+ ctx.clearRect(0,0,148,160)
+ ctx.save();ctx.translate(74,81);drawAdult(ctx,person,Math.max(time,0)/60,75);ctx.restore()
+ if(!source)return
+ const held=time>=source.lock
+ const at=Math.min(source.lock,Math.floor(time/6)*6)
+ if(source===opticalSource&&lastFrame?.k===at)return
+ opticalSource=source;lastFrame=source.imageAt(time)
+ paintPixels($('livePixels'),lastFrame,true)
+ $('optState').textContent=o.covered?'BLOCKED':held?'LOCK FRAME':'10 Hz'
+ const personBox=lastFrame.boxes.find(b=>b.label==='Person')
+ $('optRead').textContent=personBox?personBox.votes+'/15 votes  ·  '+personBox.count+'/3 falling':'Inspect pixels  ↗'
+}
+function inspectFrame(){
+ const image=opticalSource.imageAt(+$('sample').value)
+ paintPixels($('magnify'),image,$('boxes').checked)
+ $('stamp').textContent=(image.k/60).toFixed(2)+' s relative to release'
+ $('boxList').textContent=image.boxes.map(b=>b.label+'  ·  '+b.w+' × '+b.h+' px  ·  '+b.votes+'/15 person votes  ·  '+b.count+'/3 descending').join('\n')||'No foreground objects classified'
+}
+$('sample').oninput=inspectFrame
+$('boxes').onchange=inspectFrame
+$('optic').onclick=()=>{
+ if(!opticalSource)return
+ resume=playing;play(false)
+ $('sample').min=o.dock?-preRoll:0
+ $('sample').max=Math.min(opticalSource.lock,o.dock?Math.floor(currentWorld().last/6)*6:90)
+ $('sample').value=lastFrame.k
+ inspectFrame();$('inspector').showModal()
+}
+$('inspector').onclose=()=>play(resume)
+$('cover').onchange=()=>{o.covered=$('cover').checked;restart();play(true)}
+</script><script>const evaluation={
+  "fingerprint": 761124171,
+  "models": [
+    {
+      "seed": 721,
+      "genes": [
+        0.7919404294912238,
+        7.190053771734238,
+        3.2827733408315103,
+        6.160441535362042,
+        2.2845773488869883,
+        1.5835330580804732,
+        2.6284211158250694,
+        0.10336810497546103,
+        2.7572462745402007,
+        2.1699746887409126,
+        0.7567487392741254,
+        0.6780204652976244
+      ],
+      "trainingFitness": 18.857597214959945
+    },
+    {
+      "seed": 983,
+      "genes": [
+        0.8474297049338929,
+        6.050645979372785,
+        2.401232345174067,
+        5.859005392501131,
+        2.255173120093531,
+        1.2864658250396603,
+        2.660739938677987,
+        0.21290052043467295,
+        2.2857173408223317,
+        2.3423997036018407,
+        0.7877141771597089,
+        1.1033112498600968
+      ],
+      "trainingFitness": 34.57596902567268
+    }
+  ],
+  "tallies": {
+    "Nominal": {
+      "n": 256,
+      "locks": 256,
+      "passes": 21,
+      "aborts": 9,
+      "strikes": 5,
+      "contacts": 31
+    },
+    "Low light": {
+      "n": 256,
+      "locks": 256,
+      "passes": 70,
+      "aborts": 6,
+      "strikes": 2,
+      "contacts": 86
+    },
+    "Occluded": {
+      "n": 256,
+      "locks": 178,
+      "passes": 39,
+      "aborts": 5,
+      "strikes": 2,
+      "contacts": 56
+    },
+    "Crosswind": {
+      "n": 256,
+      "locks": 256,
+      "passes": 60,
+      "aborts": 0,
+      "strikes": 3,
+      "contacts": 78
+    },
+    "Outage": {
+      "n": 256,
+      "locks": 256,
+      "passes": 0,
+      "aborts": 256,
+      "strikes": 0,
+      "contacts": 0
+    },
+    "Engine loss": {
+      "n": 256,
+      "locks": 256,
+      "passes": 0,
+      "aborts": 0,
+      "strikes": 230,
+      "contacts": 0
+    },
+    "Decoys": {
+      "n": 256,
+      "locks": 0,
+      "passes": 0,
+      "aborts": 0,
+      "strikes": 0,
+      "contacts": 0
+    },
+    "Mixed": {
+      "n": 256,
+      "locks": 193,
+      "passes": 3,
+      "aborts": 32,
+      "strikes": 10,
+      "contacts": 4
+    }
+  }
+};
+</script><script>// Review instrumentation is intentionally outside the controller.
+const labFields=[
+ ['wash','Jet influence',0,2,.05,1,'×'],['urban','Canyon flow',0,2,.05,1,'×'],
+ ['light','Camera light',.1,1,.01,1,'×'],['occlusion','Pillar intrusion',0,.9,.01,0,''],
+ ['interference','Radar interference',0,1,.01,.12,''],['outage','Radar loss for 1.2 s',0,20,.1,0,'s'],
+ ['energy','Initial battery',.1,50,.1,36,'kWh'],['failure','Right motor failure',0,20,.1,0,'s'],
+ ['release','Across gap',-4,4,.1,1,'m/s'],['side','Along facade',-3,3,.1,0,'m/s'],['spin','Initial tumble',-2,2,.05,0,'rad/s']
+]
+const customFall=['release','side','spin']
+const labPresets={clear:{},wash:{wash:2,urban:1.4},fog:{light:.21,occlusion:.48},blackout:{outage:3,interference:.28},fault:{failure:3.5}}
+function resetLab(){for(const [k] of labFields)delete o[k]}
+function labForm(values){
+ $('labInputs').replaceChildren()
+ for(const [key,name,min,max,step,d,unit] of labFields){
+   const field=document.createElement('div')
+   const auto=customFall.includes(key)
+   field.innerHTML='<label>'+name+'<output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(values[key]??d)+'"></label>'+(auto?'<label class="auto"><input type="checkbox"> Random</label>':'')
+   const slider=field.querySelector('input'),random=field.querySelector('[type=checkbox]')
+   slider.id='set-'+key
+   function update(){
+     slider.disabled=!!random?.checked
+     field.querySelector('output').textContent=slider.disabled?'Auto':!+slider.value&&unit==='s'?'Off':slider.value+' '+unit
+   }
+   if(auto){random.checked=values[key]==null;random.onchange=update}
+   slider.oninput=update;update();$('labInputs').append(field)
+ }
+}
+for(const button of document.querySelectorAll('[data-case]'))button.onclick=()=>labForm(labPresets[button.dataset.case])
+function openLab(id){resume=playing;play(false);$(id).showModal();$(id).scrollTop=0}
+for(const id of ['conditions','validation','space'])$(id).onclose=()=>{stopOrbit();play(resume)}
+$('lab').onclick=()=>{labForm(o);openLab('conditions')}
+$('applyLab').onclick=()=>{
+ resetLab()
+ for(const [key] of labFields){
+   const field=$('set-'+key)
+   if(!field.disabled)o[key]=+field.value
+ }
+ resume=true;$('conditions').close();restart();play(true)
+}
+const readouts=['GUIDANCE','WASH AT ADULT','POWER','BATTERY','ROLL','NET'].map(s=>{
+ const box=document.createElement('div')
+ box.textContent=s
+ const value=document.createElement('b')
+ box.append(value);$('flightData').append(box)
+ return value
+})
+function flightReadings(r,i){
+ const p=r.track[Math.min(i,r.track.length-1)]
+ const values=[i>=r.track.length-1?'Trial complete':p.failed?'Motor failure':p.abort||(!p.reading?'Standby':p.latched?'Capture':p.lost?'Signal lost':p.reading.system.disagreement>3?'Conflict':'Tracking'),
+   o.empty||p.latched||i>=r.track.length?'—':(p.jet||0).toFixed(2)+' m/s',((p.kw||0)/1000).toFixed(2)+' MW',(p.battery??o.energy??36).toFixed(2)+' kWh',
+   ((p.roll||0)*180/Math.PI).toFixed(1)+'°',p.strap?'Restrained':p.net?Math.round(p.net*100)+'%':'Stowed']
+ values.forEach((v,j)=>{if(readouts[j].textContent!==v)readouts[j].textContent=v})
+}
+$('tests').onclick=()=>{
+ const entries=Object.entries(evaluation.tallies)
+ const sum=key=>entries.reduce((v,[,r])=>v+r[key],0)
+ const eligible=sum('n')-evaluation.tallies.Decoys.n
+ $('testData').innerHTML='<p>Two controllers trained for 14 generations each, then froze before '+sum('n').toLocaleString()+' new trials. Each trial uses one controller. This report stays fixed as you train the live population.</p>'+
+ '<h3>'+sum('passes')+' passes in '+eligible.toLocaleString()+' rescue scenarios · '+(100*sum('passes')/eligible).toFixed(1)+'%</h3>'+
+ '<div class="tableWrap"><table><thead><tr><th>Scenario</th><th>Trials</th><th>Locks</th><th>Net catches</th><th>Passes</th><th>Aborts</th><th>Strikes</th></tr></thead><tbody>'+
+ entries.map(([name,r])=>'<tr>'+[name,r.n,r.locks,r.contacts,r.passes,r.aborts,r.strikes].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+
+ '</tbody></table></div><p>A pass requires a catch and stable hover within the load limits. Aborts count completed stops. Strikes count vehicle or passenger strike outcomes. Hard contacts and missed attempts also occur. Columns overlap.</p><p class="caution">Engine loss frequently ends in a strike. These are held-out simulations using the same physics and synthetic camera. They provide no independent real-world safety certification.</p><p>Training seeds '+evaluation.models.map(m=>m.seed).join(' and ')+' · Model build '+evaluation.fingerprint+' · Reproduce with node validate.cjs</p>'
+ openLab('validation')
+}
+let orbitAngle=.64,orbitPitch=.32,orbitTask,orbitFrame=0,orbitLast
+const volume=$('volume')
+const chosen=()=>reviewRuns()[+$('viewRun').value]
+function stopOrbit(){cancelAnimationFrame(orbitTask);orbitTask=0;$('runSpace').textContent='Play'}
+function orbitSelect(){
+ stopOrbit()
+ const r=chosen()
+ $('spaceTime').max=r.track.length-1
+ orbitFrame=Math.max(0,(r.caught||r.track.length-1)-15)
+ $('peakWash').disabled=!r.peakJet||o.empty
+ paintOrbit()
+}
+$('inspect3d').onclick=()=>{
+ $('viewRun').replaceChildren(...reviewRuns().map((r,i)=>new Option('Agent '+(r.id+1)+' · '+r.reason,i)))
+ openLab('space');orbitSelect()
+}
+$('viewRun').onchange=orbitSelect
+$('peakWash').onclick=()=>{
+ const r=chosen()
+ stopOrbit()
+ orbitFrame=Math.max(0,r.track.findIndex(p=>p.jet===r.peakJet))
+ paintOrbit()
+}
+$('washGraph').onpointerdown=e=>{
+ const bounds=e.currentTarget.getBoundingClientRect()
+ const fraction=clamp(((e.clientX-bounds.left)*900/bounds.width-80)/810,0,1)
+ stopOrbit();orbitFrame=Math.round(fraction*(chosen().track.length-1));paintOrbit()
+}
+function washChart(r,i){
+ const graph=$('washGraph').getContext('2d')
+ graph.fillStyle='#081221';graph.fillRect(0,0,900,80)
+ const top=Math.max(1,Math.ceil(r.peakJet),Math.ceil(r.anticipated||0))
+ graph.font='13px Consolas';graph.fillStyle='#b7c9de'
+ graph.fillText(top+' m/s',8,18);graph.fillText('0',8,70)
+ const x=j=>80+810*j/Math.max(1,r.track.length-1)
+ strokePath(graph,[[80,10],[890,10]],'#31425a')
+ const end=r.caught||r.track.length-1
+ for(const [key,offset,color] of [['anticipation',21,'#83fada'],['jet',0,'#ffc275']]){
+   const pts=[]
+   for(let j=offset;j<=end;j++)pts.push([x(j),70-60*(r.track[j-offset][key]||0)/top])
+   strokePath(graph,pts,color,2)
+ }
+ strokePath(graph,[[x(i),2],[x(i),78]],'#ffffff')
+}
+$('spaceTime').oninput=e=>{stopOrbit();orbitFrame=+e.target.value;paintOrbit()}
+$('runSpace').onclick=()=>{
+ if(orbitTask)return stopOrbit()
+ if(orbitFrame>=+$('spaceTime').max)orbitFrame=0
+ orbitLast=performance.now();$('runSpace').textContent='Pause'
+ function tick(now){
+   orbitFrame=Math.min(+$('spaceTime').max,orbitFrame+Math.min(.1,(now-orbitLast)/1000)*60*parseFloat($('speed').value))
+   orbitLast=now;paintOrbit()
+   if(orbitFrame>=+$('spaceTime').max)stopOrbit()
+   else orbitTask=requestAnimationFrame(tick)
+ }
+ orbitTask=requestAnimationFrame(tick)
+}
+volume.onpointerdown=e=>volume.setPointerCapture(e.pointerId)
+volume.onpointermove=e=>{
+ if(!volume.hasPointerCapture(e.pointerId))return
+ orbitAngle+=e.movementX*.012;orbitPitch=clamp(orbitPitch+e.movementY*.009,-1.45,1.45);paintOrbit()
+}
+function paintOrbit(){
+ const r=chosen(),world=currentWorld(),i=Math.floor(orbitFrame),p=r.track[i],g=volume.getContext('2d')
+ const aboard=r.caught&&i>=r.caught
+ const q=o.empty?null:aboard?p.passenger:r.ownPath[i]
+ const centre=q||p,dx=centre.x-p.x,dy=centre.y-p.y,dz=centre.z-p.z
+ const scale=Math.min(15,325/Math.max(1,Math.hypot(dx,dy,dz)))
+ const cx=p.x+dx/2,cy=p.y+dy/2,cz=p.z+dz/2
+ const a=Math.cos(orbitAngle),b=Math.sin(orbitAngle),cs=Math.cos(orbitPitch),sn=Math.sin(orbitPitch)
+ function at({x,y,z}){
+   const u=x-cx,v=y-cy,w=z-cz
+   return [450+scale*(a*u+b*w),233+scale*(sn*(a*w-b*u)-cs*v)]
+ }
+ const stroke=(points,col,width=1)=>strokePath(g,points.map(at),col,width)
+ const spacing=scale>7?5:scale>2?20:50
+ const floor=Math.max(0,cy-140/scale),x0=Math.round(cx/spacing)*spacing,z0=Math.round(cz/spacing)*spacing
+ const grid=(j,k)=>({x:x0+j*spacing,y:floor,z:z0+k*spacing})
+ g.fillStyle='#071323';g.fillRect(0,0,900,470)
+ for(let j=-16;j<=16;j++){
+   stroke([grid(-16,j),grid(16,j)],'#19334b')
+   stroke([grid(j,-16),grid(j,16)],'#19334b')
+ }
+ g.font='14px Consolas'
+ for(const item of [...world.town,...(floor<5?world.trafficAt(i):[])]){
+   const {x,z,r:half,kind}=item,y=item.y??item.h/2,d=item.d??(kind==='Traffic'?1:.32),h=item.b??item.h/2
+   const corner=(j,k,l)=>({x:x+j*half,y:y+k*h,z:z+l*d})
+   for(const j of [-1,1]){
+     stroke([corner(-1,j,-1),corner(1,j,-1),corner(1,j,1),corner(-1,j,1),corner(-1,j,-1)],'#fa987f88')
+     for(const k of [-1,1])stroke([corner(j,-1,k),corner(j,1,k)],'#fa987f88')
+   }
+   if(item.d){g.fillStyle='#ffb18d';g.fillText(kind,...at(item))}
+ }
+ const gold='#ffc275',mint='#70ffdc'
+ const stop=Math.min(i,r.caught||i)
+ if(!o.empty){
+   g.setLineDash([5,5]);stroke(world.path.slice(0,stop+1),'#e3eefe',3.5);g.setLineDash([])
+   stroke(r.ownPath.slice(0,stop+1),gold,2)
+ }
+ stroke(r.track.slice(0,i+1),mint,2)
+ function dot(v,color,label){
+   const [x,y]=at(v)
+   stroke([v,{...v,y:floor}],color+'77')
+   g.fillStyle=color;g.beginPath();g.arc(x,y,4,0,7);g.fill()
+   const left=color===gold&&x<=at(p)[0]
+   g.textAlign=left?'right':'left'
+   g.fillText(label,x+(left?-18:18),y+(color===gold?-23:40))
+   g.textAlign='left'
+ }
+ if(flightOpacity(r,i)||r.reason==='Docked'||r.reason.startsWith('Abort')){
+   for(const sign of [-1,1]){
+     const f=(sign<0?p.left:p.right)||0
+     if(!f)continue
+     const nozzle={x:p.x+sign*1.45,y:p.y-.43,z:p.z},length=14*Math.sqrt(f/25500)
+     for(const j of [-1,0,1]){
+       stroke([nozzle,{x:nozzle.x-p.nx*length+j*.13*length,y:nozzle.y-p.ny*length,z:p.z-p.nz*length}],j?'#76c1ff66':'#72f8ffbb',j?1:3)
+     }
+   }
+   dot(p,mint,'CAR')
+   const [x,y]=at(p)
+   car(p,true,i,r,Math.max(.85,scale*4.8/35),x,y,g,false)
+ }
+ if(q&&!aboard&&fallingOpacity([r],{last:r.ownPath.length-1},i)){
+   dot(q,gold,'ADULT')
+   g.save();g.translate(...at(q));g.rotate(q.tilt);drawAdult(g,world.person,i*dt,Math.max(10,scale));g.restore()
+ }
+ if(q&&aboard&&flightOpacity(r,i))dot(q,gold,'ABOARD')
+ g.fillStyle='#b6cce5';g.fillText('GRID  '+spacing+' m    /    '+floor.toFixed(1)+' m AGL',20,30)
+ const axis=(x,y,text,col)=>{strokePath(g,[[78,398],[78+x*40,398+y*40]],col,2);g.fillStyle=col;g.fillText(text,74+x*54,403+y*54)}
+ axis(a,-sn*b,'X',mint);axis(0,-cs,'Y',gold);axis(b,sn*a,'Z','#92bbff')
+ washChart(r,i)
+ $('spaceTime').value=i
+ $('spaceStatus').textContent=(i*dt).toFixed(2)+' s from release  ·  '+(i===r.track.length-1?r.reason:p.abort?'Abort ordered · '+p.abort:p.lost?'Tracking lost':p.strap?'Restrained':p.reading?'Airborne':'Standby')+'  ·  '+(p.threat?'Obstacle alert · '+p.threat:'Altitude '+p.y.toFixed(1)+' m')
+ const shift=r.maxShift>=1?r.maxShift.toFixed(2)+' m':(r.maxShift*100).toFixed(2)+' cm'
+ const data=[['Car depth',p.z.toFixed(2)+' m'],['Forecast now',!p.reading||aboard?'—':(p.anticipation||0).toFixed(2)+' m/s'],['Jet at adult',!q||aboard?'—':(p.jet||0).toFixed(2)+' m/s'],['Peak fall shift',o.empty?'—':shift],['Flight energy',r.used.toFixed(2)+' kWh']]
+ $('spaceData').innerHTML=data.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+}
+</script></html>

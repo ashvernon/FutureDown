@@ -1,0 +1,22 @@
+name: Skyfall checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm run build
+      - name: Verify committed build outputs
+        run: git diff --exit-code -- Skyfall.html railstress.js
+      - run: npm test

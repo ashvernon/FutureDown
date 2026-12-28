@@ -1,0 +1,33 @@
+# Local tools, dependencies and private configuration
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.blend[0-9]*
+
+# Test output and local working copies
+/.preview/
+/output/
+/test-results/
+/playwright-report/
+/*-backup-*/
+/Skyfall-pre-rail.html
+/Skyfall-V8-original.html
+/Skyfall-Solo.mp4
+/Earth-Unoccupied-Transport-Audio.*
+
+# Keep the two renders used by the vehicle viewer.
+/*.png
+!/Skyfall-vehicle-assembly.png
+!/Skyfall-vehicle-exploded.png
